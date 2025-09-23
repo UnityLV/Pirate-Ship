@@ -53,11 +53,12 @@ namespace FavouritesEd
 				// add categories
 				List<FavouritesTreeElement> categories = new List<FavouritesTreeElement>();
 				var name = FolderIconName();
-				if (name == "")
+				Texture2D icon = null;
+				if (name != "")
 				{
-					return;
+					icon = EditorGUIUtility.IconContent(name).image as Texture2D;
 				}
-				Texture2D icon = EditorGUIUtility.IconContent(name).image as Texture2D;
+				
 				foreach (FavouritesCategory c in asset.categories)
 				{
 					FavouritesTreeElement ele = new FavouritesTreeElement()
