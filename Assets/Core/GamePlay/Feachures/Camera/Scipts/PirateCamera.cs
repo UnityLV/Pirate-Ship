@@ -7,26 +7,6 @@ public class PirateCamera : MonoBehaviour
     public float deadZone = 0.1f;
     public Vector2 Offset;
     public float LerpSpeed = 5f;
-    public SpriteRenderer background; // Reference to your background sprite
-
-    private float minX, maxX, minY, maxY; // Camera boundaries
-
-    private void Start()
-    {
-        // Get the world-space boundaries of the background sprite
-        Bounds backgroundBounds = background.bounds;
-
-        // Get the camera's half-size to calculate the correct clamping boundaries
-        Camera cam = Linker.camera;
-        float camHeight = cam.orthographicSize;
-        float camWidth = camHeight * cam.aspect;
-
-        // Calculate the clamping boundaries for the camera's center point
-        minX = backgroundBounds.min.x + camWidth;
-        maxX = backgroundBounds.max.x - camWidth;
-        minY = backgroundBounds.min.y + camHeight;
-        maxY = backgroundBounds.max.y - camHeight;
-    }
 
     private void LateUpdate()
     {
@@ -53,9 +33,13 @@ public class PirateCamera : MonoBehaviour
         // Interpolate the camera towards the target position
         Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, Time.deltaTime * LerpSpeed);
         
+        // Get the camera's half-size to calculate the correct clamping boundaries
+        Camera cam = Linker.camera;
+        float camHeight = cam.orthographicSize;
+        float camWidth = camHeight * cam.aspect;
         // Clamp the lerped position within the background boundaries
-        lerpedPosition.x = Mathf.Clamp(lerpedPosition.x, minX, maxX);
-        lerpedPosition.y = Mathf.Clamp(lerpedPosition.y, minY, maxY);
+        lerpedPosition.x = Mathf.Clamp(lerpedPosition.x, gameBounds.minX + camWidth, gameBounds.maxX - camWidth);
+        lerpedPosition.y = Mathf.Clamp(lerpedPosition.y, gameBounds.minY + camHeight, gameBounds.maxY - camHeight);
 
         // Apply the final position to the camera
         cameraTransform.position = lerpedPosition;
