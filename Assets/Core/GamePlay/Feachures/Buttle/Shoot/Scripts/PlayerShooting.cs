@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class PlayerShooting : MonoBehaviour
@@ -7,6 +9,7 @@ public class PlayerShooting : MonoBehaviour
     public float spawnOffset = 0.2f;
     public float FireRate;
     public float BulletSpeed;
+    public float minimalDistanceToEnemy = 4f;
     private float fireCooldown;
 
     private void Update()
@@ -27,13 +30,22 @@ public class PlayerShooting : MonoBehaviour
     private void Shoot()
     {
         Vector2 nearestEnemyPosition = GetNearestEnemyPosition();
+
+        if (nearestEnemyPosition == Vector2.zero || IsInsideAttackRange(nearestEnemyPosition) == false)
+        {
+            return;
+        }
         Vector2 playerPosition = player.position;
         Vector2 toEnemyDirection = nearestEnemyPosition - playerPosition;
-        Rigidbody2D bullet = Instantiate(bulletPrefab,
-            player.position + (Vector3)(toEnemyDirection.normalized * spawnOffset),
+        Rigidbody2D bullet = Instantiate(bulletPrefab, (Vector2)(player.position + (Vector3)(toEnemyDirection.normalized * spawnOffset)),
             Quaternion.identity);
         Destroy(bullet.gameObject, 1f);
         bullet.linearVelocity = toEnemyDirection.normalized * BulletSpeed;
+    }
+
+    private bool IsInsideAttackRange(Vector2 nearestEnemyPosition)
+    {
+        return (nearestEnemyPosition - (Vector2)player.position).sqrMagnitude < minimalDistanceToEnemy * minimalDistanceToEnemy;
     }
 
     private Vector2 GetNearestEnemyPosition()
@@ -52,5 +64,15 @@ public class PlayerShooting : MonoBehaviour
         }
 
         return nearestEnemyPosition;
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (player == null)
+        {
+            return;
+        }
+        Gizmos.color = Color.red;
+        Handles.DrawWireDisc(player.position, Vector3.forward, minimalDistanceToEnemy);
     }
 }

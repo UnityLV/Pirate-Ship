@@ -31,8 +31,6 @@ public class SpawnPoints : MonoBehaviour
         // Получаем исходные границы игры из класса Linker.
         Bounds initialBounds = GetOrthographicBounds(Camera.main);
 
-        // Calculate the new, larger bounds. We increase the size by 10% (1.1f).
-        // Вычисляем новые, увеличенные границы. Увеличиваем размер на 10% (1.1f).
         Vector3 newSize = new Vector3(initialBounds.size.x * (spawnFromCenterDistance * 1.4f), initialBounds.size.y * spawnFromCenterDistance, initialBounds.size.z);
         Bounds enlargedBounds = new Bounds(Vector3.zero, newSize);
 

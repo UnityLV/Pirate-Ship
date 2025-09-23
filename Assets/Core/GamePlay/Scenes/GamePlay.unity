@@ -595,7 +595,7 @@ EdgeCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -879,13 +879,12 @@ GameObject:
   m_Component:
   - component: {fileID: 1305114379}
   - component: {fileID: 1305114380}
-  - component: {fileID: 1305114381}
   - component: {fileID: 1305114382}
   - component: {fileID: 1305114383}
   - component: {fileID: 1305114384}
   - component: {fileID: 1305114385}
   - component: {fileID: 1305114386}
-  - component: {fileID: 1305114388}
+  - component: {fileID: 1305114389}
   - component: {fileID: 1305114387}
   m_Layer: 0
   m_Name: Scripts
@@ -921,21 +920,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fff3a20e3784684c9d7cc72285697ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1305114381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1305114378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06225e5b0c5acd54497924bb29bf9cae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  deadZone: 0.1
-  Offset: {x: 0, y: -2}
-  LerpSpeed: 3
 --- !u!114 &1305114382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1016,8 +1000,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 1643583474476215199, guid: a894dfe64ed66ae4c9b9edf11bf32862, type: 3}
   spawnOffset: 0.2
-  FireRate: 1
+  FireRate: 4
   BulletSpeed: 20
+  minimalDistanceToEnemy: 1
 --- !u!114 &1305114386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1050,7 +1035,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24366182e38078649aaac02f4e19f3ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1305114388
+  enemyPrefab: {fileID: 6118172434427376104, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
+  spawnRate: 1
+--- !u!114 &1305114389
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1059,10 +1046,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1305114378}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44aa6269e9b94d4b869ddcb821276c14, type: 3}
+  m_Script: {fileID: 11500000, guid: 6936b4c228004762aceccaf3fbf2787b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  perimeterSpawnPoints: []
+  enemies: []
 --- !u!1 &1985877666
 GameObject:
   m_ObjectHideFlags: 0
@@ -1074,7 +1061,8 @@ GameObject:
   - component: {fileID: 1985877669}
   - component: {fileID: 1985877668}
   - component: {fileID: 1985877667}
-  - component: {fileID: 1985877670}
+  - component: {fileID: 1985877672}
+  - component: {fileID: 1985877671}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -1125,7 +1113,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 15
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1150,13 +1138,13 @@ Transform:
   m_GameObject: {fileID: 1985877666}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.7, y: -6.1, z: -10}
+  m_LocalPosition: {x: 4.64, y: -9.96, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1985877670
+--- !u!114 &1985877671
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1165,9 +1153,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 1985877666}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af89f1cc6d354d4896b512ce30cef082, type: 3}
+  m_Script: {fileID: 11500000, guid: 44aa6269e9b94d4b869ddcb821276c14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  spawnFromCenterDistance: 1.2
+  spawnPointsCount: 5
+--- !u!114 &1985877672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985877666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06225e5b0c5acd54497924bb29bf9cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deadZone: 0.1
+  Offset: {x: 0, y: -2}
+  LerpSpeed: 3
 --- !u!222 &3881087802645133746
 CanvasRenderer:
   m_ObjectHideFlags: 0
