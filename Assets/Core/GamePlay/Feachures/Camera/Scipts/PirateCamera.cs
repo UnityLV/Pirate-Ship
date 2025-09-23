@@ -11,9 +11,11 @@ public class PirateCamera : MonoBehaviour
             return;
         }
 
+        Transform cameraTransform = Linker.camera.transform;
+
         //lerp camera to player position
-        Linker.camera.transform.position = 
-            Vector3.Lerp(transform.position, new Vector3(player.transform.position.x, player.transform.position.y, transform.position.z),
+        cameraTransform.position = 
+            Vector3.Lerp(cameraTransform.position, new Vector3(player.transform.position.x, player.transform.position.y, cameraTransform.position.z),
             Time.deltaTime * LerpSpeed);
     }
 }

@@ -11,9 +11,11 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     public float HandleRange
     {
-        get { return handleRange; }
+        get { return handleRange + AdditionalHandleRange; }
         set { handleRange = Mathf.Abs(value); }
     }
+
+    public float AdditionalHandleRange;
 
     public float DeadZone
     {
@@ -38,11 +40,12 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
     private Canvas canvas;
     private Camera cam;
 
-    public Vector2 input = Vector2.zero;
+    private Vector2 input = Vector2.zero;
+    public Vector3 Input => Vector3.zero + (Vector3)input;
+    
 
     protected virtual void Start()
     {
-        HandleRange = handleRange;
         DeadZone = deadZone;
         baseRect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
@@ -73,7 +76,7 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
         input = (eventData.position - position) / (radius * canvas.scaleFactor);
         FormatInput();
         HandleInput(input.magnitude, input.normalized, radius, cam);
-        handle.anchoredPosition = input * radius * handleRange;
+        handle.anchoredPosition = input * radius * HandleRange;
     }
 
     protected virtual void HandleInput(float magnitude, Vector2 normalised, Vector2 radius, Camera cam)

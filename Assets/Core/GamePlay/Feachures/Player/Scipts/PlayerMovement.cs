@@ -1,12 +1,19 @@
 using System;
 using System.Data.Common;
 using UnityEngine;
+using UnityEngine.Serialization;
 using static Linker;
 
 public class PlayerMovement : MonoBehaviour
 {
     public AnimationCurve speedCurve;
     public float Speed = 6;
+    [HideInInspector] public float AdditionalHoldSpeed;
+
+    private void Awake()
+    {
+        playerMovement = this;
+    }
 
     private void Update()
     {
@@ -15,10 +22,11 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector3 direction = Vector3.zero + (Vector3)joystick.input;
-        
-        float magnitude = direction.magnitude;//normalize magnitude
+        Vector3 direction = joystick.Input;
+
+        float magnitude = direction.magnitude; 
+        Debug.Log(magnitude);
         magnitude = speedCurve.Evaluate(magnitude);
-        player.transform.Translate(direction.normalized * Time.deltaTime * Speed * magnitude);
+        player.transform.Translate(direction.normalized * Time.deltaTime * (Speed + AdditionalHoldSpeed) * magnitude);
     }
 }
