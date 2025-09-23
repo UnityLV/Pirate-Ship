@@ -5,6 +5,6 @@ public class PlayerLinker : MonoBehaviour
 {
     private void Awake()
     {
-        Linker.player = (this);
+        Linker.player = transform;
     }
 }

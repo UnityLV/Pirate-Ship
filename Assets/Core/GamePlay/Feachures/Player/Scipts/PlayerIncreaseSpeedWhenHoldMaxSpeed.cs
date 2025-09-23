@@ -1,11 +1,16 @@
 ﻿using UnityEngine;
 using UnityEngine.Serialization;
 
+
 public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
 {
-    public float holdToSpeadUpTime = 1f;
+    public float minHoldToSpeadUpTime = 1f;
+    public float holdToMaxSpeadUpTime = 1f;
+    [Space]
     public float increaseSpeed = 0.1f;
-
+    public float increaseSpeedRate = 0.1f;
+    
+    
     private float holdMaxSpeedTime = 0f;
 
     private void Update()
@@ -21,14 +26,14 @@ public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
 
         if (magnitude > 0.99f)
         {
-            holdMaxSpeedTime += Time.deltaTime;
+            holdMaxSpeedTime += Time.deltaTime * increaseSpeedRate;
         }
         else
         {
             holdMaxSpeedTime = 0f;
         }
 
-        float speedFactor = Mathf.Clamp01(holdMaxSpeedTime / holdToSpeadUpTime);
+        float speedFactor = Mathf.Clamp01(holdMaxSpeedTime - minHoldToSpeadUpTime / holdToMaxSpeadUpTime);
         speedFactor *= increaseSpeed;
         Linker.playerMovement.AdditionalHoldSpeed = speedFactor;
     }

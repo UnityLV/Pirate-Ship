@@ -11,6 +11,6 @@ public class PlayerRotation : MonoBehaviour
         }
 
         faceRight = joystick.Input.x > 0;
-        player.transform.localScale = new Vector3(faceRight ? 1 : -1, 1, 1);
+        player.transform.localScale = new Vector3(1, faceRight ? 1 : -1, 1);
     }
 }
