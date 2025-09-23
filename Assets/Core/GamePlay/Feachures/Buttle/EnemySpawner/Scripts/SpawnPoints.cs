@@ -1,14 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
+[RequireComponent(typeof(Camera))]
 // This class handles the generation of spawn points around an enlarged game boundary.
 public class SpawnPoints : MonoBehaviour
 {
+    public float spawnFromCenterDistance = 1.5f;
     public int spawnPointsCount = 10;
 
     // A list to store the generated spawn points.
-    public List<Vector3> perimeterSpawnPoints = new List<Vector3>();
+    private List<Vector3> perimeterSpawnPoints = new List<Vector3>();
     private int lastUsedIndex = -1;
 
     public Vector3 GetNextSpawnPoint()
@@ -19,23 +22,18 @@ public class SpawnPoints : MonoBehaviour
                 "No spawn points available. Ensure that the perimeter points are generated.");
         }
 
-        return perimeterSpawnPoints[lastUsedIndex = lastUsedIndex++ % perimeterSpawnPoints.Count];
+        lastUsedIndex = (lastUsedIndex + 1) % perimeterSpawnPoints.Count;
+        return perimeterSpawnPoints[lastUsedIndex] + (Vector3)(Vector2)Camera.main.transform.position;
     }
 
-    private async void Awake()
+    private void Awake()
     {
-        while (Linker.gameBounds == null)
-        {
-            await Awaitable.NextFrameAsync();
-        }
-
-        // Get the initial game bounds from the Linker class.
         // Получаем исходные границы игры из класса Linker.
-        Bounds initialBounds = Linker.gameBounds;
+        Bounds initialBounds = GetOrthographicBounds(Camera.main);
 
         // Calculate the new, larger bounds. We increase the size by 10% (1.1f).
         // Вычисляем новые, увеличенные границы. Увеличиваем размер на 10% (1.1f).
-        Vector3 newSize = initialBounds.size * 1.1f;
+        Vector3 newSize = initialBounds.size * spawnFromCenterDistance;
         Bounds enlargedBounds = new Bounds(initialBounds.center, newSize);
 
         // Define the number of points to generate on each side of the perimeter.
@@ -46,6 +44,37 @@ public class SpawnPoints : MonoBehaviour
         GeneratePerimeterPoints(enlargedBounds, spawnPointsCount);
 
         Linker.nextSpawnPoint = GetNextSpawnPoint;
+    }
+
+    /// <summary>
+    /// Возвращает объект Bounds, представляющий видимую область 2D-вида ортографической камеры.
+    /// </summary>
+    /// <param name="camera">Камера, для которой нужно вычислить границы.</param>
+    /// <returns>Объект Bounds, представляющий видимую область.</returns>
+    public static Bounds GetOrthographicBounds(Camera camera)
+    {
+        if (camera == null)
+        {
+            Debug.LogError("Камера не может быть null.");
+            return new Bounds();
+        }
+
+        // Если камера не ортографическая, вернем пустые границы или обработаем ошибку
+        if (!camera.orthographic)
+        {
+            Debug.LogWarning("Камера не ортографическая. Вычисление границ может быть неточным.");
+            return new Bounds();
+        }
+
+        // Вычисляем половину высоты и ширины видимой области в мировых координатах
+        float height = 2f * camera.orthographicSize;
+        float width = height * camera.aspect;
+
+        // Определяем центр видимой области
+        Vector3 center = camera.transform.position;
+
+        // Создаем и возвращаем объект Bounds
+        return new Bounds(center, new Vector3(width, height, 0));
     }
 
     /// <summary>
@@ -64,27 +93,32 @@ public class SpawnPoints : MonoBehaviour
         float widthStep = bounds.size.x / (pointsPerSide - 1);
         float heightStep = bounds.size.y / (pointsPerSide - 1);
 
+   
         // Get the corners of the enlarged bounds for easier calculations.
         // Получаем углы увеличенных границ для упрощения расчетов.
         Vector3 min = bounds.min;
         Vector3 max = bounds.max;
 
+        Camera cam = Camera.main;
+        float camHeight = cam.orthographicSize;
+        float camWidth = camHeight * cam.aspect;
+        float z = 0;
         // Add points for the top and bottom sides.
         // Добавляем точки для верхней и нижней сторон.
         for (int i = 0; i < pointsPerSide; i++)
         {
-            float x = min.x + i * widthStep;
-            perimeterSpawnPoints.Add(new Vector3(x, max.y, 0)); // Top side
-            perimeterSpawnPoints.Add(new Vector3(x, min.y, 0)); // Bottom side
+            float x = min.x + i * widthStep - camWidth;
+            perimeterSpawnPoints.Add(new Vector3(x, max.y + camHeight, z)); // Top side
+            perimeterSpawnPoints.Add(new Vector3(x, min.y + camHeight, z)); // Bottom side
         }
 
         // Add points for the left and right sides (excluding corners to avoid duplicates).
         // Добавляем точки для левой и правой сторон (исключая углы, чтобы избежать дубликатов).
         for (int i = 1; i < pointsPerSide - 1; i++)
         {
-            float y = min.y + i * heightStep;
-            perimeterSpawnPoints.Add(new Vector3(min.x, y, 0)); // Left side
-            perimeterSpawnPoints.Add(new Vector3(max.x, y, 0)); // Right side
+            float y = min.y + i * heightStep + camHeight;
+            perimeterSpawnPoints.Add(new Vector3(min.x - camWidth, y, z)); // Left side
+            perimeterSpawnPoints.Add(new Vector3(max.x - camWidth, y, z)); // Right side
         }
     }
 
@@ -93,7 +127,7 @@ public class SpawnPoints : MonoBehaviour
         foreach (Vector3 spawnPoint in perimeterSpawnPoints)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawSphere(spawnPoint, 0.2f);
+            Gizmos.DrawSphere(spawnPoint + Camera.main.transform.position, 0.2f);
         }
     }
 }

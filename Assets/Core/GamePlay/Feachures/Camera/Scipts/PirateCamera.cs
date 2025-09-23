@@ -8,12 +8,12 @@ public class PirateCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (player == null || Linker.camera == null)
+        if (player == null || Camera.main == null)
         {
             return;
         }
 
-        Transform cameraTransform = Linker.camera.transform;
+        Transform cameraTransform = Camera.main.transform;
         
         Vector2 toPlayer = player.transform.position - cameraTransform.position;
         if (Mathf.Abs(toPlayer.x) < deadZone && Mathf.Abs(toPlayer.y) < deadZone)
@@ -32,7 +32,7 @@ public class PirateCamera : MonoBehaviour
         Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, Time.deltaTime * LerpSpeed);
         
         // Get the camera's half-size to calculate the correct clamping boundaries
-        Camera cam = Linker.camera;
+        Camera cam = Camera.main;
         float camHeight = cam.orthographicSize;
         float camWidth = camHeight * cam.aspect;
         // Clamp the lerped position within the background boundaries
