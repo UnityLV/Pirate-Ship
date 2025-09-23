@@ -12,8 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 532d6ca4b9dfd794eb0118a3f70bdfbf, type: 3}
   m_Name: FavouritesAsset
   m_EditorClassIdentifier: 
-  favs: []
+  favs:
+  - categoryId: 0
+    obj: {fileID: 102900000, guid: e5df368976fac8348b15b7dc29735809, type: 3}
+  - categoryId: 0
+    obj: {fileID: 102900000, guid: 2cda990e2423bbf4892e6590ba056729, type: 3}
   categories:
   - id: 0
     name: Scenes
-  nextCategoryId: 1
+  - id: 1
+    name: lllllllll
+  nextCategoryId: 2
