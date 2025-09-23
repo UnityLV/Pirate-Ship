@@ -1,8 +1,9 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyCollection : MonoBehaviour
+public class EnemyCollection : MonoBehaviour , IEnumerable<Enemy>
 {
     public List<Enemy> enemies = new List<Enemy>();
     public int Count  => enemies.Count;
@@ -21,10 +22,14 @@ public class EnemyCollection : MonoBehaviour
     {
         enemies.Remove(enemy);
     }
-    
-    public static implicit operator List<Enemy>(EnemyCollection collection)
+
+    public IEnumerator<Enemy> GetEnumerator()
     {
-        return collection.enemies;
+        return enemies.GetEnumerator();
     }
 
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
+    }
 }

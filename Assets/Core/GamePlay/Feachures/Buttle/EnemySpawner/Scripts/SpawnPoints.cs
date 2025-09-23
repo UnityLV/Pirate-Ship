@@ -33,8 +33,8 @@ public class SpawnPoints : MonoBehaviour
 
         // Calculate the new, larger bounds. We increase the size by 10% (1.1f).
         // Вычисляем новые, увеличенные границы. Увеличиваем размер на 10% (1.1f).
-        Vector3 newSize = initialBounds.size * spawnFromCenterDistance;
-        Bounds enlargedBounds = new Bounds(initialBounds.center, newSize);
+        Vector3 newSize = new Vector3(initialBounds.size.x * (spawnFromCenterDistance * 1.4f), initialBounds.size.y * spawnFromCenterDistance, initialBounds.size.z);
+        Bounds enlargedBounds = new Bounds(Vector3.zero, newSize);
 
         // Define the number of points to generate on each side of the perimeter.
         // Определяем количество точек для генерации на каждой стороне периметра.
@@ -107,18 +107,18 @@ public class SpawnPoints : MonoBehaviour
         // Добавляем точки для верхней и нижней сторон.
         for (int i = 0; i < pointsPerSide; i++)
         {
-            float x = min.x + i * widthStep - camWidth;
-            perimeterSpawnPoints.Add(new Vector3(x, max.y + camHeight, z)); // Top side
-            perimeterSpawnPoints.Add(new Vector3(x, min.y + camHeight, z)); // Bottom side
+            float x = min.x + i * widthStep ;
+            perimeterSpawnPoints.Add(new Vector3(x, max.y , z)); // Top side
+            perimeterSpawnPoints.Add(new Vector3(x, min.y , z)); // Bottom side
         }
 
         // Add points for the left and right sides (excluding corners to avoid duplicates).
         // Добавляем точки для левой и правой сторон (исключая углы, чтобы избежать дубликатов).
-        for (int i = 1; i < pointsPerSide - 1; i++)
+        for (int i = 0; i < pointsPerSide ; i++)
         {
-            float y = min.y + i * heightStep + camHeight;
-            perimeterSpawnPoints.Add(new Vector3(min.x - camWidth, y, z)); // Left side
-            perimeterSpawnPoints.Add(new Vector3(max.x - camWidth, y, z)); // Right side
+            float y = min.y + i * heightStep  ;
+            perimeterSpawnPoints.Add(new Vector3(min.x , y, z)); // Left side
+            perimeterSpawnPoints.Add(new Vector3(max.x , y, z)); // Right side
         }
     }
 
