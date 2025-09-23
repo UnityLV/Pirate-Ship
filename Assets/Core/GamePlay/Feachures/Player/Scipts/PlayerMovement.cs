@@ -1,8 +1,4 @@
-using System;
-using System.Data.Common;
 using UnityEngine;
-using UnityEngine.Serialization;
-using static Linker;
 
 public class PlayerMovement : MonoBehaviour
 {

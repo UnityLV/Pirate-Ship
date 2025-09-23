@@ -1,6 +1,4 @@
-﻿using System;
-using UnityEngine;
-using static Linker;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(Enemy))]
 [RequireComponent(typeof(Rigidbody2D))]

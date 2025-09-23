@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using static Linker;
+
 public class PlayerRotation : MonoBehaviour
 {
     private bool faceRight = true;
