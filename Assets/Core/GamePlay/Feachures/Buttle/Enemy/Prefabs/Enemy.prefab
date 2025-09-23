@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 252215710103254051}
   - component: {fileID: 823421994135224132}
   - component: {fileID: 7442578639853236785}
-  - component: {fileID: 1725847663814009327}
-  - component: {fileID: 55246506947306468}
+  - component: {fileID: 2495659188588842706}
+  - component: {fileID: 2284291254029951411}
+  - component: {fileID: 4212867286371075762}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -126,7 +127,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1
---- !u!114 &1725847663814009327
+--- !u!114 &2495659188588842706
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -135,11 +136,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 706013456960423811}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f62fd291291f6144b17cdd5b4de1d15, type: 3}
+  m_Script: {fileID: 11500000, guid: a4a9d8a1373d4e8d9452627e7b60ada3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  seconds: 50
---- !u!114 &55246506947306468
+  maxHealth: 2
+--- !u!114 &2284291254029951411
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -148,9 +149,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 706013456960423811}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d67b23cf772c4a2dbc4fa7713469a742, type: 3}
+  m_Script: {fileID: 11500000, guid: b2e1e5f09c9d406aaaa56a28f6dcb07d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageAmount: 1
+--- !u!114 &4212867286371075762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44dae832b40a8d14fb211f12f749fb64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab: {fileID: 1643583474476215199, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  spawnOffset: 0.2
+  FireRate: 0.5
+  BulletSpeed: 10
+  minimalDistanceToEnemy: 9
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

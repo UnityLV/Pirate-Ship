@@ -22,5 +22,7 @@ public class EnemyMovement : MonoBehaviour
         Vector3 direction = (player.position - transform.position).normalized;
 
         rb.linearVelocity = direction * speed;
+        bool faceRight = direction.x > 0;
+        transform.localScale= new Vector3(faceRight ? -1 : 1, 1, 1);
     }
 }

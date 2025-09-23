@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class DestroyOnTriggerEnterCollision : MonoBehaviour
+public class DestroyOnTrigger : MonoBehaviour
 {
     private void OnTriggerEnter2D(Collider2D other)
     {

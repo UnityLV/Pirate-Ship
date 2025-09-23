@@ -39,7 +39,7 @@ public class PlayerShooting : MonoBehaviour
         Vector2 toEnemyDirection = nearestEnemyPosition - playerPosition;
         Rigidbody2D bullet = Instantiate(bulletPrefab, (Vector2)(player.position + (Vector3)(toEnemyDirection.normalized * spawnOffset)),
             Quaternion.identity);
-        Destroy(bullet.gameObject, 1f);
+        Destroy(bullet.gameObject, 2f);
         bullet.linearVelocity = toEnemyDirection.normalized * BulletSpeed;
     }
 
