@@ -1,19 +1,19 @@
 using System;
 using UnityEngine;
-
+using static Linker;
 public class PirateCamera : MonoBehaviour
 {
     public float LerpSpeed = 5f;
     private void LateUpdate()
     {
-        if (PiratePlayer.Me == null)
+        if (player == null || Linker.camera == null)
         {
             return;
         }
 
         //lerp camera to player position
-        transform.position = Vector3.Lerp(transform.position,
-            new Vector3(PiratePlayer.Me.transform.position.x, PiratePlayer.Me.transform.position.y, transform.position.z),
+        Linker.camera.transform.position = 
+            Vector3.Lerp(transform.position, new Vector3(player.transform.position.x, player.transform.position.y, transform.position.z),
             Time.deltaTime * LerpSpeed);
     }
 }
