@@ -1,12 +1,21 @@
+using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EnemySpawner : MonoBehaviour
 {
     public Enemy enemyPrefab;
-    public float spawnRate = 5f;
-    private void Start()
+    public float spawnInterval = 5f;
+    private float timer;
+    
+    private void Update()
     {
-        InvokeRepeating(nameof(SpawnEnemy), spawnRate, spawnRate);
+        timer += Time.deltaTime;
+        if (timer >= spawnInterval)
+        {
+            timer = 0f;
+            SpawnEnemy();
+        }
     }
 
     private void SpawnEnemy()

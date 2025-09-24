@@ -1,14 +1,21 @@
-﻿using UnityEditor;
+﻿using System;
+using UnityEditor;
 using UnityEngine;
 
+[RequireComponent(typeof(Enemy))]
 public class EnemyShootingMedium : MonoBehaviour
 {
     public Rigidbody2D bulletPrefab;
     public float spawnOffset = 0.2f;
     public float FireRate;
     public float BulletSpeed;
-    public float minimalDistanceToEnemy = 4f;
     private float fireCooldown;
+    private Enemy enemy;
+
+    private void Awake()
+    {
+        enemy = GetComponent<Enemy>();
+    }
 
     private void Update()
     {
@@ -27,20 +34,21 @@ public class EnemyShootingMedium : MonoBehaviour
 
     private void Shoot()
     {
+        if (enemy.isVisible == false)
+        {
+            return;
+        }
+
         Vector2 playerPosition = player.position;
 
-        if (playerPosition == Vector2.zero || IsInsideAttackRange(playerPosition) == false)
+        if (playerPosition == Vector2.zero)
         {
             return;
         }
 
         Vector2 enemyPosition = transform.position;
         Vector2 toPlayerDirection = playerPosition - enemyPosition;
-        Debug.Log(toPlayerDirection);
-        if (Mathf.Abs(toPlayerDirection.x) > Mathf.Abs(toPlayerDirection.y))
-        {
-            return;
-        }
+
         Shoot(toPlayerDirection);
         ShootFan(toPlayerDirection, 20f);
     }
@@ -70,17 +78,5 @@ public class EnemyShootingMedium : MonoBehaviour
             Quaternion.identity);
         Destroy(bullet.gameObject, 10f);
         bullet.linearVelocity = direction.normalized * BulletSpeed;
-    }
-
-    private bool IsInsideAttackRange(Vector2 nearestEnemyPosition)
-    {
-        return (nearestEnemyPosition - (Vector2)transform.position).sqrMagnitude <
-               minimalDistanceToEnemy * minimalDistanceToEnemy;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Handles.DrawWireDisc(transform.position, Vector3.forward, minimalDistanceToEnemy);
     }
 }

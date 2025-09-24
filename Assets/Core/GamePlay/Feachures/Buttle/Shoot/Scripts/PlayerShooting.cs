@@ -9,7 +9,6 @@ public class PlayerShooting : MonoBehaviour
     public float spawnOffset = 0.2f;
     public float FireRate;
     public float BulletSpeed;
-    public float minimalDistanceToEnemy = 4f;
     private float fireCooldown;
 
     private void Update()
@@ -29,9 +28,9 @@ public class PlayerShooting : MonoBehaviour
 
     private void Shoot()
     {
-        Vector2 nearestEnemyPosition = GetNearestEnemyPosition();
+        Vector2 nearestEnemyPosition = GetNearestEnemyPosition(out Enemy nearest);
 
-        if (nearestEnemyPosition == Vector2.zero || IsInsideAttackRange(nearestEnemyPosition) == false)
+        if (nearestEnemyPosition == Vector2.zero || nearest.isVisible == false)
         {
             return;
         }
@@ -42,17 +41,14 @@ public class PlayerShooting : MonoBehaviour
         Destroy(bullet.gameObject, 2f);
         bullet.linearVelocity = toEnemyDirection.normalized * BulletSpeed;
     }
+    
 
-    private bool IsInsideAttackRange(Vector2 nearestEnemyPosition)
-    {
-        return (nearestEnemyPosition - (Vector2)player.position).sqrMagnitude < minimalDistanceToEnemy * minimalDistanceToEnemy;
-    }
-
-    private Vector2 GetNearestEnemyPosition()
+    private Vector2 GetNearestEnemyPosition(out Enemy enemyNearest)
     {
         Vector3 playerPosition = player.position;
         float nearestDistance = float.MaxValue;
         Vector2 nearestEnemyPosition = Vector2.zero;
+        enemyNearest = null;
         foreach (var enemy in enemyCollection)
         {
             float distance = (playerPosition - enemy.transform.position).sqrMagnitude;
@@ -60,19 +56,11 @@ public class PlayerShooting : MonoBehaviour
             {
                 nearestDistance = distance;
                 nearestEnemyPosition = enemy.transform.position;
+                enemyNearest = enemy;
             }
         }
 
         return nearestEnemyPosition;
     }
-
-    private void OnDrawGizmos()
-    {
-        if (player == null)
-        {
-            return;
-        }
-        Gizmos.color = Color.red;
-        Handles.DrawWireDisc(player.position, Vector3.forward, minimalDistanceToEnemy);
-    }
+    
 }

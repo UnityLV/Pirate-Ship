@@ -1,9 +1,8 @@
+using System;
 using UnityEditor;
 using UnityEngine;
 
-using UnityEditor;
-using UnityEngine;
-
+[RequireComponent(typeof(Enemy))]
 public class EnemyShooting : MonoBehaviour
 {
     public Rigidbody2D bulletPrefab;
@@ -12,6 +11,12 @@ public class EnemyShooting : MonoBehaviour
     public float BulletSpeed;
     public float minimalDistanceToEnemy = 4f;
     private float fireCooldown;
+    private Enemy enemy;
+
+    private void Awake()
+    {
+        enemy = GetComponent<Enemy>();
+    }
 
     private void Update()
     {
@@ -30,6 +35,11 @@ public class EnemyShooting : MonoBehaviour
 
     private void Shoot()
     {
+        if (enemy.isVisible == false)
+        {
+            return;
+        }
+
         Vector2 nearestEnemyPosition = player.position;
 
         if (nearestEnemyPosition == Vector2.zero || IsInsideAttackRange(nearestEnemyPosition) == false)
