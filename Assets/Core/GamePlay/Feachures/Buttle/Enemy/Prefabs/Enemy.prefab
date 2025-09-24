@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2495659188588842706}
   - component: {fileID: 2284291254029951411}
   - component: {fileID: 4212867286371075762}
+  - component: {fileID: 5685741275454660471}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -171,6 +172,22 @@ MonoBehaviour:
   FireRate: 0.5
   BulletSpeed: 10
   minimalDistanceToEnemy: 15
+--- !u!114 &5685741275454660471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cd08a8e3789a134eb44e1f2c53116f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  toDrop: 6
+  coins:
+  - cost: 1
+    prefab: {fileID: 7173790500014582746, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

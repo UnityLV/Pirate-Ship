@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -5,9 +6,20 @@ public class Enemy : MonoBehaviour
     public bool isVisible = false;
 
 
-    private void OnEnable()
+    private async void OnEnable()
     {
-        enemyCollection.FuckMe(this);
+        try
+        {
+            while (enemyCollection == null)
+            {
+                await Awaitable.NextFrameAsync();
+            }
+            enemyCollection.FuckMe(this);
+        }
+        catch (Exception e)
+        {
+            throw; // TODO handle exception
+        }
     }
 
     private void OnDisable()
