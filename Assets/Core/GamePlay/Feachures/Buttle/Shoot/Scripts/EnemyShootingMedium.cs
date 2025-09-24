@@ -11,6 +11,7 @@ public class EnemyShootingMedium : MonoBehaviour
     public float BulletSpeed;
     private float fireCooldown;
     private Enemy enemy;
+    public float minimalDistanceToEnemy = 4f;
 
     private void Awake()
     {
@@ -41,7 +42,7 @@ public class EnemyShootingMedium : MonoBehaviour
 
         Vector2 playerPosition = player.position;
 
-        if (playerPosition == Vector2.zero)
+        if (playerPosition == Vector2.zero || IsInsideAttackRange(playerPosition) == false)
         {
             return;
         }
@@ -51,6 +52,12 @@ public class EnemyShootingMedium : MonoBehaviour
 
         Shoot(toPlayerDirection);
         ShootFan(toPlayerDirection, 20f);
+    }
+
+    private bool IsInsideAttackRange(Vector2 nearestEnemyPosition)
+    {
+        return (nearestEnemyPosition - (Vector2)transform.position).sqrMagnitude <
+               minimalDistanceToEnemy * minimalDistanceToEnemy;
     }
 
     private void ShootFan(Vector2 mainDirection, float angle)
@@ -78,5 +85,11 @@ public class EnemyShootingMedium : MonoBehaviour
             Quaternion.identity);
         Destroy(bullet.gameObject, 10f);
         bullet.linearVelocity = direction.normalized * BulletSpeed;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Handles.color = Color.red;
+        Handles.DrawWireDisc(transform.position, Vector3.forward, minimalDistanceToEnemy);
     }
 }

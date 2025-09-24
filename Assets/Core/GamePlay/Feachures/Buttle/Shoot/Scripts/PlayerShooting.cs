@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -28,9 +29,9 @@ public class PlayerShooting : MonoBehaviour
 
     private void Shoot()
     {
-        Vector2 nearestEnemyPosition = GetNearestEnemyPosition(out Enemy nearest);
+        Vector2 nearestEnemyPosition = GetNearestVisibleEnemyPosition(out Enemy nearest);
 
-        if (nearestEnemyPosition == Vector2.zero || nearest.isVisible == false)
+        if (nearestEnemyPosition == Vector2.zero)
         {
             return;
         }
@@ -43,13 +44,13 @@ public class PlayerShooting : MonoBehaviour
     }
     
 
-    private Vector2 GetNearestEnemyPosition(out Enemy enemyNearest)
+    private Vector2 GetNearestVisibleEnemyPosition(out Enemy enemyNearest)
     {
         Vector3 playerPosition = player.position;
         float nearestDistance = float.MaxValue;
         Vector2 nearestEnemyPosition = Vector2.zero;
         enemyNearest = null;
-        foreach (var enemy in enemyCollection)
+        foreach (var enemy in enemyCollection.Where(e => e.isVisible))
         {
             float distance = (playerPosition - enemy.transform.position).sqrMagnitude;
             if (distance < nearestDistance)

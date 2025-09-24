@@ -1,4 +1,5 @@
 using System.Collections;
+using Sirenix.OdinInspector.Editor.Validation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -42,9 +43,7 @@ public class SceneLoader : MonoBehaviour
         // 5. Hide the scene as it loads
         // We do this to prevent flickering or objects appearing before the scene is ready
         gameplayLoadOperation.allowSceneActivation = false;
-
-     
-
+        
         float timeStartedAnimation = Time.time;
         float minLoadingTime = 2f; // Minimum time to show the loading screen
         
