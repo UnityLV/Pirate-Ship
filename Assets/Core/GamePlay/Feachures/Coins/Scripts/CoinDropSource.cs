@@ -8,8 +8,8 @@ public class CoinDropSource : MonoBehaviour
 {
     public int toDrop;
     public CoinConfig[] coins;
-
     private bool isExitingPlayMode = false;
+    
     // Этот метод вызывается, когда компонент включается
     void OnEnable()
     {
@@ -27,7 +27,7 @@ public class CoinDropSource : MonoBehaviour
         EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
 #endif
     }
-
+#if UNITY_EDITOR
     // Этот метод будет вызван при каждом изменении состояния режима игры
     private void OnPlayModeStateChanged(PlayModeStateChange state)
     {
@@ -37,6 +37,7 @@ public class CoinDropSource : MonoBehaviour
             isExitingPlayMode = true;
         }
     }
+#endif
     private void OnDestroy()
     {
         
@@ -56,7 +57,8 @@ public class CoinDropSource : MonoBehaviour
                 break;
             }
 
-            var coin = Instantiate(maxCost.prefab, transform.position, Quaternion.identity);
+            Coin? coin = Instantiate(maxCost.prefab, transform.position, Quaternion.identity);
+            coin.cost = maxCost.cost;
             leftToDrop -= maxCost.cost;
             
             coin.GetComponent<Rigidbody2D>().AddForce(Random.insideUnitCircle * 9, ForceMode2D.Impulse);
