@@ -1,0 +1,9 @@
+﻿using System;
+
+#pragma warning disable CS8601
+[Serializable]
+public class UserData
+{
+    public int[] Equipped;
+    public int ProgressionLevel;
+}
