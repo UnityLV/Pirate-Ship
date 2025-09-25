@@ -7,6 +7,13 @@
       "dependencies": {},
       "hash": "dcb90c5ff6d81da7a940f1fca198128636abbda3"
     },
+    "com.inspiaaa.unityhfsm": {
+      "version": "https://github.com/Inspiaaa/UnityHFSM.git#upm",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "270e954ed07b882b5feb154110492789829e8c31"
+    },
     "com.singularitygroup.hotreload": {
       "version": "file:com.singularitygroup.hotreload",
       "depth": 0,
