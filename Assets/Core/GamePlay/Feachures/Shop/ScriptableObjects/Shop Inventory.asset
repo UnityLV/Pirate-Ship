@@ -12,20 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcf2473c82ad49c380829486533bf4bb, type: 3}
   m_Name: Shop Inventory
   m_EditorClassIdentifier: 
-  Data:
+  _collection:
     Items:
     - Id: 1
-      Sprite: {fileID: 21300000, guid: 08c1fa6351174a9439d97cfc9d3307cc, type: 3}
+      Sprite: {fileID: 21300000, guid: 8ee87fe5c39a74984a26d9d78ea521bd, type: 3}
       UnlockLevel: 0
+      Stats: []
     - Id: 2
-      Sprite: {fileID: 21300000, guid: 08c1fa6351174a9439d97cfc9d3307cc, type: 3}
+      Sprite: {fileID: 21300000, guid: 47ccca4fcf1ce44b090a5dd5c1434dd3, type: 3}
       UnlockLevel: 0
+      Stats: []
     - Id: 3
-      Sprite: {fileID: 21300000, guid: 08c1fa6351174a9439d97cfc9d3307cc, type: 3}
+      Sprite: {fileID: 21300000, guid: bc94b9fd4e65841a58603e462db43761, type: 3}
       UnlockLevel: 0
+      Stats: []
     - Id: 4
-      Sprite: {fileID: 21300000, guid: 08c1fa6351174a9439d97cfc9d3307cc, type: 3}
+      Sprite: {fileID: 21300000, guid: 32081fefdf91244d5903702039542124, type: 3}
       UnlockLevel: 0
+      Stats: []
     - Id: 5
-      Sprite: {fileID: 21300000, guid: 08c1fa6351174a9439d97cfc9d3307cc, type: 3}
+      Sprite: {fileID: 21300000, guid: ada557d7fa45a497883ff8ec350fcc28, type: 3}
       UnlockLevel: 0
+      Stats: []

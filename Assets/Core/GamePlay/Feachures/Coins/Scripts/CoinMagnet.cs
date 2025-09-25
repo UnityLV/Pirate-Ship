@@ -81,36 +81,51 @@ public class CoinMagnet : MonoBehaviour
             }
 
 
-            float delta = Mathf.Abs((Mathf.DeltaAngle(stickAngle, angle)));
-            if (delta is > 19 and < 22)
-            {
-                if (angle is > 65 and < 70)
-                {
-                    stickForce = Vector2.zero;
-                }
-
-                if (angle is > 155 and < 160)
-                {
-                    stickForce = Vector2.zero;
-                }
-
-                if (angle is > 245 and < 250)
-                {
-                    stickForce = Vector2.zero;
-                }
-
-                if (angle is > 335 and < 340)
-                {
-                    stickForce = Vector2.zero;
-                }
-            }
-            Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
-            float magnetLeftFactor = 0.05f;
-            Vector3 newMagnetData = Vector3.Lerp(coin.magnetLinesStickForce, (Vector3)stickForce, magnetLeftFactor);
+            stickForce = AntiJittering(stickAngle, angle, stickForce);
+            //Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
+            Vector3 newMagnetData = Vector3.Lerp(coin.magnetLinesStickForce, (Vector3)stickForce, 0.05f);
             coin.magnetLinesStickForce = newMagnetData;
             coin.transform.position += (direction.normalized * force * Time.fixedDeltaTime * power) + newMagnetData;
-            Debug.Log(Mathf.DeltaAngle(stickAngle, angle) + $"Angle {angle} StickAngle {stickAngle}");
+            //Debug.Log(Mathf.DeltaAngle(stickAngle, angle) + $"Angle {angle} StickAngle {stickAngle}");
         }
+    }
+
+    
+    /// <summary>
+    /// remove jittering when angle is close to stick angle
+    /// </summary>
+    /// <param name="stickAngle"></param>
+    /// <param name="angle"></param>
+    /// <param name="stickForce"></param>
+    /// <returns></returns>
+    private static Vector2 AntiJittering(float stickAngle, float angle, Vector2 stickForce)
+    {
+        float delta = Mathf.Abs((Mathf.DeltaAngle(stickAngle, angle)));
+
+        if (delta is > 19 and < 22)
+        {
+            if (angle is > 65 and < 70)
+            {
+                stickForce = Vector2.zero;
+            }
+
+            if (angle is > 155 and < 160)
+            {
+                stickForce = Vector2.zero;
+            }
+
+            if (angle is > 245 and < 250)
+            {
+                stickForce = Vector2.zero;
+            }
+
+            if (angle is > 335 and < 340)
+            {
+                stickForce = Vector2.zero;
+            }
+        }
+
+        return stickForce;
     }
 
     private float ClosestAngle(float angle)

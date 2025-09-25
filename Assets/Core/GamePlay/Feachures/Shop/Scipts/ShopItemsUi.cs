@@ -5,55 +5,56 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 #pragma warning disable CS8601
+
 public class ShopItemsUi : MonoBehaviour
 {
-    public ShopItemUI itemPrefab;
+    public ItemUi itemPrefab;
 
     private void OnEnable()
     {
-        ShowItems(shopInventory, userData);
+        ShowItems(itemsInventory, userData);
     }
 
-    public void ShowItems(ShopInventoryData shopInventoryData, UserData userData)
+    public void ShowItems(ItemsCollection itemsCollection, UserData userData)
     {
         if (transform.IsItemsCreated() == false)
         {
-            CreateItemUiForEveryInventoryItem(shopInventoryData, itemPrefab, transform);
+            CreateItemUiForEveryInventoryItem(itemsCollection, itemPrefab, transform);
         }
 
-        SetDataInItems(shopInventoryData, userData, transform.Items());
+        SetDataInItems(itemsCollection, userData, transform.Items());
     }
 
-    private void SetDataInItems(ShopInventoryData shopInventoryData, UserData userData, IEnumerable<ShopItemUI> items)
+    private void SetDataInItems(ItemsCollection itemsCollection, UserData userData, IEnumerable<ItemUi> items)
     {
-        foreach ((var data, var ui) in shopInventoryData.Items.Zip(items, (itemData, itemUI) => (itemData, itemUI)))
+        foreach ((var data, var ui) in itemsCollection.Items.Zip(items, (itemData, itemUI) => (itemData, itemUI)))
         {
             ui.SetData(data.Id, data.Sprite, ChooseItemState(data, userData));
         }
     }
 
-    private void CreateItemUiForEveryInventoryItem(ShopInventoryData shopInventoryData, ShopItemUI prefab,
+    private void CreateItemUiForEveryInventoryItem(ItemsCollection itemsCollection, ItemUi prefab,
         Transform parent)
     {
-        for (var i = 0; i < shopInventoryData.Items.Length; i++)
+        for (var i = 0; i < itemsCollection.Items.Length; i++)
         {
             Instantiate(prefab, parent);
         }
     }
 
-    private ShopItemState ChooseItemState(ShopInventoryData.ShopInventoryDataItem item, UserData userData)
+    private ItemUiState ChooseItemState(ItemsCollection.Item item, UserData userData)
     {
         if (userData.ProgressionLevel < item.UnlockLevel)
         {
-            return ShopItemState.Locked;
+            return ItemUiState.Locked;
         }
 
         if (userData.Equipped.Contains(item.Id))
         {
-            return ShopItemState.Equipped;
+            return ItemUiState.Equipped;
         }
 
-        return ShopItemState.Available;
+        return ItemUiState.Available;
     }
 }
 
@@ -64,11 +65,11 @@ public static class ShopItemsExtensions
         return itemsContainer.childCount > 0;
     }
 
-    public static IEnumerable<ShopItemUI> Items(this Transform itemsContainer)
+    public static IEnumerable<ItemUi> Items(this Transform itemsContainer)
     {
         foreach (Transform child in itemsContainer)
         {
-            yield return child.GetComponent<ShopItemUI>();
+            yield return child.GetComponent<ItemUi>();
         }
     }
 }

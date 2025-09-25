@@ -1,6 +1,7 @@
 global using static Linker; //во имя Глеба
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Linker : MonoBehaviour
 {
@@ -13,15 +14,15 @@ public class Linker : MonoBehaviour
     public static Func<Vector3> nextSpawnPoint;
     public static EnemyCollection enemyCollection;
 
-    public static ShopInventory shopInventory;
+    public static ItemsInventory itemsInventory;
     public static UserData userData;
 
-    public ShopInventory ShopInventory;
+    [FormerlySerializedAs("ShopInventory")] public ItemsInventory _itemsInventory;
     public UserData UserData;
 
     private void Awake()
     {
-        shopInventory = ShopInventory;
+        itemsInventory = _itemsInventory;
         userData = UserData;
     }
 }

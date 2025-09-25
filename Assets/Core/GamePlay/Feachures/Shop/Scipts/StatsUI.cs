@@ -5,14 +5,6 @@ public class StatsUI : MonoBehaviour
 {
     public StatRow[] statRows;
 
-    private void Awake()
-    {
-        foreach (StatType type in Enum.GetValues(typeof(StatType)))
-        {
-            SetStatLevel(type, 1);
-        }
-    }
-
     public void SetStatLevel(StatType statType, int value)
     {
         foreach (var statRow in statRows)

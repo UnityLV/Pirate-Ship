@@ -6,4 +6,5 @@ public class UserData
 {
     public int[] Equipped;
     public int ProgressionLevel;
+    public static int MaxEquippedItems = 5;
 }
