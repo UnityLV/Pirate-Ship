@@ -52,6 +52,7 @@ internal class EnterGameGuideState : StateBase<string>
 
         fadeScreen.gameObject.SetActive(true);
         guideScreen.gameObject.SetActive(true);
+        inGameMenu.gameObject.SetActive(false);
         Time.timeScale = 0;
     }
 

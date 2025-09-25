@@ -2401,7 +2401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4e4a1c8f7124ad1b23e8ab538e2b3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemPrefab: {fileID: 0}
+  itemPrefab: {fileID: 7907455753831458069, guid: bd5fedd7ce3491f4bb99ff79b411fd73, type: 3}
 --- !u!1 &7972243907741346261
 GameObject:
   m_ObjectHideFlags: 0

@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
         player.transform.Translate(direction.normalized * Time.deltaTime * FinalSpeed * magnitude);
     }
     
+    Vector3 direction = Vector3.zero;
     private void FixedUpdate()
     {
         //return;
@@ -34,8 +35,18 @@ public class PlayerMovement : MonoBehaviour
         {
             return;
         }
+
+        if (joystick.Input == Vector3.zero)
+        {
+            direction = Vector3.Lerp(direction, joystick.Input, Time.deltaTime * 5);
+        }
+        else
+        {
+            direction = joystick.Input;
+        }
     
-        Vector3 direction = joystick.Input;
+        
+        Debug.logger.Log(direction);
         float magnitude = speedCurve.Evaluate(direction.magnitude);
     
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();

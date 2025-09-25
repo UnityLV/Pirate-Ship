@@ -38,7 +38,8 @@ public class ItemUi : MonoBehaviour, IPointerClickHandler
     [Button]
     public void OnPointerClick(PointerEventData eventData)
     {
-        OnClick?.Invoke(Id, this);
+        Debug.Log("Click");
+            OnClick?.Invoke(Id, this);
         OnClicked?.Invoke();
     }
 }
