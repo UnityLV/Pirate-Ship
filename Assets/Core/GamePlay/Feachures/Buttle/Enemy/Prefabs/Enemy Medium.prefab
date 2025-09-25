@@ -170,7 +170,7 @@ MonoBehaviour:
   spawnOffset: 0.2
   FireRate: 0.5
   BulletSpeed: 10
-  minimalDistanceToEnemy: 15
+  minimalDistanceToEnemy: 55
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,7 +5,7 @@ public class PirateCamera : MonoBehaviour
     public float deadZone = 0.1f;
     public Vector2 Offset;
     public float LerpSpeed = 5f;
-
+    private Vector3 aheadDirection;
     private void LateUpdate()
     {
         if (player == null || Camera.main == null)
@@ -28,6 +28,10 @@ public class PirateCamera : MonoBehaviour
             cameraTransform.position.z
         );
 
+        // Vector3 aheadPosition = playerRB.linearVelocity;
+        // aheadDirection = Vector3.Lerp(aheadDirection, aheadPosition, LerpSpeed * Time.deltaTime * 0.01f);
+        // targetPosition += aheadPosition;
+        
         // Interpolate the camera towards the target position
         Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, Time.deltaTime * LerpSpeed);
         

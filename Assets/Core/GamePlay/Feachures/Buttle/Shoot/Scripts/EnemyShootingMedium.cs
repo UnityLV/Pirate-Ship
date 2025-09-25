@@ -28,6 +28,10 @@ public class EnemyShootingMedium : MonoBehaviour
         fireCooldown -= Time.deltaTime * FireRate;
         if (fireCooldown <= 0)
         {
+            if (enemy.isVisible == false)
+            {
+                return;
+            }
             Shoot();
             fireCooldown = 1;
         }
@@ -35,10 +39,7 @@ public class EnemyShootingMedium : MonoBehaviour
 
     private void Shoot()
     {
-        if (enemy.isVisible == false)
-        {
-            return;
-        }
+     
 
         Vector2 playerPosition = player.position;
 

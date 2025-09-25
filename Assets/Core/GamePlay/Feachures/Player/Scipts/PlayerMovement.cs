@@ -46,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
         }
     
         
-        Debug.logger.Log(direction);
+        Debug.unityLogger.Log(direction);
         float magnitude = speedCurve.Evaluate(direction.magnitude);
     
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
