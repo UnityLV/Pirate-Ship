@@ -33,7 +33,7 @@ public class GameStateMachine : MonoBehaviour
 
     private void OnDestroy()
     {
-        sm.OnExit();
+        //sm.OnExit();
     }
 }
 
@@ -81,6 +81,15 @@ public class GameplayState : StateBase<string>
     public override void OnExit()
     {
         Debug.Log("GameplayState OnExit");
+        if (joystickRect == null)
+        {
+            return;
+        }
+
+        if (joystickRect.gameObject == null)
+        {
+            return;
+        }
 
         joystickRect?.gameObject?.SetActive(false);
     }
@@ -152,6 +161,7 @@ public class GameplayMenuState : StateBase<string>
     public override void OnExit()
     {
         Debug.Log("GameplayMenuState OnExit");
-        inGameMenu?.gameObject?.SetActive(false);
+        
+        inGameMenu.gameObject.SetActive(false);
     }
 }

@@ -740,6 +740,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8765064878160415205}
+  - component: {fileID: 1328021748977743510}
   m_Layer: 5
   m_Name: Stat
   m_TagString: Untagged
@@ -768,6 +769,29 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 518.47, y: 36.48}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1328021748977743510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6259886832552957626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c007570321d125d419bcf6cfd24746f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statsRow:
+  - {fileID: 3363847332156242728}
+  - {fileID: 7711047750604278188}
+  - {fileID: 3132454439067672263}
+  - {fileID: 8610850563453754919}
+  - {fileID: 6945341971051293364}
+  - {fileID: 7456908501655878559}
+  - {fileID: 4820206088325042885}
+  - {fileID: 154074411372388504}
+  activeColor: {r: 0.22327036, g: 1, b: 0.98636675, a: 1}
+  inactiveColor: {r: 0.22352943, g: 1, b: 0.98823535, a: 0.31764707}
 --- !u!1 &7947426661962224372
 GameObject:
   m_ObjectHideFlags: 0

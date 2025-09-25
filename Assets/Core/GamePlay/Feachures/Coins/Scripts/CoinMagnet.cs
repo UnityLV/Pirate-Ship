@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = System.Random;
+using Vector2 = UnityEngine.Vector2;
+using Vector3 = UnityEngine.Vector3;
 
 [RequireComponent(typeof(CircleCollider2D))]
 public class CoinMagnet : MonoBehaviour
@@ -40,7 +42,6 @@ public class CoinMagnet : MonoBehaviour
             Vector3 pos = coin.transform.position;
             pos -= transform.position;
 
-
             //есть направление stickAngle моента когда движеться к нам дожна притягиваться и к этому направления чтобы если монет много они бы выстроились в полоску
             //Debug.unityLogger.Log(angle);
             // // считаем движение
@@ -48,12 +49,15 @@ public class CoinMagnet : MonoBehaviour
             float magnitude = direction.magnitude;
             float power = forceCurve.Evaluate((1f - Mathf.Clamp01(magnitude / collider.radius)));
 
-            float stickPoser = 0.01f;
-            float step = force * stickPoser * (1 - Mathf.Clamp01(magnitude / collider.radius)); // сила сдвига для одного шага
+            float stickPoser = 0.05f;
+            float step = force * stickPoser *
+                         (1 - Mathf.Clamp01(magnitude / collider.radius)); // сила сдвига для одного шага
+            //Debug.DrawRay(coin.transform.position, Vector3.one * (1 - Mathf.Clamp01(magnitude / collider.radius)) , Color.red);
 
-            float angle = ((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360) - 22.5f % 360;
+            float angleOffcet = -22.5f;
+            float angle = (((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360) + angleOffcet) % 360;
             float stickAngle = ClosestAngle(angle);
-        
+
             Vector2 stickForce = Vector3.zero;
 
             // float noizeSize = magnitude / 100;
@@ -75,17 +79,37 @@ public class CoinMagnet : MonoBehaviour
                 case 270: stickForce.x -= step; break;
                 case 315: stickForce.y += step; break;
             }
-            
-            //Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
 
-            float value = (Mathf.Abs(Mathf.DeltaAngle(stickAngle, angle)));
-            if (value is > 19 and < 23)
+
+            float delta = Mathf.Abs((Mathf.DeltaAngle(stickAngle, angle)));
+            if (delta is > 19 and < 22)
             {
-                stickForce = Vector2.zero;
-            }
+                if (angle is > 65 and < 70)
+                {
+                    stickForce = Vector2.zero;
+                }
 
-            coin.transform.position += (direction.normalized * force * Time.fixedDeltaTime * power) + (Vector3)stickForce;
-            //Debug.Log(Mathf.DeltaAngle(stickAngle,angle));
+                if (angle is > 155 and < 160)
+                {
+                    stickForce = Vector2.zero;
+                }
+
+                if (angle is > 245 and < 250)
+                {
+                    stickForce = Vector2.zero;
+                }
+
+                if (angle is > 335 and < 340)
+                {
+                    stickForce = Vector2.zero;
+                }
+            }
+            Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
+            float magnetLeftFactor = 0.05f;
+            Vector3 newMagnetData = Vector3.Lerp(coin.magnetLinesStickForce, (Vector3)stickForce, magnetLeftFactor);
+            coin.magnetLinesStickForce = newMagnetData;
+            coin.transform.position += (direction.normalized * force * Time.fixedDeltaTime * power) + newMagnetData;
+            Debug.Log(Mathf.DeltaAngle(stickAngle, angle) + $"Angle {angle} StickAngle {stickAngle}");
         }
     }
 
