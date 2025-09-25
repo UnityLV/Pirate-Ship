@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 [CreateAssetMenu]
 public class ItemsInventory : ScriptableObject
 {
-    [FormerlySerializedAs("Data")] public ItemsCollection collection;
+    public ItemsCollection collection;
 
     private Dictionary<int, ItemsCollection.Item>? _fastSearchItems = null;
     

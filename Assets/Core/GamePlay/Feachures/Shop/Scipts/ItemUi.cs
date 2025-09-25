@@ -1,5 +1,7 @@
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -8,29 +10,35 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Image))]
 public class ItemUi : MonoBehaviour, IPointerClickHandler
 {
+    public UnityEvent OnClicked;
     public Image background;
     public Image image;
-    private int Id;
+    public int Id;
 
-    public static Action<int> OnClick;
+    public static Action<int, ItemUi> OnClick;
 
     public void SetData(int id, Sprite? sprite, ItemUiState uiState)
     {
         Id = id;
         background.raycastTarget = uiState == ItemUiState.Available;
+
         image.color = uiState switch
         {
-            ItemUiState.Locked => new Color(0, 0, 0, 0.5f),
-            ItemUiState.Equipped => new Color(1, 1, 1, 0),
+            ItemUiState.Locked => Color.clear + Color.black,
+            ItemUiState.Hidden => Color.clear,
+            ItemUiState.Equipped => Color.clear,
             ItemUiState.Available => Color.white,
             ItemUiState.Unclickable => Color.white,
             _ => Color.magenta
         };
         image.sprite = uiState == ItemUiState.Equipped ? null : sprite;
+        
     }
 
+    [Button]
     public void OnPointerClick(PointerEventData eventData)
     {
-        OnClick?.Invoke(Id);
+        OnClick?.Invoke(Id, this);
+        OnClicked?.Invoke();
     }
 }

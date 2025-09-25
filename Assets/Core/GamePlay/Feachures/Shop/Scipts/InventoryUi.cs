@@ -5,8 +5,12 @@ using UnityEngine;
 public class InventoryUi : MonoBehaviour
 {
     public StatsUI statsUI;
-    
-    
+
+    private void Start()
+    {
+        ShowInventory();
+    }
+
     public void ShowInventory()
     {
         DrawStats(statsUI);
@@ -14,18 +18,22 @@ public class InventoryUi : MonoBehaviour
 
     private void DrawStats(StatsUI statsUI)
     {
-        int baseStatValue = 1;
         Dictionary<StatType, int> stats = new();
         
+        int baseStatValue = 1;
+        foreach (StatType stat in Enum.GetValues(typeof(StatType)))
+        {
+            stats[stat] = baseStatValue;
+        }
+
         foreach (var itemId in userData.Equipped)
         {
-            if (itemId == 0) continue;
             ItemsCollection.Item item = itemsInventory.GetItemById(itemId);
             foreach (var stat in item.Stats)
             {
                 if (stats.ContainsKey(stat.Type))
                 {
-                    stats[stat.Type] += stat.Value + baseStatValue;
+                    stats[stat.Type] += stat.Value;
                 }
                 else
                 {

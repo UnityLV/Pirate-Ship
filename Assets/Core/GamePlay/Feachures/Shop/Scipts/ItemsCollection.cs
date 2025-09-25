@@ -13,7 +13,7 @@ public class ItemsCollection
         public Sprite Sprite;
         public int UnlockLevel;
         public Stat[] Stats;
-
+        public int Price;
 
         [Serializable]
         public class Stat

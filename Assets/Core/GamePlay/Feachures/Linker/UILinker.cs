@@ -11,6 +11,7 @@ public class UILinker : MonoBehaviour
     [SerializeField] private RectTransform _joystick;
     [SerializeField] private RectTransform _countdownScreen;
     [SerializeField] private ButtonPressFlag _menuButton;
+    [SerializeField] private PopUp _popUp;
 
     public static RectTransform inGameMenu;
     public static RectTransform fadeScreen;
@@ -18,6 +19,7 @@ public class UILinker : MonoBehaviour
     public static RectTransform joystickRect;
     public static RectTransform countdownScreen;
     public static ButtonPressFlag menuButton;
+    public static PopUp popUp;
 
     private void Awake()
     {
@@ -27,5 +29,6 @@ public class UILinker : MonoBehaviour
         joystickRect = _joystick;
         countdownScreen = _countdownScreen;
         menuButton = _menuButton;
+        popUp = _popUp;
     }
 }

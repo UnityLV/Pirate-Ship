@@ -5,4 +5,5 @@ public enum ItemUiState
     Available,
     Equipped,
     Unclickable,
+    Hidden
 }

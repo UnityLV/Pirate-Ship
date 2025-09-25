@@ -17,12 +17,12 @@ public class Linker : MonoBehaviour
     public static ItemsInventory itemsInventory;
     public static UserData userData;
 
-    [FormerlySerializedAs("ShopInventory")] public ItemsInventory _itemsInventory;
+    public ItemsInventory ItemsInventory;
     public UserData UserData;
 
     private void Awake()
     {
-        itemsInventory = _itemsInventory;
+        itemsInventory = ItemsInventory;
         userData = UserData;
     }
 }
