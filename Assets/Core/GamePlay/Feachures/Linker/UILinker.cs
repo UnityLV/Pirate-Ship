@@ -1,5 +1,7 @@
-﻿using System;
+﻿global using static UILinker;
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UILinker : MonoBehaviour
 {
@@ -7,17 +9,23 @@ public class UILinker : MonoBehaviour
     [SerializeField] private RectTransform _fadeScreen;
     [SerializeField] private RectTransform _guideScreen;
     [SerializeField] private RectTransform _joystick;
+    [SerializeField] private RectTransform _countdownScreen;
+    [SerializeField] private ButtonPressFlag _menuButton;
 
-    public static RectTransform InGameMenu;
-    public static RectTransform FadeScreen;
-    public static RectTransform GuideScreen;
-    public static RectTransform Joystick;
+    public static RectTransform inGameMenu;
+    public static RectTransform fadeScreen;
+    public static RectTransform guideScreen;
+    public static RectTransform joystickRect;
+    public static RectTransform countdownScreen;
+    public static ButtonPressFlag menuButton;
 
     private void Awake()
     {
-        InGameMenu = _inGameMenu;
-        FadeScreen = _fadeScreen;
-        GuideScreen = _guideScreen;
-        Joystick = _joystick;
+        inGameMenu = _inGameMenu;
+        fadeScreen = _fadeScreen;
+        guideScreen = _guideScreen;
+        joystickRect = _joystick;
+        countdownScreen = _countdownScreen;
+        menuButton = _menuButton;
     }
 }

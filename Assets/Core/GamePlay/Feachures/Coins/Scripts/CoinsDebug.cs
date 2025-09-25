@@ -21,7 +21,7 @@ public class CoinsDebug : MonoBehaviour
 
     private void SpawnCoin()
     {
-        Vector2 spawnPoint = (Vector2)transform.position + ( edge ? Random.insideUnitCircle.normalized : Random.insideUnitCircle * distance);
+        Vector2 spawnPoint = (Vector2)transform.position + ( edge ? Random.insideUnitCircle.normalized * distance : Random.insideUnitCircle * distance);
         Instantiate(coinPrefab, spawnPoint, Quaternion.identity);
     }
 

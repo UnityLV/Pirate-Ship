@@ -48,10 +48,10 @@ public class CoinMagnet : MonoBehaviour
             float magnitude = direction.magnitude;
             float power = forceCurve.Evaluate((1f - Mathf.Clamp01(magnitude / collider.radius)));
 
-            float stickPoser = 0.004f;
+            float stickPoser = 0.01f;
             float step = force * stickPoser * (1 - Mathf.Clamp01(magnitude / collider.radius)); // сила сдвига для одного шага
 
-            float angle = ((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360)  % 360;
+            float angle = ((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360) - 22.5f % 360;
             float stickAngle = ClosestAngle(angle);
         
             Vector2 stickForce = Vector3.zero;
@@ -76,9 +76,16 @@ public class CoinMagnet : MonoBehaviour
                 case 315: stickForce.y += step; break;
             }
             
-            Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
+            //Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
+
+            float value = (Mathf.Abs(Mathf.DeltaAngle(stickAngle, angle)));
+            if (value is > 19 and < 23)
+            {
+                stickForce = Vector2.zero;
+            }
 
             coin.transform.position += (direction.normalized * force * Time.fixedDeltaTime * power) + (Vector3)stickForce;
+            //Debug.Log(Mathf.DeltaAngle(stickAngle,angle));
         }
     }
 
