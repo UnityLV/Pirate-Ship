@@ -13,9 +13,20 @@ public class ShopItemsUi : MonoBehaviour
     private void OnEnable()
     {
         ShowItems(itemsInventory, userData);
+        ItemBuySystem.ItemBought += OnItemBought;
     }
 
-    public void ShowItems(ItemsCollection itemsCollection, UserData userData)
+    private void OnDisable()
+    {
+        ItemBuySystem.ItemBought -= OnItemBought;
+    }
+
+    private void OnItemBought(int id)
+    {
+        ShowItems(itemsInventory, userData);
+    }
+
+    private void ShowItems(ItemsCollection itemsCollection, UserData userData)
     {
         if (transform.IsItemsCreated() == false)
         {
@@ -55,21 +66,5 @@ public class ShopItemsUi : MonoBehaviour
         }
 
         return ItemUiState.Available;
-    }
-}
-
-public static class ShopItemsExtensions
-{
-    public static bool IsItemsCreated(this Transform itemsContainer)
-    {
-        return itemsContainer.childCount > 0;
-    }
-
-    public static IEnumerable<ItemUi> Items(this Transform itemsContainer)
-    {
-        foreach (Transform child in itemsContainer)
-        {
-            yield return child.GetComponent<ItemUi>();
-        }
     }
 }

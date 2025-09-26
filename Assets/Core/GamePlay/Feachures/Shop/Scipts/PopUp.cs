@@ -11,7 +11,7 @@ public class PopUp : MonoBehaviour
     public Button acceptButton;
     public Button declineButton;
 
-    public void Shop(PopUpData data)
+    public void Show(PopUpData data)
     {
         titleText.text = data.Title;
         descriptionText.text = data.Description;

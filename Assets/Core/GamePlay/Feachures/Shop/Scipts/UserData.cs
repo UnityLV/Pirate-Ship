@@ -13,8 +13,5 @@ public class UserData
     public Action Updated;
     
     
-    public bool UserHaveThisItem(int id)
-    {
-        return Equipped.Contains(id);
-    }
+
 }

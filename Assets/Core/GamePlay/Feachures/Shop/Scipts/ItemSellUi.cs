@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 #pragma warning disable CS8601 // Possible null reference assignment.
 
-public class ItemSellButton : MonoBehaviour
+public class ItemSellUi : MonoBehaviour
 {
     public Button button;
     public TMP_Text aboutItemText;
@@ -39,7 +39,7 @@ public class ItemSellButton : MonoBehaviour
         }
     }
 
-    private static bool UserHaveThisItem(int id) => userData.UserHaveThisItem(id);
+    private static bool UserHaveThisItem(int id) => Extension.UserHaveThisItem(id);
 
     private void DisableOffer()
     {
@@ -50,7 +50,7 @@ public class ItemSellButton : MonoBehaviour
     private void EnableOffer(int itemId)
     {
         button.gameObject.SetActive(true);
-        aboutItemText.text = "Sell for " + ItemSellSystem.CalculateSellPrice(itemId) + " coins";
+        aboutItemText.text = "Sell for " + Extension.CalculateSellPrice(itemId) + " coins";
         
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(() =>
