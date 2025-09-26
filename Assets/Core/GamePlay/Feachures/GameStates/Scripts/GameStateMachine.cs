@@ -11,10 +11,10 @@ public class GameStateMachine : MonoBehaviour
     {
         sm = new StateMachine();
 
+        sm.AddState(nameof(GameplayMenuState), new GameplayMenuState(sm));
         sm.AddState(nameof(EnterGameGuideState), new EnterGameGuideState(sm));
         sm.AddState(nameof(CountDownEnterGameplayState), new CountDownEnterGameplayState(sm));
         sm.AddState(nameof(GameplayState), new GameplayState());
-        sm.AddState(nameof(GameplayMenuState), new GameplayMenuState(sm));
         
         sm.AddTransition(nameof(EnterGameGuideState), nameof(GameplayState), t => Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended);
         sm.AddTransition(nameof(GameplayState), nameof(GameplayMenuState), t => menuButton.IsPressed);

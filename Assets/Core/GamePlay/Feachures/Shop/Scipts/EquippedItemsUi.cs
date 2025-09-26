@@ -4,11 +4,7 @@ using UnityEngine;
 public class EquippedItemsUi : MonoBehaviour
 {
     public ItemUi[] ItemsUi;
-
-    private void Start()
-    {
-        ShowItems(userData, itemsInventory);
-    }
+    
 
     public void ShowItems(UserData userData, ItemsInventory items)
     {

@@ -15,7 +15,7 @@ public class Coin : MonoBehaviour
             return;
         }
 
-        coinsCounter.coins += cost;
+        userData.coins += cost;
         Destroy(gameObject);
     }
 

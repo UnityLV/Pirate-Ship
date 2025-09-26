@@ -1879,6 +1879,7 @@ MonoBehaviour:
   UserData:
     Equipped: 01000000
     ProgressionLevel: 0
+    coins: 0
 --- !u!114 &1305114382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2812,7 +2813,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.14117648}
+  m_Color: {r: 0.29559743, g: 0.29559743, b: 0.29559743, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2975,6 +2976,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2094993301}
   m_CullTransparentMesh: 1
+--- !u!114 &2109571904 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 712350471346146969, guid: 0ef3ef82819187a4dbd24c80ede2ab56, type: 3}
+  m_PrefabInstance: {fileID: 20879696889048972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44d2f74e513f4940bb6e2a7bdb6d8387, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2146834353
 GameObject:
   m_ObjectHideFlags: 0
@@ -3615,6 +3627,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4972600052860283683, guid: 0ef3ef82819187a4dbd24c80ede2ab56, type: 3}
+      propertyPath: equippedItemsUi
+      value: 
+      objectReference: {fileID: 2109571904}
     - target: {fileID: 5183911578211201625, guid: 0ef3ef82819187a4dbd24c80ede2ab56, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

@@ -5,46 +5,21 @@ using UnityEngine;
 public class InventoryUi : MonoBehaviour
 {
     public StatsUI statsUI;
+    public EquippedItemsUi equippedItemsUi;
 
-    private void Start()
+    private void Awake()
+    {
+        userData.Updated += ShowInventory;
+    }
+
+    private void OnEnable()
     {
         ShowInventory();
     }
 
-    public void ShowInventory()
+    private void ShowInventory()
     {
-        DrawStats(statsUI);
-    }
-
-    private void DrawStats(StatsUI statsUI)
-    {
-        Dictionary<StatType, int> stats = new();
-        
-        int baseStatValue = 1;
-        foreach (StatType stat in Enum.GetValues(typeof(StatType)))
-        {
-            stats[stat] = baseStatValue;
-        }
-
-        foreach (var itemId in userData.Equipped)
-        {
-            ItemsCollection.Item item = itemsInventory.GetItemById(itemId);
-            foreach (var stat in item.Stats)
-            {
-                if (stats.ContainsKey(stat.Type))
-                {
-                    stats[stat.Type] += stat.Value;
-                }
-                else
-                {
-                    stats[stat.Type] = stat.Value;
-                }
-            }
-        }
-
-        foreach ((StatType key, int value) in stats)
-        {
-            statsUI.SetStatLevel(key, value);
-        }
+        statsUI.DrawStats(userData, itemsInventory);
+        equippedItemsUi.ShowItems(userData, itemsInventory);
     }
 }
