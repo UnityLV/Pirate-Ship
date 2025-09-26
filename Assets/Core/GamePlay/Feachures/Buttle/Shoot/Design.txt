@@ -1,0 +1,8 @@
+1 level Damage 10 - 1 s ball - 10 damage
+2 level Damage 16 - 2 s ball - 8 + 8 damage
+3 level Damage 20 - 1 m ball - 20 damage
+4 level Damage 25 - 1 m ball - 15 damage + 2x s ball 5 damage
+5 level Damage 30 - 2 m ball - 15 damage
+6 level Damage 35 - 1 b ball - 15 damage + 2x s ball 10 damage
+7 level Damage 50 - 2 b ball - 15 damage + 2x m ball 10 damage
+8 level Damage 65 - 3 b ball - 15 damage + 2x m ball 10 damage

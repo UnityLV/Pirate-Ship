@@ -4,25 +4,36 @@ using UnityEngine;
 
 public class ShipUpgradeSystem : MonoBehaviour
 {
-    private Dictionary<StatType, IUpgradeApplier> appliers = new();
-    
+    private readonly Dictionary<StatType, IUpgradeApplier> appliers = new()
+    {
+        [StatType.Damage] = new DamageUpgradeApplier(),
+    };
 
     private void OnEnable()
     {
-        userData.Updated += OnUserDataUpdated;
+        userData.Updated += TriggerUpgradeAppliers;
     }
 
     private void OnDisable()
     {
-        userData.Updated -= OnUserDataUpdated;
+        userData.Updated -= TriggerUpgradeAppliers;
     }
 
-    private void OnUserDataUpdated()
+    private void TriggerUpgradeAppliers()
     {
+        Dictionary<StatType, int> playerStats = CalculateStatsLevels();
         foreach ((StatType key, IUpgradeApplier? value) in appliers)
         {
-            
+            value?.Apply(playerStats[key]);
         }
+    }
+}
+
+public class DamageUpgradeApplier : IUpgradeApplier
+{
+    public void Apply(int level)
+    {
+        //set damage level
     }
 }
 

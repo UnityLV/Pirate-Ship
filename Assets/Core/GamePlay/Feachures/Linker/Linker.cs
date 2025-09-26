@@ -18,6 +18,9 @@ public class Linker : MonoBehaviour
     public static ItemsInventory itemsInventory;
     public static UserData userData;
 
+    public static PlayerShootingSystem playerShootingSystem;
+    public static PlayerShootingRotator shootingRotator;
+
     public ItemsInventory ItemsInventory;
     public UserData UserData;
 
@@ -25,5 +28,21 @@ public class Linker : MonoBehaviour
     {
         itemsInventory = ItemsInventory;
         userData = UserData;
+    }
+
+    private void OnDestroy()
+    {
+        // === Зануление всех статических полей ===
+        gameBounds = null;
+        joystick = null;
+        player = null;
+        playerRB = null;
+        playerMovement = null;
+        nextSpawnPoint = null; 
+        enemyCollection = null;
+        itemsInventory = null;
+        userData = null;
+        playerShootingSystem = null;
+        // =======================================
     }
 }
