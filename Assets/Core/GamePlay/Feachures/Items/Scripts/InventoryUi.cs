@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class InventoryUi : MonoBehaviour
 {
-    public StatsUI statsUI;
+    public InventoryStatsUI statsUI;
     public EquippedItemsUi equippedItemsUi;
 
     private void Awake()
@@ -19,7 +19,7 @@ public class InventoryUi : MonoBehaviour
 
     private void ShowInventory()
     {
-        statsUI.DrawStats(userData, itemsInventory);
-        equippedItemsUi.ShowItems(userData, itemsInventory);
+        statsUI.DrawStats();
+        equippedItemsUi.ShowItems();
     }
 }

@@ -166,11 +166,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 1643583474476215199, guid: b61c36843bf82634e87740a827366da9, type: 3}
-  spawnOffset: 0.2
-  FireRate: 0.5
+  bulletPrefab: {fileID: 1964155544866292346, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  FireRate: 0.3
   BulletSpeed: 10
-  minimalDistanceToEnemy: 55
+  extraBulletsCount: 2
+  bulletsSeparateAngle: 20
+  bulletsOffcetAngle: 0
+  spawnOffset: 0.2
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

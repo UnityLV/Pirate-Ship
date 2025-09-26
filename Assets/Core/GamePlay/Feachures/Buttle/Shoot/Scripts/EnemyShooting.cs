@@ -1,15 +1,19 @@
-using System;
+﻿using System;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Enemy))]
 public class EnemyShooting : MonoBehaviour
 {
-    public Rigidbody2D bulletPrefab;
-    public float spawnOffset = 0.2f;
+    public BallMovement bulletPrefab;
     public float FireRate;
     public float BulletSpeed;
-    public float minimalDistanceToEnemy = 4f;
+    public int extraBulletsCount;
+    public float bulletsSeparateAngle = 20;
+    public float bulletsOffcetAngle = 0;
+    public float spawnOffset = 0.2f;
     private float fireCooldown;
     private Enemy enemy;
 
@@ -30,8 +34,10 @@ public class EnemyShooting : MonoBehaviour
         {
             if (enemy.isVisible == false)
             {
+                fireCooldown = Random.value * 0.5f;
                 return;
             }
+
             Shoot();
             fireCooldown = 1;
         }
@@ -39,33 +45,51 @@ public class EnemyShooting : MonoBehaviour
 
     private void Shoot()
     {
-    
+        Vector2 playerPosition = player.position;
 
-        Vector2 nearestEnemyPosition = player.position;
-
-        if (nearestEnemyPosition == Vector2.zero || IsInsideAttackRange(nearestEnemyPosition) == false)
+        if (playerPosition == Vector2.zero)
         {
             return;
         }
 
-        Vector2 playerPosition = transform.position;
-        Vector2 toEnemyDirection = nearestEnemyPosition - playerPosition;
-        Rigidbody2D bullet = Instantiate(bulletPrefab,
-            (Vector2)(transform.position + (Vector3)(toEnemyDirection.normalized * spawnOffset)),
+        Vector2 enemyPosition = transform.position;
+        Vector2 toPlayerDirection = playerPosition - enemyPosition;
+
+        ShootWithAngle(toPlayerDirection, bulletsOffcetAngle);
+        float nextAngle = bulletsSeparateAngle;
+
+        for (int i = 0; i < extraBulletsCount; i++)
+        {
+            if (i % 2 == 0)
+            {
+                ShootWithAngle(toPlayerDirection, bulletsOffcetAngle + nextAngle);
+            }
+            else
+            {
+                ShootWithAngle(toPlayerDirection, bulletsOffcetAngle - nextAngle);
+                nextAngle += bulletsSeparateAngle;
+            }
+        }
+    }
+
+    private void ShootWithAngle(Vector3 direction, float angle)
+    {
+        // Преобразуем направление в угол в градусах
+        float mainAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        float newAngle = mainAngle + angle;
+
+        Vector2 newDirection = new Vector2(Mathf.Cos(newAngle * Mathf.Deg2Rad), Mathf.Sin(newAngle * Mathf.Deg2Rad));
+
+        Shoot(newDirection);
+    }
+
+    private void Shoot(Vector2 direction)
+    {
+        BallMovement bullet = Instantiate(bulletPrefab,
+            (Vector2)(transform.position + (Vector3)(direction.normalized * spawnOffset)),
             Quaternion.identity);
         Destroy(bullet.gameObject, 10f);
-        bullet.linearVelocity = toEnemyDirection.normalized * BulletSpeed;
-    }
-
-    private bool IsInsideAttackRange(Vector2 nearestEnemyPosition)
-    {
-        return (nearestEnemyPosition - (Vector2)transform.position).sqrMagnitude <
-               minimalDistanceToEnemy * minimalDistanceToEnemy;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Handles.DrawWireDisc(transform.position, Vector3.forward, minimalDistanceToEnemy);
+        bullet.direction = direction.normalized * BulletSpeed;
     }
 }

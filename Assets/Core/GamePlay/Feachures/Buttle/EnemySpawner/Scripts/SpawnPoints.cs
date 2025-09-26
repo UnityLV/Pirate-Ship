@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Camera))]
 // This class handles the generation of spawn points around an enlarged game boundary.
@@ -27,7 +28,7 @@ public class SpawnPoints : MonoBehaviour
 
         do
         {
-            lastUsedIndex = (lastUsedIndex + 1) % perimeterSpawnPoints.Count;
+            lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0,5)) % perimeterSpawnPoints.Count;
             position = perimeterSpawnPoints[lastUsedIndex] + (Vector3)(Vector2)Camera.main.transform.position;
         } while (bounds.Contains(position) == false);
 

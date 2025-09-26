@@ -6,11 +6,11 @@ public class EquippedItemsUi : MonoBehaviour
     public ItemUi[] ItemsUi;
     
 
-    public void ShowItems(UserData userData, ItemsInventory items)
+    public void ShowItems()
     {
         for (int i = 0; i < userData.Equipped.Length; i++)
         {
-            ItemsCollection.Item equipped = items[userData.Equipped[i]];
+            ItemsCollection.Item equipped = itemsInventory[userData.Equipped[i]];
             ItemsUi[i].SetData(equipped.Id,equipped.Sprite,ItemUiState.Available);
         }
 

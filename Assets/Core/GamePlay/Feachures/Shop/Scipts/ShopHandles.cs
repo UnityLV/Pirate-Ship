@@ -1,4 +1,6 @@
-﻿using System;
+﻿global using static ShopHandles;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -7,6 +9,7 @@ public static class ShopHandles
 {
     public static bool UnequipItem(int itemId)
     {
+        Debug.unityLogger.Log("UnequipItem");
         if (UserHaveThisItem(itemId, out int indexOf) == false)
         {
             Debug.LogError("You attempted to unequip an item you do NOT have");
@@ -51,12 +54,17 @@ public static class ShopHandles
         }
     }
 
+    public static void AddUserMoney(int amount)
+    {
+        userData.coins += amount;
+    }
+
     public static bool UserHaveThisItem(int itemId, out int index)
     {
         index = Array.IndexOf(userData.Equipped, itemId);
         return index != -1;
     }
-    
+
     public static bool UserHaveThisItem(int itemId)
     {
         return UserHaveThisItem(itemId, out _);
@@ -73,9 +81,43 @@ public static class ShopHandles
         return (int)(item.Price);
     }
 
+    public static ItemsCollection.Item.Stat[] GetItemStats(int itemId)
+    {
+        return itemsInventory.GetItemById(itemId).Stats;
+    }
+
     public static int CalculateSellPrice(int itemId)
     {
         ItemsCollection.Item item = itemsInventory.GetItemById(itemId);
         return (int)(item.Price * 0.75f);
+    }
+
+    public static Dictionary<StatType, int> CalculateStatsLevels()
+    {
+        Dictionary<StatType, int> stats = new();
+
+        int baseStatValue = 1;
+        foreach (StatType stat in Enum.GetValues(typeof(StatType)))
+        {
+            stats[stat] = baseStatValue;
+        }
+
+        foreach (var itemId in userData.Equipped)
+        {
+            ItemsCollection.Item item = itemsInventory.GetItemById(itemId);
+            foreach (var stat in item.Stats)
+            {
+                if (stats.ContainsKey(stat.Type))
+                {
+                    stats[stat.Type] += stat.Value;
+                }
+                else
+                {
+                    stats[stat.Type] = stat.Value;
+                }
+            }
+        }
+
+        return stats;
     }
 }

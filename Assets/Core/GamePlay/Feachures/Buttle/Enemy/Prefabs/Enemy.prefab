@@ -15,8 +15,8 @@ GameObject:
   - component: {fileID: 7442578639853236785}
   - component: {fileID: 2495659188588842706}
   - component: {fileID: 2284291254029951411}
-  - component: {fileID: 4212867286371075762}
   - component: {fileID: 5685741275454660471}
+  - component: {fileID: 704093330616147091}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -155,23 +155,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageAmount: 1
---- !u!114 &4212867286371075762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44dae832b40a8d14fb211f12f749fb64, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 1643583474476215199, guid: b61c36843bf82634e87740a827366da9, type: 3}
-  spawnOffset: 0.2
-  FireRate: 0.5
-  BulletSpeed: 10
-  minimalDistanceToEnemy: 55
 --- !u!114 &5685741275454660471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,6 +171,25 @@ MonoBehaviour:
   coins:
   - cost: 1
     prefab: {fileID: 7173790500014582746, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
+--- !u!114 &704093330616147091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab: {fileID: 1964155544866292346, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  FireRate: 0.5
+  BulletSpeed: 10
+  extraBulletsCount: 0
+  bulletsSeparateAngle: 20
+  bulletsOffcetAngle: 0
+  spawnOffset: 0.2
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

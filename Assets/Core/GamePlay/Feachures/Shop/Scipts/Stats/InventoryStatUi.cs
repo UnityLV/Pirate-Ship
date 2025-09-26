@@ -3,7 +3,7 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityHFSM;
 
-public class StatUi : MonoBehaviour
+public class InventoryStatUi : MonoBehaviour
 {
     public Image[] statsRow;
 

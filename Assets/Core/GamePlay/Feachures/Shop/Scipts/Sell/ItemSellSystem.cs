@@ -11,6 +11,11 @@ public class ItemSellSystem : MonoBehaviour
         ItemSellUi.SellOfferAsk += AskForSell;
     }
 
+    private void OnDestroy()
+    {
+        ItemSellUi.SellOfferAsk -= AskForSell;
+    }
+
     private void AskForSell(int itemId)
     {
         Sell(itemId);
@@ -30,7 +35,7 @@ public class ItemSellSystem : MonoBehaviour
     {
         if (ShopHandles.UnequipItem(id))
         {
-            userData.coins += ShopHandles.CalculateSellPrice(id);
+            ShopHandles.AddUserMoney(ShopHandles.CalculateSellPrice(id));
             userData.Updated?.Invoke();
             ItemSold?.Invoke();
         }

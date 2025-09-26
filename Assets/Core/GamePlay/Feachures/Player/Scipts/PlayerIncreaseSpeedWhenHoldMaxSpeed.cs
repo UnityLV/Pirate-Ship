@@ -22,7 +22,7 @@ public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
 
         float magnitude = direction.magnitude; //normalize magnitude
 
-        if (magnitude > 0.99f)
+        if (magnitude > 0.9f)
         {
             holdMaxSpeedTime += Time.deltaTime * increaseSpeedRate;
         }

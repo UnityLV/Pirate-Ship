@@ -1,11 +1,12 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 public class Health : MonoBehaviour
 {
     public int maxHealth = 100;
-    private int currentHealth;
-
-    private void Start()
+    public int currentHealth;
+    public event Action<int> HealthChanged;
+    private void Awake()
     {
         currentHealth = maxHealth;
     }
@@ -13,13 +14,14 @@ public class Health : MonoBehaviour
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+        HealthChanged?.Invoke(currentHealth);
         if (currentHealth <= 0)
         {
             Die();
         }
     }
 
-    private void Die()
+    protected virtual void Die()
     {
         Destroy(gameObject);
     }

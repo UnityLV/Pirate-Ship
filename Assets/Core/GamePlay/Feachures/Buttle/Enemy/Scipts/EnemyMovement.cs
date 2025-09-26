@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 [RequireComponent(typeof(Enemy))]
 [RequireComponent(typeof(Rigidbody2D))]
@@ -23,6 +24,6 @@ public class EnemyMovement : MonoBehaviour
 
         rb.linearVelocity = direction * speed;
         bool faceRight = direction.x > 0;
-        transform.localScale= new Vector3(faceRight ? -1 : 1, 1, 1);
+        transform.localScale = new Vector3(faceRight ? -1 : 1, 1, 1);
     }
 }
