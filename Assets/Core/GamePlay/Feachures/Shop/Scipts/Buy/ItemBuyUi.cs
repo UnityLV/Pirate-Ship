@@ -24,7 +24,7 @@ public class ItemBuyUi : MonoBehaviour
 
     private void OnItemClicked(int id, ItemUi itemUi)
     {
-        if (Extension.UserHaveThisItem(id) == false)
+        if (ShopHandles.UserHaveThisItem(id) == false)
         {
             EnableOffer(id);
         }
@@ -37,7 +37,7 @@ public class ItemBuyUi : MonoBehaviour
     private void EnableOffer(int itemId)
     {
         button.gameObject.SetActive(true);
-        aboutItemText.text = $"Buy item {itemId} for " + Extension.CalculatePrice(itemId) + "$";
+        aboutItemText.text = $"Buy item {itemId} for " + ShopHandles.CalculatePrice(itemId) + "$";
 
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(() => { ItemBuyAsk?.Invoke(itemId); });

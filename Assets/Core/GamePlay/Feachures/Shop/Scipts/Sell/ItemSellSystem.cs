@@ -16,7 +16,7 @@ public class ItemSellSystem : MonoBehaviour
         Sell(itemId);
         return; //fuck who asked you?
         //shop pop up for accepting sell
-        int sellPrice = Extension.CalculateSellPrice(itemId);
+        int sellPrice = ShopHandles.CalculateSellPrice(itemId);
         popUp.Show(new PopUp.PopUpData(
             $"Are you sure you want to sell this item for {sellPrice}?",
             "Sell item?",
@@ -28,9 +28,9 @@ public class ItemSellSystem : MonoBehaviour
 
     private void Sell(int id)
     {
-        if (Extension.UnequipItem(id))
+        if (ShopHandles.UnequipItem(id))
         {
-            userData.coins += Extension.CalculateSellPrice(id);
+            userData.coins += ShopHandles.CalculateSellPrice(id);
             userData.Updated?.Invoke();
             ItemSold?.Invoke();
         }

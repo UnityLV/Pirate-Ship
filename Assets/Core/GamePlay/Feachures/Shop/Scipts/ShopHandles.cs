@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 #pragma warning disable CS8601
-public static class Extension
+public static class ShopHandles
 {
     public static bool UnequipItem(int itemId)
     {
