@@ -10,11 +10,7 @@ public class PlayerShootingSystem : MonoBehaviour
 
     private float fireCooldown;
     private List<PlayerBallsSpawner> activeSpawners = new();
-
-    private void Awake()
-    {
-        playerShootingSystem = this;
-    }
+    
 
     public void StartMe(PlayerBallsSpawner spawner)
     {

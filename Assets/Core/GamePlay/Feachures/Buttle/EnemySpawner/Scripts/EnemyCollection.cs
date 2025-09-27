@@ -3,15 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyCollection : MonoBehaviour , IEnumerable<Enemy>
+public class EnemyCollection : MonoBehaviour, IEnumerable<Enemy>
 {
     public List<Enemy> enemies = new List<Enemy>();
-    public int Count  => enemies.Count;
-
-    private void Awake()
-    {
-        enemyCollection = this;
-    }
+    public int Count => enemies.Count;
 
     public void FuckMe(Enemy enemy)
     {

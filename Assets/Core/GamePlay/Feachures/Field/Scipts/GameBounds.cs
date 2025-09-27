@@ -18,7 +18,6 @@ public class GameBounds : MonoBehaviour
         minY = bounds.min.y;
         maxY = bounds.max.y;
 
-        Linker.gameBounds = this;
     }
 
     public static implicit operator Bounds(GameBounds gameBounds)

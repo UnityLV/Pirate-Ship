@@ -9,7 +9,7 @@ using Vector3 = UnityEngine.Vector3;
 public class CoinMagnet : MonoBehaviour
 {
     public float force = 5f;
-
+    public bool edgeStick = false;
     public AnimationCurve forceCurve;
 
     //все объекты что в он колладер триггер входят мы притягиваем к себе
@@ -48,40 +48,43 @@ public class CoinMagnet : MonoBehaviour
             Vector3 direction = (transform.position - coin.transform.position);
             float magnitude = direction.magnitude;
             float power = forceCurve.Evaluate((1f - Mathf.Clamp01(magnitude / collider.radius)));
-
-            float stickPoser = 0.05f;
-            float step = force * stickPoser *
-                         (1 - Mathf.Clamp01(magnitude / collider.radius)); // сила сдвига для одного шага
-            //Debug.DrawRay(coin.transform.position, Vector3.one * (1 - Mathf.Clamp01(magnitude / collider.radius)) , Color.red);
-
-            float angleOffcet = -22.5f;
-            float angle = (((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360) + angleOffcet) % 360;
-            float stickAngle = ClosestAngle(angle);
-
             Vector2 stickForce = Vector3.zero;
-
-            // float noizeSize = magnitude / 100;
-            // float noizeScale = 0.3f;
-            // Vector3 stickForce = new Vector3(Mathf.PerlinNoise1D(noizeSize)- 0.5f, Mathf.PerlinNoise1D(noizeSize + 1000) - 0.5f,0);
-            // stickForce *= noizeScale;
-
-            switch (stickAngle)
+            if (edgeStick)
             {
-                case 0: stickForce.y -= step; break;
-                case 45: stickForce.x -= step; break;
+                float stickPoser = 0.05f;
+                float step = force * stickPoser *
+                             (1 - Mathf.Clamp01(magnitude / collider.radius)); // сила сдвига для одного шага
+                //Debug.DrawRay(coin.transform.position, Vector3.one * (1 - Mathf.Clamp01(magnitude / collider.radius)) , Color.red);
 
-                case 90: stickForce.x += step; break;
-                case 135: stickForce.y -= step; break;
+                float angleOffcet = -22.5f;
+                float angle = (((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360) + angleOffcet) % 360;
+                float stickAngle = ClosestAngle(angle);
 
-                case 180: stickForce.y += step; break;
-                case 225: stickForce.x += step; break;
+          
 
-                case 270: stickForce.x -= step; break;
-                case 315: stickForce.y += step; break;
+                // float noizeSize = magnitude / 100;
+                // float noizeScale = 0.3f;
+                // Vector3 stickForce = new Vector3(Mathf.PerlinNoise1D(noizeSize)- 0.5f, Mathf.PerlinNoise1D(noizeSize + 1000) - 0.5f,0);
+                // stickForce *= noizeScale;
+
+                switch (stickAngle)
+                {
+                    case 0: stickForce.y -= step; break;
+                    case 45: stickForce.x -= step; break;
+
+                    case 90: stickForce.x += step; break;
+                    case 135: stickForce.y -= step; break;
+
+                    case 180: stickForce.y += step; break;
+                    case 225: stickForce.x += step; break;
+
+                    case 270: stickForce.x -= step; break;
+                    case 315: stickForce.y += step; break;
+                }
+
+                stickForce = AntiJittering(stickAngle, angle, stickForce);
             }
-
-
-            stickForce = AntiJittering(stickAngle, angle, stickForce);
+           
             //Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
             Vector3 newMagnetData = Vector3.Lerp(coin.magnetLinesStickForce, (Vector3)stickForce, 0.05f);
             coin.magnetLinesStickForce = newMagnetData;
@@ -90,7 +93,6 @@ public class CoinMagnet : MonoBehaviour
         }
     }
 
-    
     /// <summary>
     /// remove jittering when angle is close to stick angle
     /// </summary>

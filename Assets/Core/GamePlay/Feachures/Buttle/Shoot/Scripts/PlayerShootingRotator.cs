@@ -4,10 +4,6 @@ using UnityEngine;
 
 public class PlayerShootingRotator : MonoBehaviour
 {
-    private void Awake()
-    {
-        shootingRotator = this;
-    }
 
     [Button]
     public void SetDirection(Vector2 dir)

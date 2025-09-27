@@ -23,7 +23,7 @@ public class PlayerBallsSpawner : MonoBehaviour
 
     private void OnDisable()
     {
-        playerShootingSystem.Forget(this);
+        playerShootingSystem?.Forget(this);
     }
 
     public void Spawn()

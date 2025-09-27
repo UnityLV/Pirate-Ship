@@ -7,20 +7,17 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public float AdditionalHoldSpeed;
 
     private float FinalSpeed => Speed + AdditionalHoldSpeed;
-    private void Awake()
-    {
-        playerMovement = this;
-    }
+
 
     private void Update()
     {
         return;
-        if (joystick == null || player == null)
+        if (input == null || player == null)
         {
             return;
         }
 
-        Vector3 direction = joystick.Input;
+        Vector3 direction = input.GetDirection();
 
         float magnitude = direction.magnitude; 
         magnitude = speedCurve.Evaluate(magnitude);
@@ -31,25 +28,24 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         //return;
-        if (joystick == null || player == null)
+        if (input == null || player == null)
         {
-            return;
+            //return;
         }
 
-        if (joystick.Input == Vector3.zero)
+        if (input.GetDirection() == Vector2.zero)
         {
-            direction = Vector3.Lerp(direction, joystick.Input, Time.deltaTime * 5);
+            direction = Vector3.Lerp(direction, input.GetDirection(), Time.deltaTime * 5);
         }
         else
         {
-            direction = joystick.Input;
+            direction = input.GetDirection();
         }
 
         float magnitude = speedCurve.Evaluate(direction.magnitude);
     
-        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
     
-        rb.linearVelocity = direction.normalized * (FinalSpeed * magnitude);
+        playerRB.linearVelocity = direction.normalized * (FinalSpeed * magnitude);
     }
 
     private void OnGUI()
