@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
@@ -14,6 +15,8 @@ public class SpawnPoints : MonoBehaviour
     // A list to store the generated spawn points.
     private List<Vector3> perimeterSpawnPoints = new List<Vector3>();
     private int lastUsedIndex = -1;
+
+    public Vector3 bossSpawnPoint;
 
     public Vector3 GetNextSpawnPoint()
     {
@@ -51,6 +54,9 @@ public class SpawnPoints : MonoBehaviour
         // Генерируем точки по периметру.
         GeneratePerimeterPoints(enlargedBounds, spawnPointsCount);
 
+        bossSpawnPoint = perimeterSpawnPoints.OrderByDescending(p => p.y).First(p => p.x >= 0);
+        bossSpawnPoint.x = 0;
+        
         Linker.nextSpawnPoint = GetNextSpawnPoint;
     }
 
@@ -136,5 +142,9 @@ public class SpawnPoints : MonoBehaviour
             Gizmos.color = Color.red;
             Gizmos.DrawSphere(spawnPoint + Camera.main.transform.position, 0.2f);
         }
+        Gizmos.color = Color.red;
+        Gizmos.DrawSphere(bossSpawnPoint + Camera.main.transform.position, 0.5f);
+
     }
 }
+

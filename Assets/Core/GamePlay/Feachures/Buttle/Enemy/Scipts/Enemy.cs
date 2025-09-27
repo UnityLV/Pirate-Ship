@@ -5,7 +5,6 @@ public class Enemy : MonoBehaviour
 {
     public bool isVisible = false;
 
-
     private async void OnEnable()
     {
         try
@@ -18,7 +17,7 @@ public class Enemy : MonoBehaviour
         }
         catch (Exception e)
         {
-            throw; // TODO handle exception
+           Debug.LogError("Error");
         }
     }
 

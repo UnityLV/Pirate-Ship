@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: -2853970820681521739}
   - component: {fileID: 1697219835146551247}
   - component: {fileID: 2688064370323202229}
+  - component: {fileID: 1844923563225526683}
   m_Layer: 7
   m_Name: Enemy Shark
   m_TagString: Untagged
@@ -103,6 +104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 2
+  currentHealth: 0
 --- !u!114 &5685741275454660471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,6 +199,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d67b23cf772c4a2dbc4fa7713469a742, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1844923563225526683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2fedaf436dc4f978eb3f0cc6e094ba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShouldTrigger: 1
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

@@ -116,12 +116,12 @@ TextureImporter:
       name: msedge_LgOztGQ2oe_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 222
-        height: 148
+        x: 38
+        y: 11
+        width: 145
+        height: 102
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 70bfc6d5716d0374ba11d8918e75e3db
     internalID: 0
     vertices: []
     indices: 
@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      msedge_LgOztGQ2oe_0: 3238663820654026824
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

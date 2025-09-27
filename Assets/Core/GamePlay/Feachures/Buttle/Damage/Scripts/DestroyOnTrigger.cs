@@ -11,6 +11,7 @@ public class DestroyOnTrigger : MonoBehaviour
                 dropSource.toDrop = 0;
             }
         }
+  
         Destroy(gameObject);
     }
 }

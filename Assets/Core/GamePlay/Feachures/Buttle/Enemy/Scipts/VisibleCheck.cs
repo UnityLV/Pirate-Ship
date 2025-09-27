@@ -1,27 +1,28 @@
 ﻿using UnityEngine;
 
 [RequireComponent(typeof(Renderer))]
-public class EnemyVisibleCheck : MonoBehaviour
+public class VisibleCheck : MonoBehaviour
 {
+    public bool isVisible;
     private void OnBecameVisible()
     {
         Enemy enemy = GetComponentInParent<Enemy>();
-        if (enemy == null)
+        if (enemy != null)
         {
-            return;
+            enemy.isVisible = true;
         }
 
-        enemy.isVisible = true;
+        isVisible = true;
     }
 
     private void OnBecameInvisible()
     {
         Enemy enemy = GetComponentInParent<Enemy>();
-        if (enemy == null)
+        if (enemy != null)
         {
-            return;
+            enemy.isVisible = false;
         }
 
-        enemy.isVisible = false;
+        isVisible = false;
     }
 }

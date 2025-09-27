@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
-[RequireComponent(typeof(Enemy))]
-public class EnemyShooting : MonoBehaviour
+
+public class Shooting : MonoBehaviour
 {
     public BallMovement bulletPrefab;
     public float FireRate;
@@ -15,11 +15,11 @@ public class EnemyShooting : MonoBehaviour
     public float bulletsOffcetAngle = 0;
     public float spawnOffset = 0.2f;
     private float fireCooldown;
-    private Enemy enemy;
+    private VisibleCheck visibleCheck;
 
     private void Awake()
     {
-        enemy = GetComponent<Enemy>();
+        visibleCheck = GetComponentInChildren<VisibleCheck>();
     }
 
     private void Update()
@@ -32,7 +32,7 @@ public class EnemyShooting : MonoBehaviour
         fireCooldown -= Time.deltaTime * FireRate;
         if (fireCooldown <= 0)
         {
-            if (enemy.isVisible == false)
+            if (visibleCheck.isVisible == false)
             {
                 fireCooldown = Random.value * 0.5f;
                 return;

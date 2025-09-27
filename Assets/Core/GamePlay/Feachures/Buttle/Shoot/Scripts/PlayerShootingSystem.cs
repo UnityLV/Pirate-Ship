@@ -10,7 +10,6 @@ public class PlayerShootingSystem : MonoBehaviour
 
     private float fireCooldown;
     private List<PlayerBallsSpawner> activeSpawners = new();
-    
 
     public void StartMe(PlayerBallsSpawner spawner)
     {
@@ -32,15 +31,16 @@ public class PlayerShootingSystem : MonoBehaviour
         fireCooldown -= Time.deltaTime * FireRate;
         if (fireCooldown <= 0)
         {
-            Vector2 direction = GetNearestVisibleEnemyDirection(out Enemy enemy);
-            if (enemy == null)
+            Vector2 direction = GetShootDirection();
+
+            if (direction == Vector2.zero)
             {
                 fireCooldown = 2;
                 return;
             }
-            
-            shootingRotator.SetDirection(direction);//set direction to root of all spawners
-            
+
+            shootingRotator.SetDirection(direction); //set direction to root of all spawners
+
             foreach (var spawner in activeSpawners)
             {
                 spawner.Spawn();
@@ -50,13 +50,26 @@ public class PlayerShootingSystem : MonoBehaviour
         }
     }
 
+    private Vector2 GetShootDirection()
+    {
+        if (Boss.Current != null)
+        {
+            if (Boss.Current.TryGetComponent(out Health health) && health.enabled)
+            {
+                return Boss.Current.transform.position - player.transform.position;
+            }
+        }
+
+        return GetNearestVisibleEnemyDirection(out Enemy enemy);
+    }
+
     private Vector2 GetNearestVisibleEnemyDirection(out Enemy enemyNearest)
     {
         Vector3 playerPosition = player.position;
         float nearestDistance = float.MaxValue;
-        Vector2 nearestEnemyPosition = Vector2.zero;
+        Vector2 nearestEnemyPosition = (Vector2)playerPosition;
         enemyNearest = null;
-        
+
         foreach (var enemy in enemyCollection.Where(e => e.isVisible))
         {
             float distance = (playerPosition - enemy.transform.position).sqrMagnitude;
@@ -67,6 +80,39 @@ public class PlayerShootingSystem : MonoBehaviour
                 enemyNearest = enemy;
             }
         }
-        return nearestEnemyPosition - (Vector2)playerPosition;
+
+        if (enemyNearest == null)
+        {
+            return Vector2.zero;
+        }
+        
+        if (enemyNearest.TryGetComponent(out EnemySharkMovement shark))
+        {
+            //add velocity overshoot
+        
+            nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, shark.moveVector * 0.9f, playerPosition
+                , PlayerBallsSpawner.BulletSpeed);
+        }
+
+        Vector2 result = nearestEnemyPosition - (Vector2)playerPosition;
+
+    
+
+        return result;
+    }
+    
+    //ne rabotaet
+   private Vector2 PredictEnemyPosition(Vector2 enemyPos, Vector2 enemyVelocity, Vector2 shooterPos, float projectileSpeed)
+    {
+        Vector2 displacement = enemyPos - shooterPos;
+        float distance = displacement.magnitude;
+
+        // Время полета снаряда до текущей позиции врага
+        float timeToReach = distance / projectileSpeed;
+
+        // Предсказанная позиция врага с учетом его скорости
+        Vector2 predictedPos = enemyPos + enemyVelocity * timeToReach;
+
+        return predictedPos;
     }
 }

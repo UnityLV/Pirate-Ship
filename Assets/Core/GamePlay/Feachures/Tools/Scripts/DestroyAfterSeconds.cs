@@ -22,6 +22,10 @@ public class DestroyAfterSeconds : MonoBehaviour
          if (TryGetComponent(out CoinDropSource source))
          {
              source.toDrop = 0;
+         }  
+         if (TryGetComponent(out EnemyKilledSignal killed))
+         {
+             killed.ShouldTrigger = false;
          }
          
          Destroy(gameObject);

@@ -1,6 +1,7 @@
 global using static Linker; //во имя Глеба
 using System;
 using System.Reflection;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Object = UnityEngine.Object;
@@ -15,12 +16,16 @@ public class Linker : MonoBehaviour
 
     public static PlayerMovement playerMovement;
     public static Func<Vector3> nextSpawnPoint;
+    public static SpawnPoints spawnPoints;
     public static EnemyCollection enemyCollection;
 
     public static PlayerShootingSystem playerShootingSystem;
     public static PlayerShootingRotator shootingRotator;
 
     public static InputSystem input;
+
+    public static BossSpawner bossSpawner;
+    public static BossTimerTracker bossTimer;
 
     public static ItemsInventory itemsInventory;
     public static UserData userData;
@@ -33,9 +38,9 @@ public class Linker : MonoBehaviour
         itemsInventory = ItemsInventory;
         userData = UserData;
         InitFields();
-        if (player == null)
+        if (enemyCollection == null)
         {
-            Debug.Log("Player is null, linking error");
+            Debug.Log("enemyCollection is null, linking error");
         }
     }
 
@@ -50,47 +55,44 @@ public class Linker : MonoBehaviour
             // (или является MonoBehaviour, который сам наследует Component)
             if (field.IsStatic && typeof(MonoBehaviour).IsAssignableFrom(field.FieldType))
             {
-                // Проверяем, что поле еще не присвоено (null)
-                if (field.GetValue(null) == null)
-                {
-                    // Ищем компонент этого типа на сцене
-                    Object component = FindAnyObjectByType(field.FieldType,FindObjectsInactive.Include);
+                // Ищем компонент этого типа на сцене
+                Object component = FindAnyObjectByType(field.FieldType, FindObjectsInactive.Include);
 
-                    // Если компонент найден, присваиваем его полю
-                    if (component != null)
-                    {
-                        field.SetValue(null, component);
-                        // Debug.Log($"Linker: Найдено и присвоено статическое поле: {field.Name} ({field.FieldType.Name})");
-                    }
-                    else
-                    {
-                        // !!! ВАЖНО: Если компонент критически важен, можно бросить ошибку.
-                        Debug.LogError($"Linker: Критическое статическое поле '{field.Name}' типа '{field.FieldType.Name}' не найдено на сцене!");
-                    }
+                // Если компонент найден, присваиваем его полю
+                if (component != null)
+                {
+                    field.SetValue(null, component);
+                    // Debug.Log($"Linker: Найдено и присвоено статическое поле: {field.Name} ({field.FieldType.Name})");
                 }
+                else
+                {
+                    // !!! ВАЖНО: Если компонент критически важен, можно бросить ошибку.
+                    Debug.LogError(
+                        $"Linker: Критическое статическое поле '{field.Name}' типа '{field.FieldType.Name}' не найдено на сцене!");
+                }
+
                 // else: Поле уже было присвоено вручную (например, в Awake)
             }
         }
 
-     
         if (player == null) player = FindAnyObjectByType<Player>().transform;
         if (playerRB == null) playerRB = FindAnyObjectByType<Player>().GetComponent<Rigidbody2D>();
     }
-    
 
     private async void OnDestroy()
     {
-        await Awaitable.NextFrameAsync();
+        await Task.Yield();
         FieldInfo[] fields = typeof(Linker).GetFields(BindingFlags.Public | BindingFlags.Static);
 
         foreach (FieldInfo field in fields)
         {
             field.SetValue(null, null);
         }
-
-        if (player != null)
+        Debug.Log("Disposed");
+        if (enemyCollection != null)
         {
             Debug.LogError($"Clean up has not occur");
         }
+        
     }
 }

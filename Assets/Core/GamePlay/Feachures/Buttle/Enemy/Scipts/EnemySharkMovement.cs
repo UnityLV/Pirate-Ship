@@ -4,8 +4,9 @@
 public class EnemySharkMovement : MonoBehaviour
 {
     public float speed = 1f;
-    private Vector3 direction;
+    public Vector3 direction;
 
+    public Vector3 moveVector;
     private void Start()
     {
         if (player == null)
@@ -13,6 +14,7 @@ public class EnemySharkMovement : MonoBehaviour
             return;
         }
         direction = (player.position - transform.position).normalized;
+        moveVector = direction * speed;
     }
 
     private void Update()
@@ -22,7 +24,7 @@ public class EnemySharkMovement : MonoBehaviour
             return;
         }
 
-        transform.position += direction * speed * Time.deltaTime;
+        transform.position += moveVector * Time.deltaTime;
         bool faceRight = direction.x > 0;
         transform.localScale = new Vector3(faceRight ? -1 : 1, 1, 1);
     }

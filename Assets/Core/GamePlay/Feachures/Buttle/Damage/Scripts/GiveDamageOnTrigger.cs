@@ -9,7 +9,7 @@ public class GiveDamageOnTrigger : MonoBehaviour
         Health health = collision.GetComponent<Health>();
   
 
-        if (health != null)
+        if (health != null && health.enabled)
         {
             health.TakeDamage(damageAmount);
         }
