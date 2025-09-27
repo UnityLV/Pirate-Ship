@@ -12,7 +12,7 @@ public class UILinker : MonoBehaviour
     [SerializeField] private RectTransform _countdownScreen;
     [SerializeField] private ButtonPressFlag _menuButton;
     [SerializeField] private PopUp _popUp;
-    [SerializeField] private PlayerHealth _playerHealth;
+    
 
     public static RectTransform inGameMenu;
     public static RectTransform fadeScreen;
@@ -21,7 +21,6 @@ public class UILinker : MonoBehaviour
     public static RectTransform countdownScreen;
     public static ButtonPressFlag menuButton;
     public static PopUp popUp;
-    public static PlayerHealth playerHealth;
 
     private void Awake()
     {
@@ -32,6 +31,5 @@ public class UILinker : MonoBehaviour
         countdownScreen = _countdownScreen;
         menuButton = _menuButton;
         popUp = _popUp;
-        playerHealth = _playerHealth;
     }
 }

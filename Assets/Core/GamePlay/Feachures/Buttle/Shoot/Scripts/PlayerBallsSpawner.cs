@@ -5,7 +5,7 @@ public class PlayerBallsSpawner : MonoBehaviour
 {
     public BallMovement prefab;
 
-    public static float BulletSpeed = 15;
+    public static float BulletSpeed = 25;
 
     private void OnDrawGizmos()
     {

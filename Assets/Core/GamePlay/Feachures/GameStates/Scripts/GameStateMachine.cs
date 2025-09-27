@@ -47,14 +47,14 @@ public class GameStateMachine : MonoBehaviour
         game.AddState(nameof(EnterGameGuideState), new EnterGameGuideState());
         game.AddState(nameof(MenuState), new MenuState());
         game.AddState(nameof(CountDownBattleState), new CountDownBattleState());
+        game.AddState(nameof(DeadState), new DeadState());
 
-        game.AddTransition(nameof(EnterGameGuideState), nameof(battle),
-            t => Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended);
-        game.AddTransition(nameof(battle), nameof(MenuState),
-            t => menuButton.IsPressed && battle.HasPendingTransition == false);
+        game.AddTransition(nameof(EnterGameGuideState), nameof(battle), t => Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended);
+        game.AddTransition(nameof(battle), nameof(MenuState), t => menuButton.IsPressed && battle.HasPendingTransition == false);
 
         game.AddTransition(nameof(MenuState), nameof(CountDownBattleState), t => menuButton.IsPressed);
         game.AddTransition(nameof(CountDownBattleState), nameof(battle));
+        game.AddTransitionFromAny(nameof(DeadState),_ => playerHelath.currentHealth <= 0);
 
         game.OnEnter();
     }

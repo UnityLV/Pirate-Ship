@@ -5,7 +5,6 @@ public class BossTimerTracker : MonoBehaviour
 {
     public int killsForBoss = 50;
     public int counter;
-    public static event Action OnBossTimerEnd;
     public bool isTimerEnd;
 
     private void OnEnable()
@@ -36,7 +35,6 @@ public class BossTimerTracker : MonoBehaviour
         {
             Debug.Log($"Spawn boss time");
             isTimerEnd = true;
-            OnBossTimerEnd?.Invoke();
         }
     }
 

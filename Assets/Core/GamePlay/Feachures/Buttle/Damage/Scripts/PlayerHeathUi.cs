@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlayerHeathUi : MonoBehaviour
+public class PlayerHealthUi : MonoBehaviour
 {
     public Sprite healthSprite;
     public Sprite noHelathSprite;

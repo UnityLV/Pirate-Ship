@@ -1,9 +1,13 @@
 ﻿using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Boss2BattleSates : MonoBehaviour
 {
+    public float attackState = 3;
+    public float ringState = 3;
+    
     public AnimationCurve expandRings;
     
     public Boss2Rings rings;
@@ -16,9 +20,9 @@ public class Boss2BattleSates : MonoBehaviour
         while (true)
         {
             //state attacking
-            shooting.enabled = false;
+            shooting.enabled = true;
 
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(attackState);
             //state rings big
             shooting.enabled = false;
 
@@ -36,7 +40,7 @@ public class Boss2BattleSates : MonoBehaviour
             }
 
             //stay expanded rings
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(ringState);
             t = 0;
             //shrink rings
             while (t < 1)

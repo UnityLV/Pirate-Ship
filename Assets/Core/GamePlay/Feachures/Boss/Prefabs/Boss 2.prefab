@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4a9d8a1373d4e8d9452627e7b60ada3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 300
+  maxHealth: 2000
   currentHealth: 0
 --- !u!114 &7423380881431599584
 MonoBehaviour:
@@ -157,7 +157,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2564920247483170654}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
   m_Name: 
@@ -169,6 +169,7 @@ MonoBehaviour:
   bulletsSeparateAngle: 5
   bulletsOffcetAngle: 0
   spawnOffset: 0.2
+  ignoreVisibility: 0
 --- !u!114 &8996068246539856157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223,6 +224,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7b76459fa3f4c57a87dda3b17289d2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackState: 10
+  ringState: 4
+  expandRings:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: -0.08137038
+      outSlope: -0.08137038
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 1
+    - serializedVersion: 3
+      time: 0.21452866
+      value: -0.047456603
+      inSlope: -1.6058439
+      outSlope: -1.6058439
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.22857918
+      outWeight: 0.057488423
+    - serializedVersion: 3
+      time: 0.7752371
+      value: 1.0696353
+      inSlope: -2.0161278
+      outSlope: -2.0161278
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.05509224
+      outWeight: 0.22812837
+    - serializedVersion: 3
+      time: 1.0010986
+      value: 1
+      inSlope: 0.00776624
+      outSlope: 0.00776624
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.64518744
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   rings: {fileID: 3087906496872805637}
   shooting: {fileID: 600849573741025907}
 --- !u!1 &2832062579917117784

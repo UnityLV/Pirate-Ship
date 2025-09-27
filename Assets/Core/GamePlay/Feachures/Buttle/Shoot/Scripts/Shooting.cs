@@ -16,6 +16,7 @@ public class Shooting : MonoBehaviour
     public float spawnOffset = 0.2f;
     private float fireCooldown;
     private VisibleCheck visibleCheck;
+    public bool ignoreVisibility;
 
     private void Awake()
     {
@@ -32,7 +33,7 @@ public class Shooting : MonoBehaviour
         fireCooldown -= Time.deltaTime * FireRate;
         if (fireCooldown <= 0)
         {
-            if (visibleCheck.isVisible == false)
+            if (visibleCheck.isVisible == false && ignoreVisibility == false)//check if player see this enemy
             {
                 fireCooldown = Random.value * 0.5f;
                 return;

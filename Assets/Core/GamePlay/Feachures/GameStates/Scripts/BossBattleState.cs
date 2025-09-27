@@ -10,7 +10,7 @@ public class BossBattleState : StateBase<string>
 
     public override void OnEnter()
     {
-        Debug.Log("BossSpawnAndArriveState OnEnter");
+        Debug.Log("BossBattleState OnEnter");
         //
         Boss boss = Boss.Current;
 
@@ -37,6 +37,7 @@ public class BossBattleState : StateBase<string>
 
     public override void OnExit()
     {
-        Debug.Log("BossSpawnAndArriveState OnExit");
+        Debug.Log("BossBattleState OnExit");
+        bossTimer.Reset();
     }
 }

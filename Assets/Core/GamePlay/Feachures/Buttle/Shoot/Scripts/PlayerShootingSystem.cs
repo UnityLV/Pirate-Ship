@@ -101,7 +101,7 @@ public class PlayerShootingSystem : MonoBehaviour
         return result;
     }
     
-    //ne rabotaet
+    
    private Vector2 PredictEnemyPosition(Vector2 enemyPos, Vector2 enemyVelocity, Vector2 shooterPos, float projectileSpeed)
     {
         Vector2 displacement = enemyPos - shooterPos;
@@ -114,5 +114,36 @@ public class PlayerShootingSystem : MonoBehaviour
         Vector2 predictedPos = enemyPos + enemyVelocity * timeToReach;
 
         return predictedPos;
+        
+        // Vector2 displacement = enemyPos - shooterPos;
+        // float a = Vector2.Dot(enemyVelocity, enemyVelocity) - projectileSpeed * projectileSpeed;
+        // float b = 2f * Vector2.Dot(enemyVelocity, displacement);
+        // float c = Vector2.Dot(displacement, displacement);
+        //
+        // float discriminant = b * b - 4f * a * c;
+        //
+        // if (discriminant < 0f || Mathf.Abs(a) < 0.001f)
+        // {
+        //     // Нет решения, либо скорость врага слишком мала - считаем по простому
+        //     float time = displacement.magnitude / projectileSpeed;
+        //     return enemyPos + enemyVelocity * time;
+        // }
+        //
+        // float sqrtDiscriminant = Mathf.Sqrt(discriminant);
+        // float t1 = (-b + sqrtDiscriminant) / (2f * a);
+        // float t2 = (-b - sqrtDiscriminant) / (2f * a);
+        //
+        // float timeToHit = Mathf.Min(t1, t2);
+        // if (timeToHit < 0f)
+        //     timeToHit = Mathf.Max(t1, t2);
+        //
+        // if (timeToHit < 0f)
+        // {
+        //     // Все варианты отрицательны — значит цель уже ушла слишком далеко
+        //     return enemyPos;
+        // }
+        //
+        // Vector2 predictedPosition = enemyPos + enemyVelocity * timeToHit;
+        // return predictedPosition;
     }
 }
