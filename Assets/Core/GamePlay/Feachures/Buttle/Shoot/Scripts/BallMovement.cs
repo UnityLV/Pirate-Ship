@@ -6,8 +6,8 @@ public class BallMovement : MonoBehaviour
 {
     public Vector2 direction;
 
-    private void FixedUpdate()
+    private void Update()
     {
-        transform.Translate(direction * Time.fixedDeltaTime);
+        transform.Translate(direction * Time.deltaTime);
     }
 }

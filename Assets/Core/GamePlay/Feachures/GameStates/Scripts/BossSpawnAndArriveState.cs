@@ -17,7 +17,7 @@ public class BossSpawnAndArriveState : StateBase<string>
         //
         Boss boss = CreateBossInPassiveState();
         Vector3 arrivePosition = CalculateBossArrivePosition(boss);
-        float arriveTime = 5;
+        float arriveTime = 1;
         boss.transform.DOMove(arrivePosition, arriveTime)
             .OnKill(() => { fsm.StateCanExit(); })
             .OnComplete(() => { fsm.StateCanExit(); })
