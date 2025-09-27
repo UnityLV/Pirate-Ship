@@ -4,14 +4,15 @@ public class InputSystem : MonoBehaviour
 {
     public bool useJoystick;
 
-    public Vector2 GetDirection()
+    public Vector2 Direction
     {
-        if (useJoystick)
+        get
         {
-            return joystick.Input;
+            if (useJoystick)
+            {
+                return joystick.Input;
+            }
+            return Vector2.zero;
         }
-        return Vector2.zero;
-        
-
     }
 }

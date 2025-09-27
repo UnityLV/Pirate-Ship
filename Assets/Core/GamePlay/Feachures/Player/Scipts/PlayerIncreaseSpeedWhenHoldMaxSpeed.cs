@@ -18,7 +18,7 @@ public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
             return;
         }
 
-        Vector3 direction = input.GetDirection();
+        Vector3 direction = input.Direction;
 
         float magnitude = direction.magnitude; //normalize magnitude
 

@@ -17,7 +17,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector3 direction = input.GetDirection();
+        Vector3 direction = input.Direction;
 
         float magnitude = direction.magnitude; 
         magnitude = speedCurve.Evaluate(magnitude);
@@ -33,13 +33,13 @@ public class PlayerMovement : MonoBehaviour
             //return;
         }
 
-        if (input.GetDirection() == Vector2.zero)
+        if (input.Direction == Vector2.zero)
         {
-            direction = Vector3.Lerp(direction, input.GetDirection(), Time.deltaTime * 5);
+            direction = Vector3.Lerp(direction, input.Direction, Time.deltaTime * 5);
         }
         else
         {
-            direction = input.GetDirection();
+            direction = input.Direction;
         }
 
         float magnitude = speedCurve.Evaluate(direction.magnitude);
