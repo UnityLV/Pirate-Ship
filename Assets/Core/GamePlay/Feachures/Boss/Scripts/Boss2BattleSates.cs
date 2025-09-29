@@ -1,7 +1,6 @@
-﻿using System.Collections;
-using Unity.VisualScripting;
+﻿using System;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class Boss2BattleSates : MonoBehaviour
 {
@@ -14,9 +13,14 @@ public class Boss2BattleSates : MonoBehaviour
     public Shooting shooting;
     private WaitForEndOfFrame waitForEndOfFrame = new WaitForEndOfFrame();
 
-    private IEnumerator Start()
+    private void Awake()
     {
         rings.Activate();
+    }
+
+    private IEnumerator Start()
+    {
+        
         while (true)
         {
             //state attacking

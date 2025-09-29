@@ -54,6 +54,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isVisible: 0
+  velocity: {x: 0, y: 0}
 --- !u!50 &252215710103254051
 Rigidbody2D:
   serializedVersion: 5
@@ -93,7 +94,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98a7d112901b4ff48507dad6e9917fcd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 1
+  speed: 2
+  rb: {fileID: 0}
 --- !u!58 &7442578639853236785
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -142,7 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4a9d8a1373d4e8d9452627e7b60ada3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 2
+  healthSlider: {fileID: 0}
+  maxHealth: 100
   currentHealth: 0
 --- !u!114 &2284291254029951411
 MonoBehaviour:
@@ -169,7 +172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cd08a8e3789a134eb44e1f2c53116f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toDrop: 6
+  toDrop: 5
   coins:
   - cost: 1
     prefab: {fileID: 7173790500014582746, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
@@ -192,6 +195,23 @@ MonoBehaviour:
   bulletsSeparateAngle: 20
   bulletsOffcetAngle: 0
   spawnOffset: 0.2
+  ignoreVisibility: 0
+  secondsBeforeAttackAnimationTrigger: 0.5
+  animationTrigger:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8687254558212270369}
+        m_TargetAssemblyTypeName: FlashingAnimation, Assembly-CSharp
+        m_MethodName: Flash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &8288377490844165148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,6 +236,7 @@ GameObject:
   - component: {fileID: 7180228592123818147}
   - component: {fileID: 1720998689599387419}
   - component: {fileID: 2269327886218529261}
+  - component: {fileID: 8687254558212270369}
   m_Layer: 7
   m_Name: Sprite
   m_TagString: Untagged
@@ -305,3 +326,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2fb246856284cf2b836c860752fb0bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isVisible: 0
+--- !u!114 &8687254558212270369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5286720237894317115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1133671e62418874ab3fa2602843a600, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationTime: 0.5
+  flashTime: 0.16666667
+  flashCount: 3
+  flashingSprite: {fileID: 21300000, guid: a425ff2044404b34a88baeb04b433854, type: 3}
+  renderer: {fileID: 1720998689599387419}

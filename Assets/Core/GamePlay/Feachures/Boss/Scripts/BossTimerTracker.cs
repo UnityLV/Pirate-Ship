@@ -1,8 +1,9 @@
-using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BossTimerTracker : MonoBehaviour
 {
+    public Slider slider;
     public int killsForBoss = 50;
     public int counter;
     public bool isTimerEnd;
@@ -31,6 +32,10 @@ public class BossTimerTracker : MonoBehaviour
         }
 
         counter--;
+        
+        slider.maxValue = killsForBoss;
+        slider.value = killsForBoss - counter;
+        
         if (counter == 0)
         {
             Debug.Log($"Spawn boss time");
@@ -41,5 +46,8 @@ public class BossTimerTracker : MonoBehaviour
     public void Reset()
     {
         counter = killsForBoss;
+        
+        slider.maxValue = killsForBoss;
+        slider.value = 0;
     }
 }

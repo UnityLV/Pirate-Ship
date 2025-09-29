@@ -1,26 +1,49 @@
 using System.Collections;
-using Sirenix.OdinInspector.Editor.Validation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
 
 public class SceneLoader : MonoBehaviour
 {
     // Define the names of your scenes
-    private const string LobbySceneName = "Lobby";
+    public const string LobbySceneName = "Lobby";
+    public const string GameplaySceneName = "GamePlay";
+
     private const string TransitionSceneName = "LoadingScene";
-    private const string GameplaySceneName = "GamePlay";
 
-
-    // Call this method to start the scene transition
-    public void StartTransition()
+    public void TransitionToSceneComponent(string sceneName)
     {
-        DontDestroyOnLoad(gameObject);
-        StartCoroutine(LoadGameplayScene());
+        SceneLoader.TransitionToScene(sceneName);
     }
 
-    private IEnumerator LoadGameplayScene()
+    public static void ToGameTransition()
     {
+        TransitionToScene(GameplaySceneName);
+    }
+
+    public static void ToLobbyTransition()
+    {
+        TransitionToScene(LobbySceneName);
+
+    }
+
+    public static void TransitionToScene(string sceneName)
+    {
+        GameObject transitionObject = new GameObject("Scene Transition");
+        DontDestroyOnLoad(transitionObject);
+        SceneLoader loader = transitionObject.AddComponent<SceneLoader>();
+        loader.StartTransition(sceneName);
+    }
+
+    // Call this method to start the scene transition
+    private void StartTransition(string sceneName)
+    {
+        StartCoroutine(LoadScene(sceneName));
+    }
+
+    private IEnumerator LoadScene(string sceneName)
+    {
+        string fromScene = SceneManager.GetActiveScene().name;
+
         // 1. Additively load the Transition scene
         // This will bring up your loading screen or transition animation
         yield return SceneManager.LoadSceneAsync(TransitionSceneName, LoadSceneMode.Additive);
@@ -34,48 +57,49 @@ public class SceneLoader : MonoBehaviour
 
         // 3. Unload the current Lobby scene
         // It's important to do this after the transition scene is loaded
-        yield return SceneManager.UnloadSceneAsync(LobbySceneName);
+        yield return SceneManager.UnloadSceneAsync(fromScene);
 
         // 4. Start loading the Gameplay scene asynchronously
         // The "additive" mode allows it to load in the background
-        AsyncOperation gameplayLoadOperation = SceneManager.LoadSceneAsync(GameplaySceneName, LoadSceneMode.Additive);
-        
+        AsyncOperation sceneLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+
         // 5. Hide the scene as it loads
         // We do this to prevent flickering or objects appearing before the scene is ready
-        gameplayLoadOperation.allowSceneActivation = false;
-        
+        sceneLoad.allowSceneActivation = false;
+
         float timeStartedAnimation = Time.time;
-        float minLoadingTime = 2f; // Minimum time to show the loading screen
-        
+        float minLoadingTime = 1f; // Minimum time to show the loading screen
+
         // 7. Wait for the Gameplay scene to be fully loaded (but not yet active)
-        while (gameplayLoadOperation.progress < 0.9f)
+        while (sceneLoad.progress < 0.9f)
         {
             // You can update a loading bar here using gameplayLoadOperation.progress
-            Debug.Log($"Loading progress: {gameplayLoadOperation.progress * 100}%");
+            Debug.Log($"Loading progress: {sceneLoad.progress * 100}%");
             yield return null;
         }
 
+        //wait min time if scene loaded to fast
         if (Time.time - timeStartedAnimation < minLoadingTime)
         {
             yield return new WaitForSeconds(minLoadingTime - (Time.time - timeStartedAnimation));
         }
 
         // 8. The scene is loaded, now allow it to become active
-        gameplayLoadOperation.allowSceneActivation = true;
+        sceneLoad.allowSceneActivation = true;
 
         // Wait for one frame to ensure the scene is fully activated
         yield return null;
 
         // 9. Now that the Gameplay scene is active, hide the loading screen
-       LoadingSceneGatesOpenAnimation.This.Play();
-        
+        LoadingSceneGatesOpenAnimation.This.Play();
+
         // 10. Wait for 1 second to allow any transition animations to finish
         yield return new WaitForSeconds(1f);
 
         // 11. Finally, unload the Transition scene
         yield return SceneManager.UnloadSceneAsync(TransitionSceneName);
 
-        Debug.Log("Scene transition complete: Lobby -> Gameplay");
+        Debug.Log($"Scene transition complete: {fromScene} -> {sceneName}");
         Destroy(gameObject);
     }
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public bool isVisible = false;
+    public Vector2 velocity = Vector2.zero;
 
     private async void OnEnable()
     {
@@ -13,11 +14,12 @@ public class Enemy : MonoBehaviour
             {
                 await Awaitable.NextFrameAsync();
             }
+
             enemyCollection.FuckMe(this);
         }
         catch (Exception e)
         {
-           Debug.LogError("Error");
+            Debug.LogError("Error");
         }
     }
 

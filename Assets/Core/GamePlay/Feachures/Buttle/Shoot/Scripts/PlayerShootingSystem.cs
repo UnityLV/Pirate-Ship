@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor;
 using UnityEngine;
 
 public class PlayerShootingSystem : MonoBehaviour
@@ -86,14 +84,29 @@ public class PlayerShootingSystem : MonoBehaviour
             return Vector2.zero;
         }
         
+        Vector2 velocity = Vector2.zero;
+        
         if (enemyNearest.TryGetComponent(out EnemySharkMovement shark))
         {
             //add velocity overshoot
+            velocity = shark.moveVector;
+
+        }
         
-            nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, shark.moveVector * 0.9f, playerPosition
-                , PlayerBallsSpawner.BulletSpeed);
+                
+        if (enemyNearest.TryGetComponent(out EnemyMovement enemyMovement))
+        {
+            //add velocity overshoot
+            velocity = enemyMovement.rb.linearVelocity;
+
         }
 
+        if (velocity != Vector2.zero)
+        {
+            nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, velocity * 0.95f, playerPosition
+                , PlayerBallsSpawner.BulletSpeed);
+        }
+     
         Vector2 result = nearestEnemyPosition - (Vector2)playerPosition;
 
     
@@ -103,47 +116,43 @@ public class PlayerShootingSystem : MonoBehaviour
     
     
    private Vector2 PredictEnemyPosition(Vector2 enemyPos, Vector2 enemyVelocity, Vector2 shooterPos, float projectileSpeed)
-    {
-        Vector2 displacement = enemyPos - shooterPos;
-        float distance = displacement.magnitude;
+   {
 
-        // Время полета снаряда до текущей позиции врага
-        float timeToReach = distance / projectileSpeed;
+       // float distance = (enemyPos - shooterPos).magnitude;
+       //
+       // float time = distance / projectileSpeed;
+       //
+       // return enemyPos + enemyVelocity * time;
 
-        // Предсказанная позиция врага с учетом его скорости
-        Vector2 predictedPos = enemyPos + enemyVelocity * timeToReach;
-
-        return predictedPos;
-        
-        // Vector2 displacement = enemyPos - shooterPos;
-        // float a = Vector2.Dot(enemyVelocity, enemyVelocity) - projectileSpeed * projectileSpeed;
-        // float b = 2f * Vector2.Dot(enemyVelocity, displacement);
-        // float c = Vector2.Dot(displacement, displacement);
-        //
-        // float discriminant = b * b - 4f * a * c;
-        //
-        // if (discriminant < 0f || Mathf.Abs(a) < 0.001f)
-        // {
-        //     // Нет решения, либо скорость врага слишком мала - считаем по простому
-        //     float time = displacement.magnitude / projectileSpeed;
-        //     return enemyPos + enemyVelocity * time;
-        // }
-        //
-        // float sqrtDiscriminant = Mathf.Sqrt(discriminant);
-        // float t1 = (-b + sqrtDiscriminant) / (2f * a);
-        // float t2 = (-b - sqrtDiscriminant) / (2f * a);
-        //
-        // float timeToHit = Mathf.Min(t1, t2);
-        // if (timeToHit < 0f)
-        //     timeToHit = Mathf.Max(t1, t2);
-        //
-        // if (timeToHit < 0f)
-        // {
-        //     // Все варианты отрицательны — значит цель уже ушла слишком далеко
-        //     return enemyPos;
-        // }
-        //
-        // Vector2 predictedPosition = enemyPos + enemyVelocity * timeToHit;
-        // return predictedPosition;
-    }
+       Vector2 displacement = enemyPos - shooterPos;
+       float a = Vector2.Dot(enemyVelocity, enemyVelocity) - projectileSpeed * projectileSpeed;
+       float b = 2f * Vector2.Dot(enemyVelocity, displacement);
+       float c = Vector2.Dot(displacement, displacement);
+       
+       float discriminant = b * b - 4f * a * c;
+       
+       if (discriminant < 0f || Mathf.Abs(a) < 0.001f)
+       {
+           // Нет решения, либо скорость врага слишком мала - считаем по простому
+           float time = displacement.magnitude / projectileSpeed;
+           return enemyPos + enemyVelocity * time;
+       }
+       
+       float sqrtDiscriminant = Mathf.Sqrt(discriminant);
+       float t1 = (-b + sqrtDiscriminant) / (2f * a);
+       float t2 = (-b - sqrtDiscriminant) / (2f * a);
+       
+       float timeToHit = Mathf.Min(t1, t2);
+       if (timeToHit < 0f)
+           timeToHit = Mathf.Max(t1, t2);
+       
+       if (timeToHit < 0f)
+       {
+           // Все варианты отрицательны — значит цель уже ушла слишком далеко
+           return enemyPos;
+       }
+       
+       Vector2 predictedPosition = enemyPos + enemyVelocity * timeToHit;
+       return predictedPosition;
+   }
 }

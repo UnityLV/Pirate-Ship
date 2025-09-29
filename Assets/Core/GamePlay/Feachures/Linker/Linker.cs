@@ -3,7 +3,6 @@ using System;
 using System.Reflection;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Object = UnityEngine.Object;
 
 [DefaultExecutionOrder(-1000)]
@@ -89,11 +88,11 @@ public class Linker : MonoBehaviour
         {
             field.SetValue(null, null);
         }
+
         Debug.Log("Disposed");
         if (enemyCollection != null)
         {
             Debug.LogError($"Clean up has not occur");
         }
-        
     }
 }

@@ -10,15 +10,7 @@ public class DestroyOnTrigger : MonoBehaviour
         {
             return;
         }
-
-        if (other.gameObject.transform == player)
-        {
-            if (TryGetComponent(out CoinDropSource dropSource))
-            {
-                dropSource.toDrop = 0;
-            }
-        }
-
+        
         Destroy(gameObject);
     }
 

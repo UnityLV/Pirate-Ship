@@ -1,4 +1,4 @@
-using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -9,6 +9,14 @@ public class CoinsDebug : MonoBehaviour
     public float distance = 10;
     private float timer;
     public bool edge = true;
+
+
+    [Button]
+    public void SetTimeScale(float scale)
+    {
+        Time.timeScale = scale;
+    }
+    
     private void Update()
     {
         timer += Time.deltaTime;

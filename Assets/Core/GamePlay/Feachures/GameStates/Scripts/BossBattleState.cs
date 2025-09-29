@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+﻿using Unity.VisualScripting;
 using UnityEngine;
 using UnityHFSM;
 
@@ -13,31 +13,29 @@ public class BossBattleState : StateBase<string>
         Debug.Log("BossBattleState OnEnter");
         //
         Boss boss = Boss.Current;
-
-        if (boss.TryGetComponent(out BossMovement bossMovement))
-        {
-            bossMovement.enabled = true;
-        }
-
-        if (boss.TryGetComponent(out Shooting shooting))
-        {
-            shooting.enabled = true;
-        }
         
+        foreach (var component in boss.GetComponents<MonoBehaviour>())
+        {
+            component.enabled = true;
+        }
+
         if (boss.TryGetComponent(out Health health))
         {
-            health.enabled = true;
+            health.healthSlider = bossHelathSlider;
+            
+            bossHelathSlider.value = bossHelathSlider.maxValue;
+            bossHelathSlider.gameObject.SetActive(true);
         }
     }
 
     public override void OnLogic()
     {
-        
     }
 
     public override void OnExit()
     {
         Debug.Log("BossBattleState OnExit");
         bossTimer.Reset();
+        bossHelathSlider.gameObject.SetActive(false);
     }
 }

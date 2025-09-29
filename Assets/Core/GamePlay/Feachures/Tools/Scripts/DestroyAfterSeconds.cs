@@ -18,11 +18,7 @@ public class DestroyAfterSeconds : MonoBehaviour
                  return;
              }
          }
-         
-         if (TryGetComponent(out CoinDropSource source))
-         {
-             source.toDrop = 0;
-         }  
+  
          if (TryGetComponent(out EnemyKilledSignal killed))
          {
              killed.ShouldTrigger = false;

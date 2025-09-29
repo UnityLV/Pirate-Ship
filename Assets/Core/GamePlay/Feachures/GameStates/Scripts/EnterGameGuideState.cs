@@ -3,7 +3,8 @@ using UnityHFSM;
 
 internal class EnterGameGuideState : StateBase<string>
 {
-    public EnterGameGuideState() : base(false)
+    public static bool Showed = false;
+    public EnterGameGuideState() : base(false,true)
     {
     }
 
@@ -15,6 +16,7 @@ internal class EnterGameGuideState : StateBase<string>
         guideScreen.gameObject.SetActive(true);
         inGameMenu.gameObject.SetActive(false);
         Time.timeScale = 0;
+        Showed = true;
     }
 
     public override void OnExit()

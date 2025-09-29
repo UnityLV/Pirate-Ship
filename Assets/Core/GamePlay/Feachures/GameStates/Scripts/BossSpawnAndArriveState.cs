@@ -17,7 +17,7 @@ public class BossSpawnAndArriveState : StateBase<string>
         //
         Boss boss = CreateBossInPassiveState();
         Vector3 arrivePosition = CalculateBossArrivePosition(boss);
-        float arriveTime = 1;
+        float arriveTime = 4;
         boss.transform.DOMove(arrivePosition, arriveTime)
             .OnKill(() => { fsm.StateCanExit(); })
             .OnComplete(() => { fsm.StateCanExit(); })
@@ -29,19 +29,9 @@ public class BossSpawnAndArriveState : StateBase<string>
     private Boss CreateBossInPassiveState()
     {
         Boss boss = bossSpawner.Spawn();
-        if (boss.TryGetComponent(out BossMovement bossMovement))
+        foreach (var component in boss.GetComponents<MonoBehaviour>())
         {
-            bossMovement.enabled = false;
-        }
-        
-        if (boss.TryGetComponent(out Shooting shooting))
-        {
-            shooting.enabled = false;
-        }
-        
-        if (boss.TryGetComponent(out Health health))
-        {
-            health.enabled = false;
+            component.enabled = false;
         }
 
         return boss;

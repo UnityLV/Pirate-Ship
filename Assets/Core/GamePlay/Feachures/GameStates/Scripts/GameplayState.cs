@@ -6,14 +6,18 @@ public class GameplayState : StateBase<string>
     public GameplayState() : base(false)
     {
     }
+
     public override void OnEnter()
     {
         Time.timeScale = 1;
         Debug.Log("GameplayState OnEnter");
 
-        playerHelath.gameObject.SetActive(true);
         inGameMenu.gameObject.SetActive(false);
+
+        joystickRect.gameObject.SetActive(true);
+        playerHealthUi.gameObject.SetActive(true);
         menuButton.gameObject.SetActive(true);
+        bossTimerUi.gameObject.SetActive(true);
 
         EnableSpawners();
     }
@@ -21,6 +25,7 @@ public class GameplayState : StateBase<string>
     public override void OnExit()
     {
         Debug.Log("GameplayState OnExit");
+        if (bossTimerUi != null) bossTimerUi.gameObject.SetActive(false);
     }
 
     private static void EnableSpawners()

@@ -1,5 +1,4 @@
-﻿using Sirenix.Serialization;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityHFSM;
 
 public class MenuState : StateBase<string>

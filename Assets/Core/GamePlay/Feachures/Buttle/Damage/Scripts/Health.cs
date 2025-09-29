@@ -1,12 +1,15 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
+    public Slider healthSlider;
+
     public int maxHealth = 100;
     public int currentHealth;
     public event Action<int> HealthChanged;
-    
+
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -16,6 +19,12 @@ public class Health : MonoBehaviour
     {
         currentHealth -= damage;
         HealthChanged?.Invoke(currentHealth);
+        if (healthSlider != null)
+        {
+            healthSlider.maxValue = maxHealth;
+            healthSlider.value = currentHealth;
+        }
+
         if (currentHealth <= 0)
         {
             Die();
@@ -24,6 +33,11 @@ public class Health : MonoBehaviour
 
     protected virtual void Die()
     {
+        if (TryGetComponent(out CoinDroper dropSource))
+        {
+            dropSource.Drop();
+        }
+
         Destroy(gameObject);
     }
 
@@ -41,11 +55,12 @@ public class Health : MonoBehaviour
 
         // Левая зелёная часть - текущие жизни
         Gizmos.color = Color.green;
-        Gizmos.DrawCube(pos + Vector3.left * (width * (1 - healthPercent) / 2), new Vector3(width * healthPercent, height, 0.1f));
+        Gizmos.DrawCube(pos + Vector3.left * (width * (1 - healthPercent) / 2),
+            new Vector3(width * healthPercent, height, 0.1f));
 
         // Правая красная часть - потерянные жизни
         Gizmos.color = Color.red;
-        Gizmos.DrawCube(pos + Vector3.right * (width * healthPercent / 2), new Vector3(width * (1 - healthPercent), height, 0.1f));
+        Gizmos.DrawCube(pos + Vector3.right * (width * healthPercent / 2),
+            new Vector3(width * (1 - healthPercent), height, 0.1f));
     }
-
 }

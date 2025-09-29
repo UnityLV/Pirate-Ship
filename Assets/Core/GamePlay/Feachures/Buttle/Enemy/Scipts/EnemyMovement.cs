@@ -1,12 +1,11 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(Enemy))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyMovement : MonoBehaviour
 {
     public float speed = 1f;
-    private Rigidbody2D rb;
+    public Rigidbody2D rb;
 
     private void Awake()
     {

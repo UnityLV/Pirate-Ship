@@ -1,7 +1,5 @@
-﻿using System;
-using UnityEditor;
-using UnityEngine;
-using UnityEngine.Serialization;
+﻿using UnityEngine;
+using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 
@@ -14,10 +12,14 @@ public class Shooting : MonoBehaviour
     public float bulletsSeparateAngle = 20;
     public float bulletsOffcetAngle = 0;
     public float spawnOffset = 0.2f;
-    private float fireCooldown;
+    private float fireCooldown = 1;
     private VisibleCheck visibleCheck;
     public bool ignoreVisibility;
 
+    public float secondsBeforeAttackAnimationTrigger;
+    public UnityEvent animationTrigger;
+    private bool animationTriggered;
+    
     private void Awake()
     {
         visibleCheck = GetComponentInChildren<VisibleCheck>();
@@ -31,16 +33,24 @@ public class Shooting : MonoBehaviour
         }
 
         fireCooldown -= Time.deltaTime * FireRate;
+
+        if (fireCooldown / FireRate < secondsBeforeAttackAnimationTrigger && animationTriggered == false)
+        {
+            animationTrigger.Invoke();
+            animationTriggered = true;
+        }
+        
         if (fireCooldown <= 0)
         {
             if (visibleCheck.isVisible == false && ignoreVisibility == false)//check if player see this enemy
             {
-                fireCooldown = Random.value * 0.5f;
+                fireCooldown = secondsBeforeAttackAnimationTrigger / FireRate;
                 return;
             }
 
             Shoot();
             fireCooldown = 1;
+            animationTriggered = false;
         }
     }
 

@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
-using UnityHFSM;
 
 public class InventoryStatUi : MonoBehaviour
 {

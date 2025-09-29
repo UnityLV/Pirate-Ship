@@ -1,5 +1,4 @@
 ﻿global using static UILinker;
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,7 +11,10 @@ public class UILinker : MonoBehaviour
     [SerializeField] private RectTransform _countdownScreen;
     [SerializeField] private ButtonPressFlag _menuButton;
     [SerializeField] private PopUp _popUp;
-    
+    [SerializeField] private DeadScreen _deadScreen;
+    [SerializeField] private PlayerHealthUi _playerHealthUi;
+    [SerializeField] private Transform _bossTimer;
+    [SerializeField] private Slider _bossHelathSlider;
 
     public static RectTransform inGameMenu;
     public static RectTransform fadeScreen;
@@ -21,6 +23,10 @@ public class UILinker : MonoBehaviour
     public static RectTransform countdownScreen;
     public static ButtonPressFlag menuButton;
     public static PopUp popUp;
+    public static DeadScreen deadScreen;
+    public static PlayerHealthUi playerHealthUi;
+    public static Transform bossTimerUi;
+    public static Slider bossHelathSlider;
 
     private void Awake()
     {
@@ -31,5 +37,9 @@ public class UILinker : MonoBehaviour
         countdownScreen = _countdownScreen;
         menuButton = _menuButton;
         popUp = _popUp;
+        deadScreen = _deadScreen;
+        playerHealthUi = _playerHealthUi;
+        bossTimerUi = _bossTimer;
+        bossHelathSlider = _bossHelathSlider;
     }
 }

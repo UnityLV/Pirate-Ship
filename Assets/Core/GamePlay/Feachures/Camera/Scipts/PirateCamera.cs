@@ -5,7 +5,11 @@ public class PirateCamera : MonoBehaviour
     public float deadZone = 0.1f;
     public Vector2 Offset;
     public float LerpSpeed = 5f;
+    public float moveAheadDistance = 1;
+    public float moveAheadBlend = 1;
+
     private Vector3 aheadDirection;
+
     private void LateUpdate()
     {
         if (player == null || Camera.main == null)
@@ -14,7 +18,7 @@ public class PirateCamera : MonoBehaviour
         }
 
         Transform cameraTransform = Camera.main.transform;
-        
+
         Vector2 toPlayer = player.transform.position - cameraTransform.position;
         if (Mathf.Abs(toPlayer.x) < deadZone && Mathf.Abs(toPlayer.y) < deadZone)
         {
@@ -28,13 +32,13 @@ public class PirateCamera : MonoBehaviour
             cameraTransform.position.z
         );
 
-        // Vector3 aheadPosition = playerRB.linearVelocity;
-        // aheadDirection = Vector3.Lerp(aheadDirection, aheadPosition, LerpSpeed * Time.deltaTime * 0.01f);
-        // targetPosition += aheadPosition;
-        
+        Vector3 aheadPosition = playerRB.linearVelocity;
+        aheadDirection = Vector3.Lerp(aheadDirection, aheadPosition, Time.deltaTime * moveAheadBlend);
+        targetPosition += aheadDirection * moveAheadDistance;
+
         // Interpolate the camera towards the target position
         Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, Time.deltaTime * LerpSpeed);
-        
+
         // Get the camera's half-size to calculate the correct clamping boundaries
         Camera cam = Camera.main;
         float camHeight = cam.orthographicSize;

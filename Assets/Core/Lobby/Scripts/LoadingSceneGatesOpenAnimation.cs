@@ -1,5 +1,4 @@
-﻿using System;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -45,10 +44,8 @@ public class LoadingSceneGatesOpenAnimation : MonoBehaviour
         // Получаем значение из кривой анимации
         float curveValue = speedCurve.Evaluate(t);
 
-        leftRect.localPosition = Vector2.Lerp(leftRect.anchoredPosition, LoadingSceneGatesCloseAnimation.leftStartPos,
-            curveValue);
-        rightRect.localPosition = Vector2.Lerp(rightRect.anchoredPosition,
-            LoadingSceneGatesCloseAnimation.rightStartPos, curveValue);
+        leftRect.anchoredPosition = Vector2.Lerp(leftRect.anchoredPosition, Vector2.zero, curveValue);
+        rightRect.anchoredPosition = Vector2.Lerp(rightRect.anchoredPosition, Vector2.zero, curveValue);
     }
 
     private void OnDestroy()

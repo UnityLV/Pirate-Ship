@@ -103,7 +103,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4a9d8a1373d4e8d9452627e7b60ada3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 2
+  healthSlider: {fileID: 0}
+  maxHealth: 100
   currentHealth: 0
 --- !u!114 &5685741275454660471
 MonoBehaviour:
@@ -117,7 +118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cd08a8e3789a134eb44e1f2c53116f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toDrop: 1
+  toDrop: 5
   coins:
   - cost: 1
     prefab: {fileID: 7173790500014582746, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
@@ -133,7 +134,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ddab952b27f4b38b45579c1fd0b865c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 8
+  speed: 10
+  direction: {x: 0, y: 0, z: 0}
+  moveVector: {x: 0, y: 0, z: 0}
 --- !u!114 &-7489954638739881540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,6 +202,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d67b23cf772c4a2dbc4fa7713469a742, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &1844923563225526683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,3 +318,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2fb246856284cf2b836c860752fb0bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isVisible: 0
