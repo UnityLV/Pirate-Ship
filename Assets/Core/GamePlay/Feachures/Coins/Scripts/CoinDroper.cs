@@ -5,11 +5,13 @@ using Random = UnityEngine.Random;
 public class CoinDroper : MonoBehaviour
 {
     public int toDrop;
-    public CoinConfig[] coins;
+    public CoinDropConfig config;
+
+    public static int extraCoins = 0; //from upgrades
 
     public void Drop()
     {
-        int leftToDrop = toDrop;
+        int leftToDrop = toDrop + extraCoins;
         int iteration = 0;
         while (leftToDrop > 0)
         {
@@ -18,8 +20,8 @@ public class CoinDroper : MonoBehaviour
                 Debug.LogError("Infinite loop, safe exit");
                 return;
             }
-            
-            CoinConfig? maxCost = coins.OrderByDescending(c => c.cost).FirstOrDefault(c => c.cost <= leftToDrop);
+
+            CoinConfig? maxCost = config.GetMaxCost(leftToDrop);
             if (maxCost == null)
             {
                 Debug.LogError("No coin can be dropped for the remaining amount: " + leftToDrop);
@@ -29,7 +31,7 @@ public class CoinDroper : MonoBehaviour
             Coin? coin = Instantiate(maxCost.prefab, transform.position, Quaternion.identity);
             coin.cost = maxCost.cost;
             leftToDrop -= maxCost.cost;
-            
+
             coin.GetComponent<Rigidbody2D>().AddForce(Random.insideUnitCircle * 9, ForceMode2D.Impulse);
         }
     }

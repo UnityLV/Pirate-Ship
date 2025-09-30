@@ -55,6 +55,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isVisible: 0
+  velocity: {x: 0, y: 0}
 --- !u!58 &7442578639853236785
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -118,10 +119,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cd08a8e3789a134eb44e1f2c53116f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toDrop: 5
-  coins:
-  - cost: 1
-    prefab: {fileID: 7173790500014582746, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
+  toDrop: 4
+  config: {fileID: 11400000, guid: 128f27326584bdd43aab0e3ddab8d21a, type: 2}
 --- !u!114 &1620966896314196154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,6 +189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageAmount: 1
+  applyPlayerDamageIncrement: 0
 --- !u!114 &2688064370323202229
 MonoBehaviour:
   m_ObjectHideFlags: 0

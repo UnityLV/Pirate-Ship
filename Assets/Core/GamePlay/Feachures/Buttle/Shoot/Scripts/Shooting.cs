@@ -23,6 +23,7 @@ public class Shooting : MonoBehaviour
     private void Awake()
     {
         visibleCheck = GetComponentInChildren<VisibleCheck>();
+        fireCooldown = 1;
     }
 
     private void Update()

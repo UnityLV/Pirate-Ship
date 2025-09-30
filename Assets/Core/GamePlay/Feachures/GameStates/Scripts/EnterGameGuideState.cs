@@ -16,7 +16,7 @@ internal class EnterGameGuideState : StateBase<string>
         guideScreen.gameObject.SetActive(true);
         inGameMenu.gameObject.SetActive(false);
         Time.timeScale = 0;
-        Showed = true;
+       
     }
 
     public override void OnExit()
@@ -25,5 +25,7 @@ internal class EnterGameGuideState : StateBase<string>
 
         fadeScreen.gameObject.SetActive(false);
         guideScreen.gameObject.SetActive(false);
+        
+        Showed = true;
     }
 }

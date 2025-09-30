@@ -2,7 +2,6 @@
 
 public class Coin : MonoBehaviour
 {
-    [HideInInspector] public int cost;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -10,10 +9,11 @@ public class Coin : MonoBehaviour
         {
             return;
         }
-
-        userData.coins += cost;
+        
+        AddUserMoney(cost);
         Destroy(gameObject);
     }
 
+    [HideInInspector] public int cost;//set when dropped
     [HideInInspector] public Vector3 magnetLinesStickForce;
 }

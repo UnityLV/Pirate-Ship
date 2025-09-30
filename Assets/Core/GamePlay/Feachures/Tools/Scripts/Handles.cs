@@ -1,10 +1,10 @@
-﻿global using static ShopHandles;
+﻿global using static Handles;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 #pragma warning disable CS8601
-public static class ShopHandles
+public static class Handles
 {
     public static bool UnequipItem(int itemId)
     {
@@ -56,6 +56,7 @@ public static class ShopHandles
     public static void AddUserMoney(int amount)
     {
         userData.coins += amount;
+        userData.Updated?.Invoke();
     }
 
     public static bool UserHaveThisItem(int itemId, out int index)
@@ -118,5 +119,21 @@ public static class ShopHandles
         }
 
         return stats;
+    }
+    
+    public static void DisableAllComponents(this MonoBehaviour gameObject)
+    {
+        foreach (var component in gameObject.GetComponents<MonoBehaviour>())
+        {
+            component.enabled = false;
+        }
+    }
+    
+    public static void EnableAllComponents(this MonoBehaviour gameObject)
+    {
+        foreach (var component in gameObject.GetComponents<MonoBehaviour>())
+        {
+            component.enabled = true;
+        }
     }
 }

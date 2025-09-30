@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1700221321419383130}
   - component: {fileID: 8308150426128257055}
   m_Layer: 11
-  m_Name: Coin
+  m_Name: Coin Silver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -130,7 +130,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 0.99371064, g: 0.8885193, b: 0.09062131, a: 1}
+  m_Color: {r: 0.72327036, g: 0.72327036, b: 0.72327036, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,6 +9,7 @@ public class PlayerShootingSystem : MonoBehaviour
 
     private float fireCooldown;
     private List<PlayerBallsSpawner> activeSpawners = new();
+    public float ExtraFireRate = 0;//from upgrades
 
     public void StartMe(PlayerBallsSpawner spawner)
     {
@@ -26,7 +28,7 @@ public class PlayerShootingSystem : MonoBehaviour
             return;
         }
 
-        fireCooldown -= Time.deltaTime * FireRate;
+        fireCooldown -= Time.deltaTime * (FireRate + ExtraFireRate);
         if (fireCooldown <= 0)
         {
             Vector2 direction = GetShootDirection();

@@ -2,13 +2,16 @@ using UnityEngine;
 using UnityHFSM;
 
 
+//Глеб тут не смотри, тут сложно
 public class GameStateMachine : MonoBehaviour
 {
     private StateMachine battle;
     private StateMachine game;
 
+    public bool enable;
     private void OnEnable()
     {
+        if (enable == false) return;
         battle = new StateMachine(rememberLastState: true);
         
         battle.AddState(nameof(GameplayState), new GameplayState());
@@ -16,14 +19,18 @@ public class GameStateMachine : MonoBehaviour
         battle.AddState(nameof(BossSpawnAndArriveState), new BossSpawnAndArriveState());
         battle.AddState(nameof(BossBattleState), new BossBattleState());
 
-        battle.AddTransition(nameof(GameplayState), nameof(EnemyClearingBeforeBossState),_ => bossTimer.isTimerEnd);
-        battle.AddTransition(nameof(EnemyClearingBeforeBossState), nameof(BossSpawnAndArriveState));
+        battle.AddTransition(nameof(GameplayState), nameof(EnemyClearingBeforeBossState),_ => bossTimer.elapsed);
+        battle.AddTransition(nameof(EnemyClearingBeforeBossState), nameof(BossSpawnAndArriveState), _ => enemyCollection.Count == 0);
         battle.AddTransition(nameof(BossSpawnAndArriveState), nameof(BossBattleState));
         battle.AddTransition(nameof(BossBattleState), nameof(GameplayState), _ => Boss.Current == null);
 
         game = new StateMachine();
+
+        if (EnterGameGuideState.Showed == false)
+        {
+            game.AddState(nameof(EnterGameGuideState), new EnterGameGuideState());
+        }
         
-        game.AddState(nameof(EnterGameGuideState), new EnterGameGuideState());
         game.AddState(nameof(battle), battle);
         game.AddState(nameof(MenuState), new MenuState());
         game.AddState(nameof(CountDownBattleState), new CountDownBattleState());
@@ -41,11 +48,11 @@ public class GameStateMachine : MonoBehaviour
 
     private void Update()
     {
-        game.OnLogic();
+        game?.OnLogic();
     }
 
     private void OnDisable()
     {
-        game.OnExit();
+        game?.OnExit();
     }
 }

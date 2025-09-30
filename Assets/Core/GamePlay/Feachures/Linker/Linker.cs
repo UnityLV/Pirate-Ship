@@ -29,6 +29,7 @@ public class Linker : MonoBehaviour
     public static ItemsInventory itemsInventory;
     public static UserData userData;
     public static PlayerHealth playerHelath;
+    public static CoinMagnet coinMagnet;
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;

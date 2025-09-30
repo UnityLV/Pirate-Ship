@@ -1,4 +1,5 @@
 ﻿global using static UILinker;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,8 @@ public class UILinker : MonoBehaviour
     [SerializeField] private PlayerHealthUi _playerHealthUi;
     [SerializeField] private Transform _bossTimer;
     [SerializeField] private Slider _bossHelathSlider;
-
+    [SerializeField] private TMP_Text _moneyText;
+    
     public static RectTransform inGameMenu;
     public static RectTransform fadeScreen;
     public static RectTransform guideScreen;
@@ -27,6 +29,7 @@ public class UILinker : MonoBehaviour
     public static PlayerHealthUi playerHealthUi;
     public static Transform bossTimerUi;
     public static Slider bossHelathSlider;
+    public static TMP_Text moneyText; //use parent to disable whole money ui
 
     private void Awake()
     {
@@ -41,5 +44,8 @@ public class UILinker : MonoBehaviour
         playerHealthUi = _playerHealthUi;
         bossTimerUi = _bossTimer;
         bossHelathSlider = _bossHelathSlider;
+        moneyText = _moneyText;
+        
+         
     }
 }

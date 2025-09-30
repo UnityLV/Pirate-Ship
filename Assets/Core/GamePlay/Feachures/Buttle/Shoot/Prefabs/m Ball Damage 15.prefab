@@ -140,6 +140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageAmount: 15
+  applyPlayerDamageIncrement: 1
 --- !u!114 &7356284063957366871
 MonoBehaviour:
   m_ObjectHideFlags: 0

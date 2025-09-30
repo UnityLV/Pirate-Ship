@@ -1,6 +1,9 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
+using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
 
 public class FlashingAnimation : MonoBehaviour
@@ -15,17 +18,25 @@ public class FlashingAnimation : MonoBehaviour
     {
         animationTime = flashTime * flashCount;
     }
+    
 
     [Button]
     public async void Flash()
     {
-        Sprite originalSprite = renderer.sprite;
-        for (int i = 0; i < flashCount; i++)
+        try
         {
-            renderer.sprite = flashingSprite;
-            await UniTask.WaitForSeconds(flashTime / 2, cancellationToken: destroyCancellationToken);
-            renderer.sprite = originalSprite;
-            await UniTask.WaitForSeconds(flashTime / 2, cancellationToken: destroyCancellationToken);
+            Sprite originalSprite = renderer.sprite;
+            for (int i = 0; i < flashCount; i++)
+            {
+                renderer.sprite = flashingSprite;
+                await UniTask.WaitForSeconds(flashTime / 2, cancellationToken: destroyCancellationToken);
+                renderer.sprite = originalSprite;
+                await UniTask.WaitForSeconds(flashTime / 2, cancellationToken: destroyCancellationToken);
+            }
+        }
+        catch (OperationCanceledException e)
+        {
+            // ignore
         }
     }
 }

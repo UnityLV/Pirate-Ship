@@ -13,16 +13,13 @@ public class BossBattleState : StateBase<string>
         Debug.Log("BossBattleState OnEnter");
         //
         Boss boss = Boss.Current;
-        
-        foreach (var component in boss.GetComponents<MonoBehaviour>())
-        {
-            component.enabled = true;
-        }
+
+        boss.EnableAllComponents();
 
         if (boss.TryGetComponent(out Health health))
         {
             health.healthSlider = bossHelathSlider;
-            
+
             bossHelathSlider.value = bossHelathSlider.maxValue;
             bossHelathSlider.gameObject.SetActive(true);
         }

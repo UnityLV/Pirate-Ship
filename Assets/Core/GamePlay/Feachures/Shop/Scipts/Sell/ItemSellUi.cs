@@ -38,7 +38,7 @@ public class ItemSellUi : MonoBehaviour
         }
     }
 
-    private static bool UserHaveThisItem(int id) => ShopHandles.UserHaveThisItem(id);
+    private static bool UserHaveThisItem(int id) => Handles.UserHaveThisItem(id);
 
     private void DisableOffer()
     {
@@ -49,7 +49,7 @@ public class ItemSellUi : MonoBehaviour
     private void EnableOffer(int itemId)
     {
         button.gameObject.SetActive(true);
-        aboutItemText.text = "Sell for " + ShopHandles.CalculateSellPrice(itemId) + " coins";
+        aboutItemText.text = "Sell for " + Handles.CalculateSellPrice(itemId) + " coins";
         
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(() =>

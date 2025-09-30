@@ -5,7 +5,7 @@ public class EnemyClearingBeforeBossState : StateBase<string>
 {
     private StateMachine sm;
 
-    public EnemyClearingBeforeBossState(StateMachine sm) : base(true)
+    public EnemyClearingBeforeBossState(StateMachine sm) : base(false)
     {
         this.sm = sm;
     }
@@ -24,14 +24,7 @@ public class EnemyClearingBeforeBossState : StateBase<string>
             enemySpawner.enabled = false;
         }
     }
-
-    public override void OnLogic()
-    {
-        if (enemyCollection.Count == 0)
-        {
-            sm.StateCanExit();
-        }
-    }
+    
 
     public override void OnExit()
     {

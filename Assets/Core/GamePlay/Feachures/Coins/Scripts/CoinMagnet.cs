@@ -13,18 +13,14 @@ public class CoinMagnet : MonoBehaviour
     //все объекты что в он колладер триггер входят мы притягиваем к себе
     private List<Coin> attractedCoins = new List<Coin>();
 
-    public int Radius
+    public int Radius //from upgrades
     {
         get => (int)collider.radius;
         set => collider.radius = value;
     }
 
-    private CircleCollider2D collider;
-
-    private void Awake()
-    {
-        collider = GetComponent<CircleCollider2D>();
-    }
+    public CircleCollider2D collider;
+    
 
     private void FixedUpdate()
     {

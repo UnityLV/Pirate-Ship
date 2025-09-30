@@ -32,14 +32,14 @@ public class ItemBuySystem : MonoBehaviour
 
     private void BuyItem(int id)
     {
-        ShopHandles.ConsumeUserMoney(ShopHandles.CalculatePrice(id));
-        ShopHandles.EquipItem(id);
+        Handles.ConsumeUserMoney(Handles.CalculatePrice(id));
+        Handles.EquipItem(id);
         ItemBought?.Invoke(id);
     }
 
     private bool EnoughMoney(int id)
     {
-        return ShopHandles.UserCanByThisItem(id);
+        return Handles.UserCanByThisItem(id);
     }
 
     private void OnDestroy()

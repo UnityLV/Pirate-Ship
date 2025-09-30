@@ -4,35 +4,32 @@ using UnityHFSM;
 
 public class BossSpawnAndArriveState : StateBase<string>
 {
-   
-
     public BossSpawnAndArriveState() : base(true)
     {
-        
     }
 
     public override void OnEnter()
     {
         Debug.Log("BossSpawnAndArriveState OnEnter");
-        //
+        
         Boss boss = CreateBossInPassiveState();
         Vector3 arrivePosition = CalculateBossArrivePosition(boss);
         float arriveTime = 4;
+        //move boss
         boss.transform.DOMove(arrivePosition, arriveTime)
             .OnKill(() => { fsm.StateCanExit(); })
             .OnComplete(() => { fsm.StateCanExit(); })
-            .SetUpdate(false).SetEase(Ease.Linear);
-        
+            .SetUpdate(false)
+            .SetEase(Ease.Linear);
+
         joystick.gameObject.SetActive(true);
     }
 
     private Boss CreateBossInPassiveState()
     {
         Boss boss = bossSpawner.Spawn();
-        foreach (var component in boss.GetComponents<MonoBehaviour>())
-        {
-            component.enabled = false;
-        }
+        
+        boss.DisableAllComponents();
 
         return boss;
     }

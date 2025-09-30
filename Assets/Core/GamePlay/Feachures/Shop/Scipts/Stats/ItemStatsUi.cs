@@ -30,7 +30,7 @@ public class ItemStatsUi : MonoBehaviour
     {
         title.text = "Stats Bonus";
 
-        var stats = ShopHandles.GetItemStats(itemId);
+        var stats = Handles.GetItemStats(itemId);
         for (int i = 0; i < stats.Length; i++)
         {
             var stat = stats[i];

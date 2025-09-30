@@ -6,7 +6,7 @@ public class BossTimerTracker : MonoBehaviour
     public Slider slider;
     public int killsForBoss = 50;
     public int counter;
-    public bool isTimerEnd;
+    public bool elapsed;
 
     private void OnEnable()
     {
@@ -21,7 +21,7 @@ public class BossTimerTracker : MonoBehaviour
 
     private void LateUpdate()
     {
-        isTimerEnd = false;
+        elapsed = false;
     }
 
     private void EnemyKilledSignalOnTrigger()
@@ -39,7 +39,7 @@ public class BossTimerTracker : MonoBehaviour
         if (counter == 0)
         {
             Debug.Log($"Spawn boss time");
-            isTimerEnd = true;
+            elapsed = true;
         }
     }
 
