@@ -1,0 +1,69 @@
+﻿using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Health : MonoBehaviour
+{
+    public Slider healthSlider;
+
+    public int maxHealth = 100;
+    public int currentHealth;
+    public event Action<int> HealthChanged;
+
+    private void Awake()
+    {
+        currentHealth = maxHealth;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+        HealthChanged?.Invoke(currentHealth);
+        if (healthSlider != null)
+        {
+            healthSlider.maxValue = maxHealth;
+            healthSlider.value = currentHealth;
+        }
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        foreach (var callback in GetComponents<IDeadCallback>())
+        {
+            callback.OnDead();
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        // Размер и позиция гизма (например, над объектом)
+        Vector3 pos = transform.position + Vector3.up * 2f;
+
+        // Размер общей полосы здоровья
+        float width = 2f;
+        float height = 0.25f;
+
+        // Доля текущего здоровья (0..1)
+        float healthPercent = Mathf.Clamp01((float)currentHealth / maxHealth);
+
+        // Левая зелёная часть - текущие жизни
+        Gizmos.color = Color.green;
+        Gizmos.DrawCube(pos + Vector3.left * (width * (1 - healthPercent) / 2),
+            new Vector3(width * healthPercent, height, 0.1f));
+
+        // Правая красная часть - потерянные жизни
+        Gizmos.color = Color.red;
+        Gizmos.DrawCube(pos + Vector3.right * (width * healthPercent / 2),
+            new Vector3(width * (1 - healthPercent), height, 0.1f));
+    }
+}
+
+public interface IDeadCallback
+{
+    void OnDead();
+}

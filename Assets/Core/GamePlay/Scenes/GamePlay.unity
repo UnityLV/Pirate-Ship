@@ -1965,6 +1965,7 @@ GameObject:
   - component: {fileID: 496410194}
   - component: {fileID: 496410195}
   - component: {fileID: 496410196}
+  - component: {fileID: 496410197}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -1981,7 +1982,7 @@ Transform:
   m_GameObject: {fileID: 496410190}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.22, z: 0}
+  m_LocalPosition: {x: -37.9, y: -21.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2074,12 +2075,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 496410190}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12aa9a08c17c4631addce473c1cbc013, type: 3}
+  m_Script: {fileID: 11500000, guid: b4f5a0fdbb5b96f4b9ae7243724e0382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   healthSlider: {fileID: 0}
-  maxHealth: 6
+  maxHealth: 100
   currentHealth: 0
+--- !u!114 &496410197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496410190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8da9600e0c44eee9d6cbffbf3092dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &503207903
 GameObject:
   m_ObjectHideFlags: 0
@@ -5491,8 +5504,8 @@ MonoBehaviour:
   ItemsInventory: {fileID: 11400000, guid: 501aaefb718cc5b4fbce489359464f05, type: 2}
   UserData:
     Equipped: 01000000
-    ProgressionLevel: 0
-    coins: 99
+    ProgressionLevel: 3
+    coins: 999
 --- !u!114 &1305114382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5649,7 +5662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3901f6042cebe4d84aa2963186fcb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enable: 0
+  enable: 1
 --- !u!114 &1305114393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5717,7 +5730,7 @@ MonoBehaviour:
   slider: {fileID: 554954937}
   killsForBoss: 5
   counter: 0
-  elapsed: 0
+  elapsed: 1
 --- !u!114 &1305114398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5733,7 +5746,7 @@ MonoBehaviour:
   bosses:
   - {fileID: 8996068246539856157, guid: 677e4bea3a86740479ac31ba131178f3, type: 3}
   - {fileID: 8996068246539856157, guid: 7ffa96e9288b1204494d1b53328176f7, type: 3}
-  nextBossIndex: 0
+  nextBossIndex: 1
 --- !u!114 &1305114399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6168,7 +6181,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1385762306
 Transform:
   m_ObjectHideFlags: 0
@@ -6343,7 +6356,7 @@ Transform:
   m_GameObject: {fileID: 1416841755}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -94.5, y: 0, z: 0}
+  m_LocalPosition: {x: -101.1, y: 0, z: 0}
   m_LocalScale: {x: 7.7765, y: 7.7765, z: 7.7765}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7099,6 +7112,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1591130003}
   - component: {fileID: 1591130004}
+  - component: {fileID: 1591130005}
   m_Layer: 6
   m_Name: ShootingSource
   m_TagString: Untagged
@@ -7114,7 +7128,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1591130002}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -7141,6 +7155,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96c006ecf8324e3aaba338fbecb01442, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1591130005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591130002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d80a26cdbf6a4b0aa7aa4e3f70c52b5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levels:
+  - {fileID: 1548149964}
+  - {fileID: 1362756706}
+  - {fileID: 239804239}
+  - {fileID: 1751638663}
+  - {fileID: 1385762305}
+  - {fileID: 702574742}
+  - {fileID: 1310519182}
+  - {fileID: 1301218665}
 --- !u!1 &1638225871
 GameObject:
   m_ObjectHideFlags: 0
@@ -8390,7 +8425,7 @@ Transform:
   m_GameObject: {fileID: 1985877666}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -39.3, y: -25, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8654,7 +8689,6 @@ MonoBehaviour:
   - {fileID: 426340913}
   - {fileID: 1337235516}
   - {fileID: 409953171}
-  health: {fileID: 496410196}
 --- !u!1 &2061309219
 GameObject:
   m_ObjectHideFlags: 0
@@ -10046,6 +10080,10 @@ PrefabInstance:
     - target: {fileID: 5841831609570940602, guid: 0ef3ef82819187a4dbd24c80ede2ab56, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -21.58005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5857920020700311487, guid: 0ef3ef82819187a4dbd24c80ede2ab56, type: 3}
+      propertyPath: m_StartAxis
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5941648176909653236, guid: 0ef3ef82819187a4dbd24c80ede2ab56, type: 3}
       propertyPath: m_AnchorMax.y
