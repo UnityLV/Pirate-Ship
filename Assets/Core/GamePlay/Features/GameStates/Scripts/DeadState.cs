@@ -71,9 +71,9 @@ public class DeadScreenState : StateBase<string>
         deadScreen.retryButton.onClick.RemoveAllListeners();
         deadScreen.menuButton.onClick.RemoveAllListeners();
 
-        userData.hightScore = Math.Max(userData.hightScore, userData.coins);
-        userData.coinsAllTime += userData.coins;
-        userData.startingGold = userData.coinsAllTime / 10;
+        UserData.hightScore = Math.Max(UserData.hightScore, userData.coins);
+        UserData.coinsAllTime += userData.coins;
+        UserData.startingGold = UserData.coinsAllTime / 10;
         userData.coins = 0;
         Debug.Log("DeadState OnExit");
     }

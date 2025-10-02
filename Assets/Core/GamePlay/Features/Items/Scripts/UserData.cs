@@ -6,13 +6,14 @@ using UnityEngine.Serialization;
 public class UserData
 {
     public int[] Equipped;
-    public int BossProgressionLevel;
+    public static int BossProgressionLevel;
     public static int MaxEquippedItems = 5;
 
     public int coins;
-    public int hightScore;
+    public static int hightScore;
     public Action Updated;
+    public Action MoneyUpdated;
 
-    public int coinsAllTime;
-    public int startingGold;
+    public static int coinsAllTime;
+    public static int startingGold = 200;
 }

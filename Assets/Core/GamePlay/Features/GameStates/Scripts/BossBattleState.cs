@@ -22,6 +22,8 @@ public class BossBattleState : StateBase<string>
 
             bossHelathSlider.value = bossHelathSlider.maxValue;
             bossHelathSlider.gameObject.SetActive(true);
+            
+            bossStatesSlider.TryEnableMarks(boss);
         }
     }
 
@@ -34,5 +36,6 @@ public class BossBattleState : StateBase<string>
         Debug.Log("BossBattleState OnExit");
         bossTimer.Reset();
         bossHelathSlider?.gameObject?.SetActive(false);
+        bossStatesSlider?.gameObject?.SetActive(false);
     }
 }

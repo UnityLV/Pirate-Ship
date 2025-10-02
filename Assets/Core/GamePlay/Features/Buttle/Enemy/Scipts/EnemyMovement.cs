@@ -4,6 +4,7 @@
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyMovement : MonoBehaviour
 {
+    public SpriteRenderer spriteToFlip;
     public float speed = 1f;
     public Rigidbody2D rb;
 
@@ -23,6 +24,9 @@ public class EnemyMovement : MonoBehaviour
 
         rb.linearVelocity = direction * speed;
         bool faceRight = direction.x > 0;
-        transform.localScale = new Vector3(faceRight ? -1 : 1, 1, 1);
-    }
+        float x = Mathf.Abs(spriteToFlip.transform.localScale.x);
+        float y = spriteToFlip.transform.localScale.y;
+        float z = spriteToFlip.transform.localScale.z;
+        
+        spriteToFlip.transform.localScale = Vector3.Scale(new Vector3(x,y,z), new Vector3(faceRight ? -1 : 1, 1, 1) ) ;    }
 }

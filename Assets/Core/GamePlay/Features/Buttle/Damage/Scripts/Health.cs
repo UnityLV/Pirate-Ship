@@ -2,12 +2,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class Health : MonoBehaviour
 {
     public Slider healthSlider;
-
+    public SimpleHealthSlider simpleHealthSlizer;
     public int maxHealth = 100;
     public int currentHealth;
+    public float healthNormalize => (float)currentHealth / maxHealth;
     public event Action<int> HealthChanged;
 
     private void Awake()
@@ -21,12 +23,18 @@ public class Health : MonoBehaviour
         {
             return;
         }
+
         currentHealth -= damage;
         HealthChanged?.Invoke(currentHealth);
-        if (healthSlider != null)
+        if (ReferenceEquals(healthSlider,null) == false)
         {
             healthSlider.maxValue = maxHealth;
             healthSlider.value = currentHealth;
+        }
+        
+        if (ReferenceEquals(simpleHealthSlizer,null) == false)
+        {
+            simpleHealthSlizer.SetHealth(healthNormalize);
         }
 
         if (currentHealth <= 0)

@@ -37,3 +37,30 @@ public class MenuState : StateBase<string>
  
     }
 }
+
+public class InitState : StateBase<string>
+{
+
+    public InitState() : base(false)
+    {
+        
+    }
+
+    public override void OnEnter()
+    {
+        Debug.Log("InitState OnEnter");
+
+        userData.coins = UserData.startingGold;
+    }
+
+    /// <summary>
+    /// Timescale 1 will be set in next state after exit count down is finished
+    /// </summary>
+    public override void OnExit()
+    {
+        Debug.Log("InitState OnExit");
+
+        
+ 
+    }
+}

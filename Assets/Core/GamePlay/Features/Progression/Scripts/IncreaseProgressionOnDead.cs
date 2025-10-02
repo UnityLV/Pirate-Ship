@@ -4,6 +4,6 @@ public class IncreaseProgressionOnDead : MonoBehaviour, IDeadCallback
 {
     public void OnDead()
     {
-        userData.BossProgressionLevel += 1;
+        UserData.BossProgressionLevel += 2;
     }
 }

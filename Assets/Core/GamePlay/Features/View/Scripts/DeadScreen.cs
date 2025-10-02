@@ -63,7 +63,7 @@ public class DeadScreen : MonoBehaviour
                 //show hight score if so
                 TryToShowHithScore(x);
                 //calculate level, with slider moving level by level with animation
-                ShowSliderForPoints(x + userData.coinsAllTime);
+                ShowSliderForPoints(x + UserData.coinsAllTime);
                 //show rewards with additional starting gold, show achievements here
             }, userData.coins, GetRewardAnimationTime()).SetUpdate(true).SetEase(showScore).AsyncWaitForCompletion();
             
@@ -77,7 +77,7 @@ public class DeadScreen : MonoBehaviour
 
             //show starting gold
             int addToStartingGold = userData.coins / 10;
-            int startingGold = userData.startingGold;
+            int startingGold = UserData.startingGold;
             
             startingGoldText.text = $"Starting Gold :\\n${startingGold:N0}";
             addToStartingGoldText.text = $"+{addToStartingGold:N0}";
@@ -160,7 +160,7 @@ public class DeadScreen : MonoBehaviour
 
     private bool IsNeedToShowHithScore(int x)
     {
-        return x > userData.hightScore;
+        return x > UserData.hightScore;
     }
 
     private void ShowHighScore(int value)

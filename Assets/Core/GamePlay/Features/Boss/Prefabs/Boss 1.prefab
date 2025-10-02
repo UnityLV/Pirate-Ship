@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 1146782369818769201}
   - component: {fileID: 2699897510549444670}
   - component: {fileID: -968909048416177516}
+  - component: {fileID: 8335371883635026546}
   m_Layer: 7
   m_Name: Boss 1
   m_TagString: Untagged
@@ -220,6 +221,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58249ded911244b2a070d6804c26e9d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8335371883635026546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2564920247483170654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43f66d5731394014a5fc22572075d3c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthLeftPercentStages:
+  - 0.5
+  health: {fileID: 1318010228338268893}
+  shooting: {fileID: 600849573741025907}
 --- !u!1 &8430229540923923353
 GameObject:
   m_ObjectHideFlags: 0

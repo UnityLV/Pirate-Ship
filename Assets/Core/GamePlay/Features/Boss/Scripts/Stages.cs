@@ -1,0 +1,39 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Health))]
+public abstract class Stages : MonoBehaviour
+{
+    public float[] healthLeftPercentStages;
+    
+    public Health health;
+    private int stage = -1;
+    protected virtual void OnValidate()
+    {
+        health = GetComponent<Health>();
+    }
+
+    private void OnEnable()
+    {
+        health.HealthChanged += OnHealthChanged;
+    }
+
+    private void OnDisable()
+    {
+        health.HealthChanged -= OnHealthChanged;
+    }
+    // 0.66 0.33
+    private void OnHealthChanged(int obj)
+    {
+        for (int i = 0; i < healthLeftPercentStages.Length; i++)
+        {
+            if (healthLeftPercentStages[i] > health.healthNormalize && stage < i)
+            {
+                stage = i;
+                EnterStage(i);
+            }
+        }
+    }
+
+    protected abstract void EnterStage(int index);
+
+}

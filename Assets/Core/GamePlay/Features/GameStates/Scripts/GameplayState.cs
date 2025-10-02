@@ -18,6 +18,7 @@ public class GameplayState : StateBase<string>
         playerHealthUi.gameObject.SetActive(true);
         menuButton.gameObject.SetActive(true);
         bossTimerUi.gameObject.SetActive(true);
+        moneyText.transform.parent.gameObject.SetActive(true);
 
         EnableSpawners();
     }

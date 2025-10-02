@@ -49,14 +49,14 @@ public static class Handles
 
         if (amount > 0)
         {
-            userData.Updated?.Invoke();
+            userData.MoneyUpdated?.Invoke();
         }
     }
 
     public static void AddUserMoney(int amount)
     {
         userData.coins += amount;
-        userData.Updated?.Invoke();
+        userData.MoneyUpdated?.Invoke();
     }
 
     public static bool UserHaveThisItem(int itemId, out int index)

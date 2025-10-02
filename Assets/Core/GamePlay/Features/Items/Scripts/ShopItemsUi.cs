@@ -53,7 +53,7 @@ public class ShopItemsUi : MonoBehaviour
 
     private ItemUiState ChooseItemState(Item item, UserData userData)
     {
-        if (userData.BossProgressionLevel < item.UnlockLevel)
+        if (UserData.BossProgressionLevel < item.UnlockLevel)
         {
             return ItemUiState.Locked;
         }
