@@ -17,6 +17,10 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (currentHealth <= 0)
+        {
+            return;
+        }
         currentHealth -= damage;
         HealthChanged?.Invoke(currentHealth);
         if (healthSlider != null)

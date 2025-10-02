@@ -33,6 +33,6 @@ public class BossBattleState : StateBase<string>
     {
         Debug.Log("BossBattleState OnExit");
         bossTimer.Reset();
-        bossHelathSlider.gameObject.SetActive(false);
+        bossHelathSlider?.gameObject?.SetActive(false);
     }
 }

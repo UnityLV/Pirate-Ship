@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthSlider: {fileID: 0}
-  maxHealth: 100
+  maxHealth: 50
   currentHealth: 0
 --- !u!114 &5685741275454660471
 MonoBehaviour:

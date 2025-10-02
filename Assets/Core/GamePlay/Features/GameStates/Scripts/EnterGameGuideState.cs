@@ -23,8 +23,14 @@ internal class EnterGameGuideState : StateBase<string>
     {
         Debug.Log("EnterGameGuideState OnExit");
 
-        fadeScreen.gameObject.SetActive(false);
-        guideScreen.gameObject.SetActive(false);
+        if (fadeScreen != null)
+        {
+            fadeScreen.gameObject.SetActive(false);
+        }
+        if (guideScreen != null)
+        {
+            guideScreen.gameObject.SetActive(false);
+        }
         
         Showed = true;
     }

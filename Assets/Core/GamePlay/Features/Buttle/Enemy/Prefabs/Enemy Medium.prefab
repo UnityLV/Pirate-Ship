@@ -146,7 +146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthSlider: {fileID: 0}
-  maxHealth: 200
+  maxHealth: 100
   currentHealth: 0
 --- !u!114 &2284291254029951411
 MonoBehaviour:
@@ -351,8 +351,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1133671e62418874ab3fa2602843a600, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animationTime: 0.5
-  flashTime: 0.16666667
-  flashCount: 3
+  animationTime: 0.1
+  flashTime: 0.1
+  flashCount: 1
   flashingSprite: {fileID: 21300000, guid: 992d99eb6192d15409d62ca612a093d2, type: 3}
   renderer: {fileID: 1720998689599387419}
