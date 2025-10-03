@@ -15,12 +15,12 @@ public class ShipUpgradeSystem : MonoBehaviour
     private void OnEnable()
     {
         TriggerUpgradeAppliers();
-        userData.Updated += TriggerUpgradeAppliers;
+        GameEventBus.UserDataUpdated += TriggerUpgradeAppliers;
     }
 
     private void OnDisable()
     {
-        userData.Updated -= TriggerUpgradeAppliers;
+        GameEventBus.UserDataUpdated -= TriggerUpgradeAppliers;
     }
 
     private void TriggerUpgradeAppliers()

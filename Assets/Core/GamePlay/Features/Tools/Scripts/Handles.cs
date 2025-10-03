@@ -21,7 +21,7 @@ public static class Handles
         }
 
         Array.Resize(ref userData.Equipped, userData.Equipped.Length - 1);
-        userData.Updated?.Invoke();
+        GameEventBus.UserDataUpdated?.Invoke();
         return true;
     }
 
@@ -36,7 +36,7 @@ public static class Handles
         Array.Resize(ref userData.Equipped, userData.Equipped.Length + 1);
 
         userData.Equipped[^1] = itemId;
-        userData.Updated?.Invoke();
+        GameEventBus.UserDataUpdated?.Invoke();
     }
 
     public static void ConsumeUserMoney(int amount)
@@ -49,14 +49,14 @@ public static class Handles
 
         if (amount > 0)
         {
-            userData.MoneyUpdated?.Invoke();
+            GameEventBus.UserMoneyUpdated?.Invoke();
         }
     }
 
     public static void AddUserMoney(int amount)
     {
         userData.coins += amount;
-        userData.MoneyUpdated?.Invoke();
+        GameEventBus.UserMoneyUpdated?.Invoke();
     }
 
     public static bool UserHaveThisItem(int itemId, out int index)

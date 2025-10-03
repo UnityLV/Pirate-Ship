@@ -9,20 +9,20 @@ public class ItemSellUi : MonoBehaviour
 {
     public Button button;
     public TMP_Text aboutItemText;
-    public static Action<int> SellOfferAsk;
+   
 
     private void Awake()
     {
         DisableOffer();
 
         ItemUi.OnClick += OnItemClicked;
-        ItemSellSystem.ItemSold += DisableOffer;
+        GameEventBus.ItemSold += DisableOffer;
     }
 
     private void OnDestroy()
     {
         ItemUi.OnClick -= OnItemClicked;
-        ItemSellSystem.ItemSold -= DisableOffer;
+        GameEventBus.ItemSold -= DisableOffer;
     }
 
     private void OnItemClicked(int id, ItemUi item)
@@ -54,7 +54,7 @@ public class ItemSellUi : MonoBehaviour
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(() =>
         {
-            SellOfferAsk?.Invoke(itemId);
+            GameEventBus.SellOfferAsk?.Invoke(itemId);
         });
     }
 }

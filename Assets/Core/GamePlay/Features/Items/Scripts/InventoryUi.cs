@@ -7,7 +7,7 @@ public class InventoryUi : MonoBehaviour
 
     private void Awake()
     {
-        userData.Updated += ShowInventory;
+        GameEventBus.UserDataUpdated += ShowInventory;
     }
 
     private void OnEnable()

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e0df1aa7f9d4cf3b389090a3cb3ad6b, type: 3}
+  m_Name: Kill Boss 1 No Damage Achievement
+  m_EditorClassIdentifier: 
+  Id: kill_boss_1_nodmg
+  Title: "\u0418\u0434\u0435\u0430\u043B\u044C\u043D\u0430\u044F \u0434\u0443\u044D\u043B\u044C"
+  Description: "\u0423\u0431\u0435\u0439 \u0431\u043E\u0441\u0441\u0430 1 \u0431\u0435\u0437
+    \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u044F \u0443\u0440\u043E\u043D\u0430"
+  IsIncremental: 0
+  Target: 1

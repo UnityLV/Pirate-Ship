@@ -11,12 +11,12 @@ public class BossTimerTracker : MonoBehaviour
     private void OnEnable()
     {
         Reset();
-        EnemyKilledSignal.Trigger += EnemyKilledSignalOnTrigger;
+        GameEventBus.EnemyKilled += EnemyKilledSignalOnTrigger;
     }
 
     private void OnDisable()
     {
-        EnemyKilledSignal.Trigger -= EnemyKilledSignalOnTrigger;
+        GameEventBus.EnemyKilled  -= EnemyKilledSignalOnTrigger;
     }
 
     private void LateUpdate()

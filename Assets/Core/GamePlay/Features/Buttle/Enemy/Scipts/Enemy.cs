@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(TriggerEnemyDeadEventOnDeath))]
 public class Enemy : MonoBehaviour
 {
     public bool isVisible = false;

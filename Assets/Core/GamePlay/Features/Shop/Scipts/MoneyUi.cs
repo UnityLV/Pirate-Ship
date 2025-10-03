@@ -8,12 +8,12 @@ public class MoneyUi : MonoBehaviour
     private void OnEnable()
     {
         UpdateUi();
-        userData.MoneyUpdated += UpdateUi;
+        GameEventBus.UserMoneyUpdated += UpdateUi;
     }
 
     private void OnDisable()
     {
-        userData.MoneyUpdated -= UpdateUi;
+        GameEventBus.UserMoneyUpdated -= UpdateUi;
     }
 
     private void UpdateUi()

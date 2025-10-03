@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityHFSM;
 
+//todo: исчезание монет
+//хилки
+//золотые ящики
+//тряска при убийсве моба
+//красный экран при получении урона
+
 
 //Глеб тут не смотри, тут сложно
 public class GameStateMachine : MonoBehaviour

@@ -1,0 +1,170 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+
+public class AchievementManager : MonoBehaviour
+{
+    public AchievementDefinition[] definitions;
+    
+    private readonly Dictionary<string, AchievementState> state = new();
+    private IPlatformAchievements platform;
+
+    private string SavePath => Path.Combine(Application.persistentDataPath, "achievements.json");
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+
+
+        string filter = $"t:{nameof(AchievementDefinition)}";
+        string[] fileGuids = UnityEditor.AssetDatabase.FindAssets(filter);
+        List<AchievementDefinition> list = new(fileGuids.Length);
+        foreach (var guid in fileGuids)
+        {
+            string filePath = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<AchievementDefinition>(filePath);
+            if (asset != null)
+            {
+                list.Add(asset);
+            }
+        }
+
+        definitions = list.ToArray();
+    }
+#endif
+
+    private void Awake()
+    {
+        platform = CreatePlatform(PlatformKind.Self);
+        platform.Initialize();
+
+        Load();
+        
+        // Гарантируем состояния и подписки
+        if (definitions != null)
+        {
+            foreach (var def in definitions)
+            {
+                if (def == null) continue;
+                if (!state.ContainsKey(def.Id))
+                    state[def.Id] = new AchievementState();
+
+                def.Init(platform, GetState, Save);
+            }
+        }
+
+        // Факт запуска игры
+    }
+    
+    private void OnDestroy()
+    {
+        if (definitions != null)
+        {
+            foreach (var def in definitions)
+                def?.Dispose();
+        }
+
+        Save();
+    }
+
+    private AchievementState GetState(string id)
+    {
+        if (!state.TryGetValue(id, out var s))
+        {
+            s = new AchievementState();
+            state[id] = s;
+        }
+
+        return s;
+    }
+
+    #region Save/Load (JsonUtility wrapper)
+
+    [Serializable]
+    private class KV
+    {
+        public string id;
+        public bool unlocked;
+        public int progress;
+    }
+
+    [Serializable]
+    private class Wrapper
+    {
+        public List<KV> items = new();
+    }
+
+    private void Save()
+    {
+        try
+        {
+            var w = new Wrapper();
+            foreach (var p in state)
+            {
+                w.items.Add(new KV { id = p.Key, unlocked = p.Value.unlocked, progress = p.Value.progress });
+            }
+
+            var json = JsonUtility.ToJson(w, false);
+            File.WriteAllText(SavePath, json);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Achievement Save failed: {e}");
+        }
+    }
+
+    private void Load()
+    {
+        try
+        {
+            if (!File.Exists(SavePath)) return;
+            var json = File.ReadAllText(SavePath);
+            var w = JsonUtility.FromJson<Wrapper>(json);
+            state.Clear();
+            if (w?.items != null)
+            {
+                for (int i = 0; i < w.items.Count; i++)
+                {
+                    var kv = w.items[i];
+                    state[kv.id] = new AchievementState { unlocked = kv.unlocked, progress = kv.progress };
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Achievement Load failed: {e}");
+        }
+    }
+
+    #endregion
+    
+
+    #region Platform Factory
+
+    public enum PlatformKind
+    {
+        Noop,
+        Steam,
+        GooglePlay,
+        Self,
+    }
+
+    private IPlatformAchievements CreatePlatform(PlatformKind kind)
+    {
+        switch (kind)
+        {
+            case PlatformKind.Steam:
+                return new SteamPlatformAchievements();
+            case PlatformKind.GooglePlay:
+                return new GooglePlayPlatformAchievements();
+            case PlatformKind.Self:
+                return new SelfPlatformAchievements();
+            default:
+                return new EmptyPlatformAchievements();
+        }
+    }
+
+    #endregion
+}

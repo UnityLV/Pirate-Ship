@@ -4,16 +4,16 @@ using UnityEngine;
 #pragma warning disable CS8601
 public class ItemSellSystem : MonoBehaviour
 {
-    public static Action ItemSold;
+ 
 
     private void Awake()
     {
-        ItemSellUi.SellOfferAsk += AskForSell;
+        GameEventBus.SellOfferAsk += AskForSell;
     }
 
     private void OnDestroy()
     {
-        ItemSellUi.SellOfferAsk -= AskForSell;
+        GameEventBus.SellOfferAsk -= AskForSell;
     }
 
     private void AskForSell(int itemId)
@@ -36,8 +36,8 @@ public class ItemSellSystem : MonoBehaviour
         if (Handles.UnequipItem(id))
         {
             Handles.AddUserMoney(Handles.CalculateSellPrice(id));
-            userData.Updated?.Invoke();
-            ItemSold?.Invoke();
+            GameEventBus.UserDataUpdated?.Invoke();
+            GameEventBus.ItemSold?.Invoke();
         }
     }
 }

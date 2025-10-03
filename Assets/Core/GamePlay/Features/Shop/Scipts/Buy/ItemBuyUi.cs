@@ -8,18 +8,18 @@ public class ItemBuyUi : MonoBehaviour
 {
     public Button button;
     public TMP_Text aboutItemText;
-    public static Action<int> ItemBuyAsk;
+   
 
     private void Awake()
     {
         ItemUi.OnClick += OnItemClicked;
-        ItemBuySystem.ItemBought += DisableOffer;
+        GameEventBus.ItemBought += DisableOffer;
     }
 
     private void OnDestroy()
     {
         ItemUi.OnClick -= OnItemClicked;
-        ItemBuySystem.ItemBought -= DisableOffer;
+        GameEventBus.ItemBought -= DisableOffer;
     }
 
     private void OnItemClicked(int id, ItemUi itemUi)
@@ -40,7 +40,7 @@ public class ItemBuyUi : MonoBehaviour
         aboutItemText.text = $"Buy item {itemId} for " + Handles.CalculatePrice(itemId) + "$";
 
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => { ItemBuyAsk?.Invoke(itemId); });
+        button.onClick.AddListener(() => { GameEventBus.ItemBuyAsk?.Invoke(itemId); });
     }
 
     private void DisableOffer(int _ = 0)

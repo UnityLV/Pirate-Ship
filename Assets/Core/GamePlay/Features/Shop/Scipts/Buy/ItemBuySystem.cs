@@ -4,11 +4,11 @@ using UnityEngine;
 #pragma warning disable CS8601
 public class ItemBuySystem : MonoBehaviour
 {
-    public static event Action<int> ItemBought;
+    
 
     private void Awake()
     {
-        ItemBuyUi.ItemBuyAsk += ItemBuyAsk;
+        GameEventBus.ItemBuyAsk += ItemBuyAsk;
     }
 
     private void ItemBuyAsk(int id)
@@ -38,7 +38,7 @@ public class ItemBuySystem : MonoBehaviour
     {
         ConsumeUserMoney(CalculatePrice(id));
         EquipItem(id);
-        ItemBought?.Invoke(id);
+        GameEventBus.ItemBought?.Invoke(id);
     }
 
     private bool EnoughMoney(int id)
@@ -53,6 +53,6 @@ public class ItemBuySystem : MonoBehaviour
 
     private void OnDestroy()
     {
-        ItemBuyUi.ItemBuyAsk -= ItemBuyAsk;
+        GameEventBus.ItemBuyAsk -= ItemBuyAsk;
     }
 }

@@ -32,6 +32,7 @@ public class Linker : MonoBehaviour
     public static CoinMagnet coinMagnet;
     
     public static CanonLevelsSystem canonLevelSystem;
+    public static AchievementManager achievementManager;
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;

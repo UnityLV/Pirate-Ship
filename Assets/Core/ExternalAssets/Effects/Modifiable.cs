@@ -6,7 +6,7 @@ namespace Effects
 {
     public abstract class Modifiable : IEffectModificatorsTarget
     {
-        public event Action ModificatorsUpdated;
+        //public event Action ModificatorsUpdated;
         private readonly List<IEffectModificator> _modificators = new();
         private bool _isModificatorsDirty = true;
         public IEnumerable<IEffectModificator> Modificators => GetModificators();
@@ -50,7 +50,7 @@ namespace Effects
         private void InvokeModificatorsUpdated()
         {
             _isModificatorsDirty = true;
-            ModificatorsUpdated?.Invoke();
+            //ModificatorsUpdated?.Invoke();
         }
 
         private void SortIfNeed()

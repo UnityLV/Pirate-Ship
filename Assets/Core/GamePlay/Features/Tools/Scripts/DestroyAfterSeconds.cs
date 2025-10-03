@@ -18,11 +18,6 @@ public class DestroyAfterSeconds : MonoBehaviour
                  return;
              }
          }
-  
-         if (TryGetComponent(out EnemyKilledSignal killed))
-         {
-             killed.ShouldTrigger = false;
-         }
          
          Destroy(gameObject);
      }

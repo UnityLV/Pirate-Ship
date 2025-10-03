@@ -11,8 +11,7 @@ public class UserData
 
     public int coins;
     public static int hightScore;
-    public Action Updated;
-    public Action MoneyUpdated;
+ 
 
     public static int coinsAllTime;
     public static int startingGold = 200;

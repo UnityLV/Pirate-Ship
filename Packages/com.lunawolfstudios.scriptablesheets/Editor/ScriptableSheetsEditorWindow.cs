@@ -402,7 +402,7 @@ namespace LunaWolfStudiosEditor.ScriptableSheets
 				m_SelectedTypeIndex = 0;
 			}
 			m_SelectedType = m_Scanner.ObjectTypes[m_SelectedTypeIndex];
-			var filteredObjects = m_Scanner.Objects.Where(o => o.GetType() == m_SelectedType).ToArray();
+			var filteredObjects = m_Scanner.Objects.Where(o => m_SelectedType.IsAssignableFrom(o.GetType())).ToArray();
 			MonoScript monoScript = null;
 			var hasMainAssetIndexChanged = false;
 			if (isScriptableObject)
