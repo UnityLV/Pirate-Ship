@@ -4,14 +4,13 @@ using UnityEngine;
 [CreateAssetMenu]
 public class Item : ScriptableObject
 {
-    public int Id;
-    public int UnlockLevel;
-    public int Price;
-    public Sprite Sprite;
-    public Stat[] Stats;
+    [SerializeField] public int Id;
+    [SerializeField] public int UnlockLevel;
+    [SerializeField] public int Price;
+    [SerializeField] public Sprite Sprite;
+    [SerializeField] public Stat[] Stats;
 
     private void OnValidate()
-    
     {
         // UnlockLevel = int.Parse(name[^1].ToString()) - 1;
         // Id = (int)(Stats[0].Type) + (UnlockLevel * 5);

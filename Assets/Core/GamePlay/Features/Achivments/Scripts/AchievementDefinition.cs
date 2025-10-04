@@ -19,7 +19,7 @@ public class AchievementDefinition : ScriptableObject
     private bool _subscribed;
 
     public AchievementState State => getState(Id);
-    public float GetProgressNormalized => State.progress / Target;
+    public float GetProgressNormalized => (float)State.progress / Target;
 
     public virtual void Init(IPlatformAchievements platform,
         Func<string, AchievementState> getState,

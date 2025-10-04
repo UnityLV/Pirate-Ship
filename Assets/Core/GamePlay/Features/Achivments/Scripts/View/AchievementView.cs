@@ -4,10 +4,8 @@ using UnityEngine.UI;
 
 public class AchievementView : MonoBehaviour
 {
-    public TMP_Text id;
     public TMP_Text title;
     public TMP_Text description;
-    public TMP_Text progress;
     public Slider ProgressSlider;
 
     public Image locked;
@@ -15,7 +13,7 @@ public class AchievementView : MonoBehaviour
     
     public void Set(AchievementDefinition data)
     {
-        id.text = data.Id;
+        gameObject.name = data.Id;
         title.text = data.Title;
         description.text = data.Description;
         AchievementState state = data.State;
