@@ -6,7 +6,7 @@ public class AchievementsList : MonoBehaviour
     public AchievementView prefab;
     public Transform root;
 
-    private void OnEnable()
+    private void Start()
     {
         ShowAchievement(achievementManager.definitions);
     }

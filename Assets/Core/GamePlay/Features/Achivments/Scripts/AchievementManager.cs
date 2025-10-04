@@ -24,8 +24,8 @@ public class AchievementManager : MonoBehaviour
         foreach (var guid in fileGuids)
         {
             string filePath = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
-            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<AchievementDefinition>(filePath);
-            if (asset != null)
+            AchievementDefinition asset = UnityEditor.AssetDatabase.LoadAssetAtPath<AchievementDefinition>(filePath);
+            if (asset != null && !string.IsNullOrWhiteSpace(asset.Id))
             {
                 list.Add(asset);
             }
