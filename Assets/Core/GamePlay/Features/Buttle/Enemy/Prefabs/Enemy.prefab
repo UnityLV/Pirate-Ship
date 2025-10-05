@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 1208087967349455360}
   - component: {fileID: 1081931709480028686}
   - component: {fileID: -4384499972575089570}
+  - component: {fileID: 1734542068388778008}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -57,7 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e95b13135d843b498c48ce34ac62f3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isVisible: 0
+  component: {fileID: 2269327886218529261}
   velocity: {x: 0, y: 0}
 --- !u!50 &252215710103254051
 Rigidbody2D:
@@ -269,6 +270,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealDropOnDeath
   prefab: {fileID: 3638762613074626396, guid: 8114ae25b0c84384297852d655f1feef, type: 3}
+--- !u!114 &1734542068388778008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5b9a7e114b44c0ab1e01de4a23a0978, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShakeCameraOnDead
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

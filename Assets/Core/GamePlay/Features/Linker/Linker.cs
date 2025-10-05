@@ -32,6 +32,7 @@ public class Linker : MonoBehaviour
     public static PlayerHealth playerHelath;
     public static CoinMagnet coinMagnet;
     public static GoldChestSpawnSystem goldChestSpawn;
+    public static CameraShake cameraShake;
     
     public static CanonLevelsSystem canonLevelSystem;
 

@@ -6471,11 +6471,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1d2fb7ce6b944f5b57f82f897f6c32c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LastSpawnedBossId: 0
+  LastSpawnedBossId: 1
   bosses:
   - {fileID: 8996068246539856157, guid: 677e4bea3a86740479ac31ba131178f3, type: 3}
   - {fileID: 8996068246539856157, guid: 7ffa96e9288b1204494d1b53328176f7, type: 3}
-  nextBossIndex: 0
+  nextBossIndex: 1
 --- !u!114 &1305114399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9506,6 +9506,7 @@ GameObject:
   - component: {fileID: 1985877667}
   - component: {fileID: 1985877672}
   - component: {fileID: 1985877671}
+  - component: {fileID: 1985877673}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -9581,7 +9582,7 @@ Transform:
   m_GameObject: {fileID: 1985877666}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -39.3, y: -25, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9614,11 +9615,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06225e5b0c5acd54497924bb29bf9cae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cameraShake: {fileID: 1985877673}
   deadZone: 0.1
   Offset: {x: 0, y: -4}
   LerpSpeed: 7
   moveAheadDistance: 0
   moveAheadBlend: 1
+--- !u!114 &1985877673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985877666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa800950ca2d4c14cadb0a8a1d72aeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1 &2058469619
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PirateCamera : MonoBehaviour
 {
+    public CameraShake cameraShake;
     public float deadZone = 0.1f;
     public Vector2 Offset;
     public float LerpSpeed = 5f;
@@ -48,6 +49,6 @@ public class PirateCamera : MonoBehaviour
         lerpedPosition.y = Mathf.Clamp(lerpedPosition.y, gameBounds.minY + camHeight, gameBounds.maxY - camHeight);
 
         // Apply the final position to the camera
-        cameraTransform.position = lerpedPosition;
+        cameraTransform.position = lerpedPosition + cameraShake.GetShakeOffset();
     }
 }
