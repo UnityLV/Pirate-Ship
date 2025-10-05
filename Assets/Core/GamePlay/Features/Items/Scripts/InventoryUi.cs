@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 public class InventoryUi : MonoBehaviour
 {
@@ -8,6 +9,11 @@ public class InventoryUi : MonoBehaviour
     private void Awake()
     {
         GameEventBus.UserDataUpdated += ShowInventory;
+    }
+
+    private void OnDestroy()
+    {
+        GameEventBus.UserDataUpdated -= ShowInventory;
     }
 
     private void OnEnable()

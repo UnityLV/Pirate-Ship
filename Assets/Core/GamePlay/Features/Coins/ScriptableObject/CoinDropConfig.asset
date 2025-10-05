@@ -17,3 +17,5 @@ MonoBehaviour:
     prefab: {fileID: 7173790500014582746, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
   - cost: 5
     prefab: {fileID: 7173790500014582746, guid: 127537644abcd9a438ebe94a92d3c5d4, type: 3}
+  - cost: 20
+    prefab: {fileID: 7173790500014582746, guid: 87d9c5814938c134cbea214f872e0e02, type: 3}

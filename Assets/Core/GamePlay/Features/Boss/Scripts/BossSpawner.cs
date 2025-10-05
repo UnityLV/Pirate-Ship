@@ -2,6 +2,8 @@
 
 public class BossSpawner : MonoBehaviour
 {
+    public int LastSpawnedBossId;
+
     public Boss[] bosses;
 
     public int nextBossIndex;
@@ -9,6 +11,7 @@ public class BossSpawner : MonoBehaviour
     public Boss Spawn()
     {
         if (nextBossIndex == bosses.Length) nextBossIndex = 0;
-        return Instantiate(bosses[nextBossIndex++], spawnPoints.bossSpawnPoint, Quaternion.identity);
+        LastSpawnedBossId = nextBossIndex++;
+        return Instantiate(bosses[LastSpawnedBossId], spawnPoints.bossSpawnPoint, Quaternion.identity);
     }
 }

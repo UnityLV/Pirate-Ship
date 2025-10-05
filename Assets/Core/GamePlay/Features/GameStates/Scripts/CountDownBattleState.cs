@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using TMPro;
 using UnityEngine;
 using UnityHFSM;
 
@@ -17,8 +18,8 @@ public class CountDownBattleState : StateBase<string>
     {
         Debug.Log("CountDownEnterGameplayState OnEnter");
 
-        joystickRect.gameObject.SetActive(true);
-        countdownScreen.gameObject.SetActive(true);
+        joystickRect.Enable();
+        countdownScreen.Enable();
         timeSinseEnter = Time.unscaledTime;
     }
 
@@ -38,7 +39,7 @@ public class CountDownBattleState : StateBase<string>
     public override void OnExit()
     {
         Debug.Log("CountDownEnterGameplayState OnExit");
-        countdownScreen.gameObject.SetActive(false);
+        countdownScreen.Disable();
         Time.timeScale = 1;
     }
 }

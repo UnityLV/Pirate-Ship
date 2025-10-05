@@ -19,6 +19,12 @@ MonoBehaviour:
     obj: {fileID: 102900000, guid: 2cda990e2423bbf4892e6590ba056729, type: 3}
   - categoryId: 0
     obj: {fileID: 102900000, guid: 96cbc7623bea9a448896ad7130c32715, type: 3}
+  - categoryId: 0
+    obj: {fileID: 102900000, guid: e60807abebb472242b4a21104db26340, type: 3}
+  - categoryId: 0
+    obj: {fileID: 102900000, guid: 225d7651a4b573e4f98dc60fdc0ae3e6, type: 3}
+  - categoryId: 1
+    obj: {fileID: 102900000, guid: 225d7651a4b573e4f98dc60fdc0ae3e6, type: 3}
   categories:
   - id: 0
     name: Scenes

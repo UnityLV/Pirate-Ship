@@ -1,23 +1,24 @@
-﻿using UnityEngine.EventSystems;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using UnityEngine.EventSystems;
 
 public class FloatingJoystick : Joystick
 {
     protected override void Start()
     {
         base.Start();
-        background.gameObject.SetActive(false);
+        background.Disable();
     }
 
     public override void OnPointerDown(PointerEventData eventData)
     {
         background.anchoredPosition = ScreenPointToAnchoredPosition(eventData.position);
-        background.gameObject.SetActive(true);
+        background.Enable();
         base.OnPointerDown(eventData);
     }
 
     public override void OnPointerUp(PointerEventData eventData)
     {
-        background.gameObject.SetActive(false);
+        background.Disable();
         base.OnPointerUp(eventData);
     }
 }

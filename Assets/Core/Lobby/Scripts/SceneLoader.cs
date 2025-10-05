@@ -8,7 +8,7 @@ public class SceneLoader : MonoBehaviour
     public const string LobbySceneName = "Lobby";
     public const string GameplaySceneName = "GamePlay";
 
-    private const string TransitionSceneName = "LoadingScene";
+    private const string TransitionSceneName = "Transition";
 
     public void TransitionToSceneComponent(string sceneName)
     {

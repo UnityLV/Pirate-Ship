@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
 public class OffsetAnimation : MonoBehaviour {
@@ -16,7 +17,7 @@ public class OffsetAnimation : MonoBehaviour {
         for (int i = 0; i < controllers.Length; i++)
         {
 			controllers[i].enabled = false;
-			controllers[i].gameObject.SetActive(false);
+			controllers[i].Disable();
 		}
 
 		StartCoroutine(OffsetTime());
@@ -28,7 +29,7 @@ public class OffsetAnimation : MonoBehaviour {
 		for (int i = 0; i < controllers.Length; i++)
         {
 			controllers[i].enabled = true;
-			controllers[i].gameObject.SetActive(true);
+			controllers[i].Enable();
 			yield return new WaitForSeconds(delay);
         }
     }

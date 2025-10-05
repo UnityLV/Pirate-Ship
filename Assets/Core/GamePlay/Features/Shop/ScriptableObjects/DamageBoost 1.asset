@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: DamageBoost 1
   m_EditorClassIdentifier: 
   Id: 0
-  Sprite: {fileID: 21300000, guid: 483c1af6cfc868b4c9960a94feb979ab, type: 3}
   UnlockLevel: 0
+  Price: 25
+  Sprite: {fileID: 21300000, guid: 483c1af6cfc868b4c9960a94feb979ab, type: 3}
   Stats:
   - Value: 1
     Type: 0
-  Price: 0

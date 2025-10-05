@@ -1,9 +1,11 @@
-﻿using Unity.VisualScripting;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityHFSM;
 
 public class BossBattleState : StateBase<string>
 {
+   
     public BossBattleState() : base(false)
     {
     }
@@ -21,10 +23,12 @@ public class BossBattleState : StateBase<string>
             health.healthSlider = bossHelathSlider;
 
             bossHelathSlider.value = bossHelathSlider.maxValue;
-            bossHelathSlider.gameObject.SetActive(true);
-            
+            bossHelathSlider.Enable();
+
             bossStatesSlider.TryEnableMarks(boss);
         }
+        
+        GameEventBus.OnBossButtleStarted?.Invoke(bossSpawner.LastSpawnedBossId);
     }
 
     public override void OnLogic()

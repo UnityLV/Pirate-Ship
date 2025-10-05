@@ -11,6 +11,9 @@ public class AchievementDefinition : ScriptableObject
     [Header("Progress")] public bool IsIncremental;
     public int Target = 1;
 
+    [Header("Reward")] public int rewardStartCoins = 20;
+    public int rarity;//0 1 2  mid high legendary
+
     // Инъекции из менеджера
     protected IPlatformAchievements platform;
     protected Func<string, AchievementState> getState;

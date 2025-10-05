@@ -16,10 +16,11 @@ GameObject:
   - component: {fileID: 2495659188588842706}
   - component: {fileID: 2284291254029951411}
   - component: {fileID: 5661908635631099809}
-  - component: {fileID: 1986715350967217}
   - component: {fileID: 7579921467244168808}
   - component: {fileID: 315612843089116812}
   - component: {fileID: 4905851311923472981}
+  - component: {fileID: 1081931709480028686}
+  - component: {fileID: -6245900065311858385}
   m_Layer: 7
   m_Name: Enemy Medium
   m_TagString: Untagged
@@ -202,19 +203,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1986715350967217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2fedaf436dc4f978eb3f0cc6e094ba2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShouldTrigger: 1
 --- !u!114 &7579921467244168808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,6 +244,31 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &1081931709480028686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8be4f57314b4c4da9bb2bfa55516dc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerEnemyDeadEventOnDeath
+--- !u!114 &-6245900065311858385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36076642c0607904999e7e72fd0338e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealDropOnDeath
+  prefab: {fileID: 3638762613074626396, guid: 8114ae25b0c84384297852d655f1feef, type: 3}
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +323,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -331,6 +346,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1

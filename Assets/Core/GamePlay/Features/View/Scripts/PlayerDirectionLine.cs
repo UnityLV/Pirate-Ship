@@ -1,3 +1,4 @@
+using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
 public class PlayerDirectionLine : MonoBehaviour
@@ -14,11 +15,11 @@ public class PlayerDirectionLine : MonoBehaviour
 
         if (input.Direction == Vector2.zero)
         {
-            endOfLine.gameObject.SetActive(false);
+            endOfLine.Disable();
         }
         else
         {
-            endOfLine.gameObject.SetActive(true);
+            endOfLine.Enable();
         }
 
         Vector2 from = player.transform.position;

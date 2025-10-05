@@ -2,11 +2,11 @@ using UnityEngine;
 using UnityHFSM;
 
 //todo: исчезание монет
-//хилки
 //золотые ящики
 //тряска при убийсве моба
 //красный экран при получении урона
-
+// звуки
+// партинклы
 
 //Глеб тут не смотри, тут сложно
 public class GameStateMachine : MonoBehaviour
@@ -24,11 +24,13 @@ public class GameStateMachine : MonoBehaviour
         battle.AddState(nameof(EnemyClearingBeforeBossState), new EnemyClearingBeforeBossState(battle));
         battle.AddState(nameof(BossSpawnAndArriveState), new BossSpawnAndArriveState());
         battle.AddState(nameof(BossBattleState), new BossBattleState());
+        battle.AddState(nameof(WinBossBattleState), new WinBossBattleState());
 
         battle.AddTransition(nameof(GameplayState), nameof(EnemyClearingBeforeBossState),_ => bossTimer.elapsed);
         battle.AddTransition(nameof(EnemyClearingBeforeBossState), nameof(BossSpawnAndArriveState), _ => enemyCollection.Count == 0);
         battle.AddTransition(nameof(BossSpawnAndArriveState), nameof(BossBattleState));
-        battle.AddTransition(nameof(BossBattleState), nameof(GameplayState), _ => Boss.Current == null);
+        battle.AddTransition(nameof(BossBattleState), nameof(WinBossBattleState), _ => Boss.Current == null && playerHelath.Alive);
+        battle.AddTransition(nameof(WinBossBattleState), nameof(GameplayState));
 
         game = new StateMachine();
 

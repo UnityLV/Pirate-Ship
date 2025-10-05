@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.GamePlay.Features.Tools.Scripts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,7 +37,7 @@ public class ItemBuyUi : MonoBehaviour
 
     private void EnableOffer(int itemId)
     {
-        button.gameObject.SetActive(true);
+        button.Enable();
         aboutItemText.text = $"Buy item {itemId} for " + Handles.CalculatePrice(itemId) + "$";
 
         button.onClick.RemoveAllListeners();
@@ -45,7 +46,7 @@ public class ItemBuyUi : MonoBehaviour
 
     private void DisableOffer(int _ = 0)
     {
-        button.gameObject.SetActive(false);
+        button.Disable();
         aboutItemText.text = "";
     }
 }

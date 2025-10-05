@@ -15,6 +15,7 @@ public class Linker : MonoBehaviour
 
     public static PlayerMovement playerMovement;
     public static Func<Vector3> nextSpawnPoint;
+    public static Func<Vector3> nextFarSpawnPoint;
     public static SpawnPoints spawnPoints;
     public static EnemyCollection enemyCollection;
 
@@ -30,9 +31,9 @@ public class Linker : MonoBehaviour
     public static UserData userData;
     public static PlayerHealth playerHelath;
     public static CoinMagnet coinMagnet;
+    public static GoldChestSpawnSystem goldChestSpawn;
     
     public static CanonLevelsSystem canonLevelSystem;
-    public static AchievementManager achievementManager;
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;

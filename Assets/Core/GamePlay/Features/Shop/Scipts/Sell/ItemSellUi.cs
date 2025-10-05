@@ -1,4 +1,5 @@
 using System;
+using Core.GamePlay.Features.Tools.Scripts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -42,13 +43,13 @@ public class ItemSellUi : MonoBehaviour
 
     private void DisableOffer()
     {
-        button.gameObject.SetActive(false);
+        button.Disable();
         aboutItemText.text = "";
     }
 
     private void EnableOffer(int itemId)
     {
-        button.gameObject.SetActive(true);
+        button.Enable();
         aboutItemText.text = "Sell for " + Handles.CalculateSellPrice(itemId) + " coins";
         
         button.onClick.RemoveAllListeners();

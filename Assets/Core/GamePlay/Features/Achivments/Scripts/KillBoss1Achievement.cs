@@ -18,8 +18,8 @@ public class KillBoss1Achievement : AchievementDefinition
         GameEventBus.OnBossKilled -= OnBossKilled;
     }
 
-    private void OnBossKilled(int bossId)
+    private void OnBossKilled(int bossIndex)
     {
-        if (bossId == 1) Unlock();
+        if (bossIndex == 0) Unlock();
     }
 }

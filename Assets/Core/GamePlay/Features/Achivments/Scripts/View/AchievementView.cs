@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,12 +24,12 @@ public class AchievementView : MonoBehaviour
 
         if (data.IsIncremental)
         {
-            ProgressSlider.gameObject.SetActive(true);
+            ProgressSlider.Enable();
             ProgressSlider.value = data.GetProgressNormalized;
         }
         else
         {
-            ProgressSlider.gameObject.SetActive(false);
+            ProgressSlider.Disable();
         }
  
     }

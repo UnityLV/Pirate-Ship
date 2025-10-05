@@ -1,4 +1,5 @@
-﻿using DG.Tweening;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using DG.Tweening;
 using UnityEngine;
 using UnityHFSM;
 
@@ -23,7 +24,7 @@ public class BossSpawnAndArriveState : StateBase<string>
             .SetUpdate(false)
             .SetEase(Ease.Linear);
 
-        joystick.gameObject.SetActive(true);
+        joystick.Enable();
     }
 
     private Boss CreateBossInPassiveState()

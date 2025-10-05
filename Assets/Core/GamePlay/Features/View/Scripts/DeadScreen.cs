@@ -41,7 +41,7 @@ public class DeadScreen : MonoBehaviour
 
     private async void StartAnimation()
     {
-        highScoreText.gameObject.SetActive(false);
+        highScoreText.SetActive(false);
         highScoreValue.text = string.Empty;
         progressPercentHandleText.text = "0%";
         startingGoldText.text = string.Empty;
@@ -165,7 +165,7 @@ public class DeadScreen : MonoBehaviour
 
     private void ShowHighScore(int value)
     {
-        highScoreText.gameObject.SetActive(true);
+        highScoreText.SetActive(true);
         highScoreValue.text = $"Highs core : ${value:N0}";
     }
 }

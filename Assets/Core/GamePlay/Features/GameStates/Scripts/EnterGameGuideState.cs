@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using UnityEngine;
 using UnityHFSM;
 
 internal class EnterGameGuideState : StateBase<string>
@@ -12,9 +13,9 @@ internal class EnterGameGuideState : StateBase<string>
     {
         Debug.Log("EnterGameGuideState OnEnter");
 
-        fadeScreen.gameObject.SetActive(true);
-        guideScreen.gameObject.SetActive(true);
-        inGameMenu.gameObject.SetActive(false);
+        fadeScreen.Enable();
+        guideScreen.Enable();
+        inGameMenu.Disable();
         Time.timeScale = 0;
        
     }
@@ -25,11 +26,11 @@ internal class EnterGameGuideState : StateBase<string>
 
         if (fadeScreen != null)
         {
-            fadeScreen.gameObject.SetActive(false);
+            fadeScreen.Disable();
         }
         if (guideScreen != null)
         {
-            guideScreen.gameObject.SetActive(false);
+            guideScreen.Disable();
         }
         
         Showed = true;

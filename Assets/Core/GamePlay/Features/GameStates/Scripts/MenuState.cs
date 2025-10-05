@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using UnityEngine;
 using UnityHFSM;
 
 public class MenuState : StateBase<string>
@@ -14,11 +15,11 @@ public class MenuState : StateBase<string>
         Debug.Log("MenuState OnEnter");
         Time.timeScale = 0;
         
-        inGameMenu.gameObject.SetActive(true);
+        inGameMenu.Enable();
         
-        joystickRect.gameObject.SetActive(false);
-        moneyText.transform.parent.gameObject.SetActive(false);
-        playerHealthUi.gameObject.SetActive(false);
+        joystickRect.Disable();
+        moneyText.transform.parent.Disable();
+        playerHealthUi.Disable();
         
     }
 
@@ -29,11 +30,11 @@ public class MenuState : StateBase<string>
     {
         Debug.Log("MenuState OnExit");
 
-        inGameMenu.gameObject.SetActive(false);
+        inGameMenu.Disable();
         
-        joystickRect.gameObject.SetActive(true);
-        moneyText.transform.parent.gameObject.SetActive(true);
-        playerHealthUi.gameObject.SetActive(true);
+        joystickRect.Enable();
+        moneyText.transform.parent.Enable();
+        playerHealthUi.Enable();
  
     }
 }

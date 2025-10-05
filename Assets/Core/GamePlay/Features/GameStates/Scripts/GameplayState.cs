@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using UnityEngine;
 using UnityHFSM;
 
 public class GameplayState : StateBase<string>
@@ -12,21 +13,23 @@ public class GameplayState : StateBase<string>
         Time.timeScale = 1;
         Debug.Log("GameplayState OnEnter");
 
-        inGameMenu.gameObject.SetActive(false);
+        inGameMenu.Disable();
 
-        joystickRect.gameObject.SetActive(true);
-        playerHealthUi.gameObject.SetActive(true);
-        menuButton.gameObject.SetActive(true);
-        bossTimerUi.gameObject.SetActive(true);
-        moneyText.transform.parent.gameObject.SetActive(true);
-
+        joystickRect.Enable();
+        playerHealthUi.Enable();
+        menuButton.Enable();
+        bossTimerUi.Enable();
+        moneyText.transform.parent.Enable();
+        goldChestSpawn.StartSpawning();
         EnableSpawners();
     }
 
     public override void OnExit()
     {
         Debug.Log("GameplayState OnExit");
-        if (bossTimerUi != null) bossTimerUi.gameObject.SetActive(false);
+        if (bossTimerUi != null) bossTimerUi.Disable();
+        goldChestSpawn.StopSpawning();
+
     }
 
     private static void EnableSpawners()

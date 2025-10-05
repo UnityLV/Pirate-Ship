@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b65f6752c8349e085d12e356dcf7567, type: 3}
   m_Name: LootingBoos 2
   m_EditorClassIdentifier: 
-  Id: 0
-  Sprite: {fileID: 21300000, guid: dc739c85de6dc364a9b1907074902e49, type: 3}
-  UnlockLevel: 0
+  Id: 8
+  UnlockLevel: 1
+  Price: 50
+  Sprite: {fileID: 21300000, guid: abd9d335ec1de8e489d31fd877cf5d67, type: 3}
   Stats:
-  - Value: 1
-    Type: 4
-  Price: 0
+  - Value: 2
+    Type: 3

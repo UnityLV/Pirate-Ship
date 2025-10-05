@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.GamePlay.Features.Tools.Scripts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,26 +21,26 @@ public class PopUp : MonoBehaviour
         acceptButton.onClick.AddListener(() =>
         {
             requestData.AcceptAction?.Invoke();
-            gameObject.SetActive(false);
+            this.Disable();
         });
 
         if (string.IsNullOrEmpty(requestData.DeclineButtonText))
         {
-            declineButton.gameObject.SetActive(false);
+            declineButton.Disable();
         }
         else
         {
-            declineButton.gameObject.SetActive(true);
+            declineButton.Enable();
             declineButton.GetComponentInChildren<TMP_Text>().text = requestData.DeclineButtonText;
             declineButton.onClick.RemoveAllListeners();
             declineButton.onClick.AddListener(() =>
             {
                 requestData.DeclineAction?.Invoke();
-                gameObject.SetActive(false);
+                this.Disable();
             });
         }
 
-        gameObject.SetActive(true);
+        this.Enable();
     }
 
     public struct PopUpRequestData

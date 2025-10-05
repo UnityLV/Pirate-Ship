@@ -50,7 +50,7 @@ internal class LootingUpgradeApplier : IUpgradeApplier
     {
         //set looting level
         Debug.Log($"Looting level set to {level}");
-        CoinDroper.extraCoins = (level - 1) * 2;
+        CoinDropOnDeath.extraCoins = (level - 1) * 2;
     }
 }
 

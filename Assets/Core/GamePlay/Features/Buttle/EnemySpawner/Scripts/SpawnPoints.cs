@@ -16,7 +16,7 @@ public class SpawnPoints : MonoBehaviour
     private int lastUsedIndex = -1;
 
     public Vector3 bossSpawnPoint;
-
+    private float farPositionScale = 2;
     public Vector3 GetNextSpawnPoint()
     {
         if (perimeterSpawnPoints.Count == 0)
@@ -30,8 +30,28 @@ public class SpawnPoints : MonoBehaviour
 
         do
         {
-            lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0,5)) % perimeterSpawnPoints.Count;
+            lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0, 5)) % perimeterSpawnPoints.Count;
             position = perimeterSpawnPoints[lastUsedIndex] + (Vector3)(Vector2)Camera.main.transform.position;
+        } while (bounds.Contains(position) == false);
+
+        return position;
+    }
+
+    public Vector3 GetNextFarSpawnPoint()
+    {
+        if (perimeterSpawnPoints.Count == 0)
+        {
+            throw new InvalidOperationException(
+                "No spawn points available. Ensure that the perimeter points are generated.");
+        }
+
+        Bounds bounds = gameBounds;
+        Vector3 position;
+
+        do
+        {
+            lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0, 5)) % perimeterSpawnPoints.Count;
+            position = perimeterSpawnPoints[lastUsedIndex] * farPositionScale + (Vector3)(Vector2)Camera.main.transform.position;
         } while (bounds.Contains(position) == false);
 
         return position;
@@ -55,8 +75,9 @@ public class SpawnPoints : MonoBehaviour
 
         bossSpawnPoint = perimeterSpawnPoints.OrderByDescending(p => p.y).First(p => p.x >= 0);
         bossSpawnPoint.x = 0;
-        
+
         Linker.nextSpawnPoint = GetNextSpawnPoint;
+        Linker.nextFarSpawnPoint = GetNextFarSpawnPoint;
     }
 
     /// <summary>
@@ -141,9 +162,14 @@ public class SpawnPoints : MonoBehaviour
             Gizmos.color = Color.red;
             Gizmos.DrawSphere(spawnPoint + Camera.main.transform.position, 0.2f);
         }
+
         Gizmos.color = Color.red;
         Gizmos.DrawSphere(bossSpawnPoint + Camera.main.transform.position, 0.5f);
-
+        
+        foreach (Vector3 spawnPoint in perimeterSpawnPoints)
+        {
+            Gizmos.color = Color.blue;
+            Gizmos.DrawSphere(spawnPoint * farPositionScale + Camera.main.transform.position, 0.8f);
+        }
     }
 }
-

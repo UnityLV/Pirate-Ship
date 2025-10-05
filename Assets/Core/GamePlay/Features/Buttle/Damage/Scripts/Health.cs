@@ -10,6 +10,8 @@ public class Health : MonoBehaviour
     public int maxHealth = 100;
     public int currentHealth;
     public float healthNormalize => (float)currentHealth / maxHealth;
+    public bool Alive => currentHealth > 0;
+    public bool Full => currentHealth ==maxHealth;
     public event Action<int> HealthChanged;
 
     private void Awake()
@@ -17,29 +19,52 @@ public class Health : MonoBehaviour
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(int damage)
+    public void Heal(int heal)
     {
         if (currentHealth <= 0)
         {
             return;
         }
 
+        if (Full)
+        {
+            return;
+        }
+
+        currentHealth += heal;
+        Notify();
+    }
+
+    public virtual bool TakeDamage(int damage)
+    {
+        if (currentHealth <= 0)
+        {
+            return false;
+        }
+
         currentHealth -= damage;
-        HealthChanged?.Invoke(currentHealth);
-        if (ReferenceEquals(healthSlider,null) == false)
-        {
-            healthSlider.maxValue = maxHealth;
-            healthSlider.value = currentHealth;
-        }
-        
-        if (ReferenceEquals(simpleHealthSlizer,null) == false)
-        {
-            simpleHealthSlizer.SetHealth(healthNormalize);
-        }
+        Notify();
 
         if (currentHealth <= 0)
         {
             Die();
+        }
+
+        return true;
+    }
+
+    private void Notify()
+    {
+        HealthChanged?.Invoke(currentHealth);
+        if (ReferenceEquals(healthSlider, null) == false)
+        {
+            healthSlider.maxValue = maxHealth;
+            healthSlider.value = currentHealth;
+        }
+
+        if (ReferenceEquals(simpleHealthSlizer, null) == false)
+        {
+            simpleHealthSlizer.SetHealth(healthNormalize);
         }
     }
 
@@ -51,7 +76,7 @@ public class Health : MonoBehaviour
         }
     }
 
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         // Размер и позиция гизма (например, над объектом)
         Vector3 pos = transform.position + Vector3.up * 2f;

@@ -18,6 +18,7 @@ public class UILinker : MonoBehaviour
     [SerializeField] private Slider _bossHelathSlider;
     [SerializeField] private TMP_Text _moneyText;
     [SerializeField] private BossStatesSliderMarks _bossStatesSlider;
+    [SerializeField] private GoldChestNavigationUI _goldChestNavigation;
     
     public static RectTransform inGameMenu;
     public static RectTransform fadeScreen;
@@ -32,6 +33,7 @@ public class UILinker : MonoBehaviour
     public static Slider bossHelathSlider;
     public static TMP_Text moneyText; //use parent to disable whole money ui
     public static BossStatesSliderMarks bossStatesSlider;
+    public static GoldChestNavigationUI goldChestNavigation;
 
     private void Awake()
     {
@@ -48,6 +50,6 @@ public class UILinker : MonoBehaviour
         bossHelathSlider = _bossHelathSlider;
         moneyText = _moneyText;
         bossStatesSlider = _bossStatesSlider;
-
+        goldChestNavigation = _goldChestNavigation;
     }
 }

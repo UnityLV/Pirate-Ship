@@ -18,8 +18,8 @@ GameObject:
   - component: {fileID: -2853970820681521739}
   - component: {fileID: 1697219835146551247}
   - component: {fileID: 2688064370323202229}
-  - component: {fileID: 1844923563225526683}
   - component: {fileID: -1314895409767652941}
+  - component: {fileID: 1081931709480028686}
   m_Layer: 7
   m_Name: Enemy Shark
   m_TagString: Untagged
@@ -209,19 +209,6 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 64
---- !u!114 &1844923563225526683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2fedaf436dc4f978eb3f0cc6e094ba2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShouldTrigger: 1
 --- !u!114 &-1314895409767652941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,6 +221,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58249ded911244b2a070d6804c26e9d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1081931709480028686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8be4f57314b4c4da9bb2bfa55516dc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerEnemyDeadEventOnDeath
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0
@@ -287,6 +286,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -308,6 +309,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1

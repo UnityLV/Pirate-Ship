@@ -12,10 +12,10 @@ public class Item : ScriptableObject
 
     private void OnValidate()
     {
-        // UnlockLevel = int.Parse(name[^1].ToString()) - 1;
-        // Id = (int)(Stats[0].Type) + (UnlockLevel * 5);
-        // Price = 25 + UnlockLevel * 25;
-        // Stats[0].Value = UnlockLevel + 1;
+        UnlockLevel = int.Parse(name[^1].ToString()) - 1;
+        Id = (int)(Stats[0].Type) + (UnlockLevel * 5);
+        Price = 25 + UnlockLevel * 25;
+        Stats[0].Value = UnlockLevel + 1;
     }
 
     [Serializable]

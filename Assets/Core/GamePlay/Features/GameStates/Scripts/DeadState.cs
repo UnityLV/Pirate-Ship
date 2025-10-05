@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.GamePlay.Features.Tools.Scripts;
 using DG.Tweening;
 using UnityEngine;
 using UnityHFSM;
@@ -20,8 +21,8 @@ public class DeadState : StateBase<string>
         {
             Debug.Log("DeadState OnEnter");
 
-            joystickRect.gameObject.SetActive(false);
-            menuButton.gameObject.SetActive(false);
+            joystickRect.Disable();
+            menuButton.Disable();
 
             await Camera.main.DOOrthoSize(Camera.main.orthographicSize * deadOrtoSizeScaler, deadAnimationTime)
                 .AsyncWaitForCompletion();
@@ -59,7 +60,7 @@ public class DeadScreenState : StateBase<string>
         deadScreen.retryButton.onClick.AddListener(SceneLoader.ToGameTransition);
         deadScreen.menuButton.onClick.AddListener(SceneLoader.ToLobbyTransition);
 
-        deadScreen.gameObject.SetActive(true);
+        deadScreen.Enable();
     }
 
     public override void OnLogic()

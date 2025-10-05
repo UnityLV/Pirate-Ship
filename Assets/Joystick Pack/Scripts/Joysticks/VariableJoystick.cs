@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class VariableJoystick : Joystick
@@ -16,10 +17,10 @@ public class VariableJoystick : Joystick
         if(joystickType == JoystickType.Fixed)
         {
             background.anchoredPosition = fixedPosition;
-            background.gameObject.SetActive(true);
+            background.Enable();
         }
         else
-            background.gameObject.SetActive(false);
+            background.Disable();
     }
 
     protected override void Start()
@@ -34,7 +35,7 @@ public class VariableJoystick : Joystick
         if(joystickType != JoystickType.Fixed)
         {
             background.anchoredPosition = ScreenPointToAnchoredPosition(eventData.position);
-            background.gameObject.SetActive(true);
+            background.Enable();
         }
         base.OnPointerDown(eventData);
     }
@@ -42,7 +43,7 @@ public class VariableJoystick : Joystick
     public override void OnPointerUp(PointerEventData eventData)
     {
         if(joystickType != JoystickType.Fixed)
-            background.gameObject.SetActive(false);
+            background.Disable();
 
         base.OnPointerUp(eventData);
     }

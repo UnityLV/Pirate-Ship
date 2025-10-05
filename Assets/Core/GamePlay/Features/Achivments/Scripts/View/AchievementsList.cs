@@ -8,7 +8,7 @@ public class AchievementsList : MonoBehaviour
 
     private void Start()
     {
-        ShowAchievement(achievementManager.definitions);
+        ShowAchievement(AchievementManager.This.definitions);
     }
 
     public void ShowAchievement(AchievementDefinition[] acheivments)

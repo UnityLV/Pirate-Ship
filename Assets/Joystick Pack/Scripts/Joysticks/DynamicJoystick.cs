@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Core.GamePlay.Features.Tools.Scripts;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class DynamicJoystick : Joystick
@@ -11,19 +12,19 @@ public class DynamicJoystick : Joystick
     {
         MoveThreshold = moveThreshold;
         base.Start();
-        background.gameObject.SetActive(false);
+        background.Disable();
     }
 
     public override void OnPointerDown(PointerEventData eventData)
     {
         background.anchoredPosition = ScreenPointToAnchoredPosition(eventData.position);
-        background.gameObject.SetActive(true);
+        background.Enable();
         base.OnPointerDown(eventData);
     }
 
     public override void OnPointerUp(PointerEventData eventData)
     {
-        background.gameObject.SetActive(false);
+        background.Disable();
         base.OnPointerUp(eventData);
     }
 

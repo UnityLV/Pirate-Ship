@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -10,7 +11,7 @@ public class AchievementManager : MonoBehaviour
     
     private readonly Dictionary<string, AchievementState> state = new();
     private IPlatformAchievements platform;
-
+    public static AchievementManager This;
     private string SavePath => Path.Combine(Application.persistentDataPath, "achievements.json");
 
 #if UNITY_EDITOR
@@ -37,6 +38,13 @@ public class AchievementManager : MonoBehaviour
 
     private void Awake()
     {
+        if (This != null)
+        {
+            DestroyImmediate(gameObject);
+            return;
+        }
+        DontDestroyOnLoad(gameObject);
+        This = this;
         platform = CreatePlatform(PlatformKind.Self);
         platform.Initialize();
 
@@ -54,8 +62,6 @@ public class AchievementManager : MonoBehaviour
                 def.Init(platform, GetState, Save);
             }
         }
-
-        // Факт запуска игры
     }
     
     private void OnDestroy()
@@ -67,6 +73,11 @@ public class AchievementManager : MonoBehaviour
         }
 
         Save();
+
+        if (This == this)
+        {
+            This = null;
+        }
     }
 
     private AchievementState GetState(string id)
