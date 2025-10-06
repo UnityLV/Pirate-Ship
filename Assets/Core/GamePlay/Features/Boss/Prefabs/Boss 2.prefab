@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 1964155544866292346, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 1
   BulletSpeed: 8
   extraBulletsCount: 4
@@ -189,7 +189,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d6a00d36d424faa939f624270aa2c8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: 0
 --- !u!114 &1146782369818769201
 MonoBehaviour:
   m_ObjectHideFlags: 0

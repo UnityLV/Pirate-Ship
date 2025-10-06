@@ -8,7 +8,7 @@ public class CameraShake : MonoBehaviour
     private Vector2 shakeOffset = Vector3.zero;
 
     [Button]
-    public void Shake(float duration = 0.2f, float magnitude = 0.1f)
+    public void Shake(float duration = 0.1f, float magnitude = 0.1f)
     {
         if (shakeCoroutine != null)
             StopCoroutine(shakeCoroutine);

@@ -16,6 +16,7 @@ public class Shooting : MonoBehaviour
     private float fireCooldown = 1;
     private VisibleCheck visibleCheck;
     public bool ignoreVisibility;
+    public float rotationSpeed = 0;
 
     public float secondsBeforeAttackAnimationTrigger;
     public UnityEvent animationTrigger;
@@ -53,6 +54,11 @@ public class Shooting : MonoBehaviour
             Shoot();
             fireCooldown = 1;
             animationTriggered = false;
+        }
+
+        if (rotationSpeed != 0)
+        {
+            bulletsOffcetAngle += rotationSpeed * Time.deltaTime;
         }
     }
 
@@ -100,7 +106,7 @@ public class Shooting : MonoBehaviour
     private void Shoot(Vector2 direction)
     {
         Poolable bullet = bulletPrefab.GetFromPool((Vector2)(transform.position + (Vector3)(direction.normalized * spawnOffset)));
-        bullet.LifeTime(10f);
+        
         bullet.GetComponentCached<BallMovement>().direction = direction.normalized * BulletSpeed;
     }
 }

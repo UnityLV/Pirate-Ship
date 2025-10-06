@@ -35,9 +35,7 @@ public class DeadState : StateBase<string>
         }
     }
 
-    public override void OnLogic()
-    {
-    }
+ 
 
     public override void OnExit()
     {
@@ -61,10 +59,6 @@ public class DeadScreenState : StateBase<string>
         deadScreen.menuButton.onClick.AddListener(SceneLoader.ToLobbyTransition);
 
         deadScreen.Enable();
-    }
-
-    public override void OnLogic()
-    {
     }
 
     public override void OnExit()

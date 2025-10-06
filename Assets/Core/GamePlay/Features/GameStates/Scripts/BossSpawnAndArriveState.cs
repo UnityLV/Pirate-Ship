@@ -36,9 +36,7 @@ public class BossSpawnAndArriveState : StateBase<string>
         return boss;
     }
 
-    public override void OnLogic()
-    {
-    }
+   
 
     public override void OnExit()
     {

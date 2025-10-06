@@ -13,9 +13,7 @@ public class WinBossBattleState : StateBase<string>
         GameEventBus.OnBossKilled?.Invoke(bossSpawner.LastSpawnedBossId);
     }
 
-    public override void OnLogic()
-    {
-    }
+  
 
     public override void OnExit()
     {

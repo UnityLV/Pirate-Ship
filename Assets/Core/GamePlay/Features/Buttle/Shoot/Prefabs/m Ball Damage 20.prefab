@@ -184,4 +184,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DisableOnTrigger
   layer:
     serializedVersion: 2
-    m_Bits: 8183
+    m_Bits: 16375

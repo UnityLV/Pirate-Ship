@@ -18,6 +18,7 @@ public static class AutoPool
 
         return (pools[prefab] = new ObjectPool(prefab)).Get(position);
     }
+    
 
     public static void Dispose()
     {
@@ -32,7 +33,7 @@ public static class AutoPool
 
 public class ObjectPool : IDisposable
 {
-    private ObjectPool<Poolable> pool;
+    public ObjectPool<Poolable> pool;
     private GameObject poolParent;
 
     public ObjectPool(Poolable prefab)

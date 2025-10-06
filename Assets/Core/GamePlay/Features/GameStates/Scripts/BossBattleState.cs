@@ -31,9 +31,7 @@ public class BossBattleState : StateBase<string>
         GameEventBus.OnBossButtleStarted?.Invoke(bossSpawner.LastSpawnedBossId);
     }
 
-    public override void OnLogic()
-    {
-    }
+  
 
     public override void OnExit()
     {

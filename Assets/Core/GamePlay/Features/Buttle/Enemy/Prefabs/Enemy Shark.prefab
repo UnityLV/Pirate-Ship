@@ -244,7 +244,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DisableOnTrigger
   layer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 8256
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

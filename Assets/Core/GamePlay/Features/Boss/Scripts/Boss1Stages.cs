@@ -1,9 +1,12 @@
 ﻿using System;
+using DG.Tweening;
 using TMPro;
 
 public class Boss1Stages : Stages
 {
     public Shooting shooting;
+
+    public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
 
     protected override void OnValidate()
     {
@@ -22,7 +25,10 @@ public class Boss1Stages : Stages
 
         if (index == 1)
         {
-            
+            shooting.FireRate = 4;
+            shooting.extraBulletsCount = 7;
+            shooting.bulletsSeparateAngle = 45;
+            shooting.rotationSpeed = 45;
         }
        
     }

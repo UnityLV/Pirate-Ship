@@ -25,8 +25,15 @@ public class Poolable : MonoBehaviour
 
     private async UniTaskVoid LifeTimeAsync(float seconds, int version)
     {
+        Debug.LogError("Wait for dead");
         await UniTask.Delay(TimeSpan.FromSeconds(seconds));
 
+#if UNITY_EDITOR
+        if (Application.isPlaying == false)
+        {
+            return;
+        }
+#endif
         // проверяем, что это всё ещё актуальная версия
         if (_lifetimeVersion == version)
         {

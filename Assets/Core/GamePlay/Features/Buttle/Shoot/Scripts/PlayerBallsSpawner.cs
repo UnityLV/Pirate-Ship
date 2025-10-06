@@ -1,4 +1,5 @@
 ﻿
+using System;
 using UnityEngine;
 
 public class PlayerBallsSpawner : MonoBehaviour
@@ -29,6 +30,11 @@ public class PlayerBallsSpawner : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        //preheat pool
+    }
+
     private void OnEnable()
     {
         playerShootingSystem.StartMe(this);
@@ -43,7 +49,7 @@ public class PlayerBallsSpawner : MonoBehaviour
     {
         Vector2 toEnemyDirection = transform.right;
         BallMovement bullet = prefab.GetFromPool(
-            transform.position + (Vector3)(toEnemyDirection.normalized)).LifeTime(2).GetComponentCached<BallMovement>();
+            transform.position + (Vector3)(toEnemyDirection.normalized)).GetComponentCached<BallMovement>();
         bullet.direction = toEnemyDirection.normalized * BulletSpeed;
     }
 }

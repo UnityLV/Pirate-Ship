@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Health))]
 public abstract class Stages : MonoBehaviour
 {
-    public float[] healthLeftPercentStages;
+    public abstract float[] healthLeftPercentStages { get; }
     
     public Health health;
     private int stage = -1;
