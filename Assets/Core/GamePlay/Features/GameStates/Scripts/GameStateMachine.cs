@@ -4,7 +4,7 @@ using UnityHFSM;
 //красный экран и пряска при получении урона
 //звуки
 //партинклы
-
+//
 //Глеб тут не смотри, тут сложно
 public class GameStateMachine : MonoBehaviour
 {

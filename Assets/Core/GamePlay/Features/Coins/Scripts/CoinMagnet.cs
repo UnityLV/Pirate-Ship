@@ -144,6 +144,7 @@ public class CoinMagnet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+
         Coin coin = collision.GetComponent<Coin>();
         if (coin != null)
         {

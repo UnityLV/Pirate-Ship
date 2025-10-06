@@ -17,11 +17,12 @@ GameObject:
   - component: {fileID: 2284291254029951411}
   - component: {fileID: 5685741275454660471}
   - component: {fileID: 704093330616147091}
-  - component: {fileID: 1101798888803511586}
-  - component: {fileID: 1208087967349455360}
   - component: {fileID: 1081931709480028686}
   - component: {fileID: -4384499972575089570}
   - component: {fileID: 1734542068388778008}
+  - component: {fileID: 5107389103279168207}
+  - component: {fileID: 6327759076727007475}
+  - component: {fileID: 7407698896356075775}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -194,7 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 1964155544866292346, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 0.5
   BulletSpeed: 10
   extraBulletsCount: 0
@@ -218,33 +219,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1101798888803511586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58249ded911244b2a070d6804c26e9d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1208087967349455360
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d67b23cf772c4a2dbc4fa7713469a742, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  layer:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!114 &1081931709480028686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282,6 +256,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5b9a7e114b44c0ab1e01de4a23a0978, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShakeCameraOnDead
+--- !u!114 &5107389103279168207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8da9600e0c44eee9d6cbffbf3092dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisableOnDead
+--- !u!114 &6327759076727007475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a69082a1acb94b518da596a0f03f50c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisableOnTrigger
+  layer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &7407698896356075775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Poolable
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 //there is target game object in a world 2d
@@ -14,12 +15,21 @@ public class GoldChestNavigationUI : MonoBehaviour
     private Canvas canvas;
     private RectTransform canvasRectTransform;
     private Camera camera;
-
-    private void Start()
+    private Image image;
+    private bool enabled;
+    private void Awake()
     {
         canvas = GetComponentInParent<Canvas>();
+        image = GetComponent<Image>();
         canvasRectTransform = (RectTransform)canvas.transform;
         camera = Camera.main;
+        image.enabled = false;
+    }
+    
+    private void OnDisable()
+    {
+        image.enabled = false;
+        enabled = false;
     }
 
     void Update()
@@ -63,5 +73,12 @@ public class GoldChestNavigationUI : MonoBehaviour
 
         // 6. Установим позицию стрелки внутри Canvas
         ((RectTransform)transform).anchoredPosition = arrowCanvasPos;
+        
+        if (enabled == false)
+        {
+            image.enabled = true;
+            enabled = true;
+        }
+      
     }
 }

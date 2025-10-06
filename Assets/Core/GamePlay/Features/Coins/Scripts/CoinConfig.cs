@@ -4,5 +4,5 @@
 public class CoinConfig
 {
     public int cost;
-    public Coin prefab;
+    public Poolable prefab;
 }

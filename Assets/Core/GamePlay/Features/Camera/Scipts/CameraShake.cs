@@ -5,10 +5,10 @@ using Sirenix.OdinInspector;
 public class CameraShake : MonoBehaviour
 {
     private Coroutine shakeCoroutine;
-    private Vector3 shakeOffset = Vector3.zero;
+    private Vector2 shakeOffset = Vector3.zero;
 
     [Button]
-    public void Shake(float duration = 0.2f, float magnitude = 0.2f)
+    public void Shake(float duration = 0.2f, float magnitude = 0.1f)
     {
         if (shakeCoroutine != null)
             StopCoroutine(shakeCoroutine);
@@ -29,7 +29,7 @@ public class CameraShake : MonoBehaviour
     }
 
     // Получить текущий "шейковый" оффсет (можно добавить к финальной позиции камеры)
-    public Vector3 GetShakeOffset()
+    public Vector2 GetShakeOffset()
     {
         return shakeOffset;
     }

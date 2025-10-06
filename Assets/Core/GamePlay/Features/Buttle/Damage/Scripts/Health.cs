@@ -14,9 +14,10 @@ public class Health : MonoBehaviour
     public bool Full => currentHealth ==maxHealth;
     public event Action<int> HealthChanged;//int = delta
 
-    private void Awake()
+    private void OnEnable()
     {
         currentHealth = maxHealth;
+        Notify(0);
     }
 
     public void Heal(int heal)

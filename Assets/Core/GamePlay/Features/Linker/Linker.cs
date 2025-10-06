@@ -33,6 +33,7 @@ public class Linker : MonoBehaviour
     public static CoinMagnet coinMagnet;
     public static GoldChestSpawnSystem goldChestSpawn;
     public static CameraShake cameraShake;
+
     
     public static CanonLevelsSystem canonLevelSystem;
 
@@ -87,6 +88,8 @@ public class Linker : MonoBehaviour
 
     private async void OnDestroy()
     {
+        AutoPool.Dispose();
+        
         await Task.Yield();
         FieldInfo[] fields = typeof(Linker).GetFields(BindingFlags.Public | BindingFlags.Static);
 
@@ -94,7 +97,8 @@ public class Linker : MonoBehaviour
         {
             field.SetValue(null, null);
         }
-
+     
+        
         Debug.Log("Disposed");
         if (enemyCollection != null)
         {

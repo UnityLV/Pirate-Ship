@@ -8,4 +8,6 @@ public class BallMovement : MonoBehaviour
     {
         transform.Translate(direction * Time.deltaTime);
     }
+    
+    
 }

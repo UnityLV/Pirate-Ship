@@ -11,7 +11,7 @@ public class Coin : MonoBehaviour
         }
         
         AddUserMoney(cost);
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 
     [HideInInspector] public int cost;//set when dropped

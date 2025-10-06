@@ -29,7 +29,7 @@ public class CoinDropOnDeath : MonoBehaviour , IDeadCallback
                 break;
             }
 
-            Coin? coin = Instantiate(maxCost.prefab, transform.position, Quaternion.identity);
+            Coin? coin = maxCost.prefab.GetFromPool(transform.position).GetComponentCached<Coin>();
             coin.cost = maxCost.cost;
             leftToDrop -= maxCost.cost;
 

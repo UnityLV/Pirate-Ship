@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6446257313793011491}
   - component: {fileID: 1700221321419383130}
   - component: {fileID: 8308150426128257055}
+  - component: {fileID: 7509552534169846862}
   m_Layer: 11
   m_Name: Gold Bar
   m_TagString: Untagged
@@ -170,3 +171,15 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &7509552534169846862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4747904451209173056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Poolable

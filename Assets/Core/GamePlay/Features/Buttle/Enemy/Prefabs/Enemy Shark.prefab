@@ -14,13 +14,13 @@ GameObject:
   - component: {fileID: 2495659188588842706}
   - component: {fileID: 5685741275454660471}
   - component: {fileID: 1620966896314196154}
-  - component: {fileID: -7489954638739881540}
   - component: {fileID: -2853970820681521739}
   - component: {fileID: 1697219835146551247}
-  - component: {fileID: 2688064370323202229}
-  - component: {fileID: -1314895409767652941}
   - component: {fileID: 1081931709480028686}
   - component: {fileID: 6417225639027752753}
+  - component: {fileID: 2390880416184559686}
+  - component: {fileID: 7754994768735892550}
+  - component: {fileID: 3233206049762501642}
   m_Layer: 7
   m_Name: Enemy Shark
   m_TagString: Untagged
@@ -141,19 +141,6 @@ MonoBehaviour:
   speed: 10
   direction: {x: 0, y: 0, z: 0}
   moveVector: {x: 0, y: 0, z: 0}
---- !u!114 &-7489954638739881540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f62fd291291f6144b17cdd5b4de1d15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  seconds: 10
 --- !u!50 &-2853970820681521739
 Rigidbody2D:
   serializedVersion: 5
@@ -195,33 +182,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damageAmount: 1
   applyPlayerDamageIncrement: 0
---- !u!114 &2688064370323202229
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d67b23cf772c4a2dbc4fa7713469a742, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  layer:
-    serializedVersion: 2
-    m_Bits: 64
---- !u!114 &-1314895409767652941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706013456960423811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58249ded911244b2a070d6804c26e9d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1081931709480028686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,6 +206,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5b9a7e114b44c0ab1e01de4a23a0978, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShakeCameraOnDead
+--- !u!114 &2390880416184559686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Poolable
+--- !u!114 &7754994768735892550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8da9600e0c44eee9d6cbffbf3092dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisableOnDead
+--- !u!114 &3233206049762501642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a69082a1acb94b518da596a0f03f50c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisableOnTrigger
+  layer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

@@ -49,6 +49,6 @@ public class PirateCamera : MonoBehaviour
         lerpedPosition.y = Mathf.Clamp(lerpedPosition.y, gameBounds.minY + camHeight, gameBounds.maxY - camHeight);
 
         // Apply the final position to the camera
-        cameraTransform.position = lerpedPosition + cameraShake.GetShakeOffset();
+        cameraTransform.position = lerpedPosition + (Vector3)cameraShake.GetShakeOffset();
     }
 }

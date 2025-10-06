@@ -1,10 +1,25 @@
-﻿using UnityEngine;
+﻿
+using UnityEngine;
 
 public class PlayerBallsSpawner : MonoBehaviour
 {
-    public BallMovement prefab;
+    public Poolable prefab;
 
     public static float BulletSpeed = 25;
+    
+    
+
+    // private void OnValidate()
+    // {
+    //     string[] guids = AssetDatabase.FindAssets(gameObject.name.Substring(0, 20));
+    //     foreach (Poolable prefab in guids.Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<Poolable>))
+    //     {
+    //         if (prefab.gameObject.name.StartsWith(gameObject.name.Substring(0,10)))
+    //         {
+    //             this.prefab = prefab;
+    //         }
+    //     }
+    // }
 
     private void OnDrawGizmos()
     {
@@ -14,9 +29,8 @@ public class PlayerBallsSpawner : MonoBehaviour
         }
     }
 
-    private async void OnEnable()
+    private void OnEnable()
     {
-        while (playerShootingSystem == null) await Awaitable.NextFrameAsync();
         playerShootingSystem.StartMe(this);
     }
 
@@ -28,9 +42,8 @@ public class PlayerBallsSpawner : MonoBehaviour
     public void Spawn()
     {
         Vector2 toEnemyDirection = transform.right;
-        BallMovement bullet = Instantiate(prefab,
-            transform.position + (Vector3)(toEnemyDirection.normalized), Quaternion.identity);
-        Destroy(bullet.gameObject, 2f);
+        BallMovement bullet = prefab.GetFromPool(
+            transform.position + (Vector3)(toEnemyDirection.normalized)).LifeTime(2).GetComponentCached<BallMovement>();
         bullet.direction = toEnemyDirection.normalized * BulletSpeed;
     }
 }

@@ -1,11 +1,12 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Pool;
 using Random = UnityEngine.Random;
 
 
 public class Shooting : MonoBehaviour
 {
-    public BallMovement bulletPrefab;
+    public Poolable bulletPrefab;
     public float FireRate;
     public float BulletSpeed;
     public int extraBulletsCount;
@@ -19,7 +20,7 @@ public class Shooting : MonoBehaviour
     public float secondsBeforeAttackAnimationTrigger;
     public UnityEvent animationTrigger;
     private bool animationTriggered;
-    
+
     private void Awake()
     {
         visibleCheck = GetComponentInChildren<VisibleCheck>();
@@ -40,10 +41,10 @@ public class Shooting : MonoBehaviour
             animationTrigger.Invoke();
             animationTriggered = true;
         }
-        
+
         if (fireCooldown <= 0)
         {
-            if (visibleCheck.isVisible == false && ignoreVisibility == false)//check if player see this enemy
+            if (visibleCheck.isVisible == false && ignoreVisibility == false) //check if player see this enemy
             {
                 fireCooldown = secondsBeforeAttackAnimationTrigger / FireRate;
                 return;
@@ -98,10 +99,8 @@ public class Shooting : MonoBehaviour
 
     private void Shoot(Vector2 direction)
     {
-        BallMovement bullet = Instantiate(bulletPrefab,
-            (Vector2)(transform.position + (Vector3)(direction.normalized * spawnOffset)),
-            Quaternion.identity);
-        Destroy(bullet.gameObject, 10f);
-        bullet.direction = direction.normalized * BulletSpeed;
+        Poolable bullet = bulletPrefab.GetFromPool((Vector2)(transform.position + (Vector3)(direction.normalized * spawnOffset)));
+        bullet.LifeTime(10f);
+        bullet.GetComponentCached<BallMovement>().direction = direction.normalized * BulletSpeed;
     }
 }

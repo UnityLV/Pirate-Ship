@@ -1,4 +1,5 @@
 ﻿global using static UILinker;
+using Sirenix.OdinInspector.Editor.Internal.UIToolkitIntegration;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,6 +20,8 @@ public class UILinker : MonoBehaviour
     [SerializeField] private TMP_Text _moneyText;
     [SerializeField] private BossStatesSliderMarks _bossStatesSlider;
     [SerializeField] private GoldChestNavigationUI _goldChestNavigation;
+    [SerializeField] private Image _screenRed;
+    
     
     public static RectTransform inGameMenu;
     public static RectTransform fadeScreen;
@@ -34,6 +37,7 @@ public class UILinker : MonoBehaviour
     public static TMP_Text moneyText; //use parent to disable whole money ui
     public static BossStatesSliderMarks bossStatesSlider;
     public static GoldChestNavigationUI goldChestNavigation;
+    public static Image redScreen;
 
     private void Awake()
     {
@@ -51,5 +55,6 @@ public class UILinker : MonoBehaviour
         moneyText = _moneyText;
         bossStatesSlider = _bossStatesSlider;
         goldChestNavigation = _goldChestNavigation;
+        redScreen = _screenRed;
     }
 }

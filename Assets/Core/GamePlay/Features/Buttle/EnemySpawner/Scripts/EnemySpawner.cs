@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public Enemy enemyPrefab;
+    public Poolable enemyPrefab;
     public float spawnInterval = 5f;
     public float randomFactor = 1f;
     private float timer;
@@ -23,6 +24,8 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
+
+
     private void SpawnEnemy()
     {
         if (enemyCollection.Count > 10)
@@ -30,6 +33,6 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
         Vector3 spawnPoint = nextSpawnPoint();
-        Instantiate(enemyPrefab, spawnPoint, Quaternion.identity);
+        enemyPrefab.GetFromPool(spawnPoint);
     }
 }

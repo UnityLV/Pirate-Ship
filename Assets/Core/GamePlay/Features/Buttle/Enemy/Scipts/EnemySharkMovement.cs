@@ -8,7 +8,7 @@ public class EnemySharkMovement : MonoBehaviour
     public Vector3 direction;
 
     public Vector3 moveVector;
-    private void Start()
+    private void OnEnable()
     {
         if (player == null)
         {
