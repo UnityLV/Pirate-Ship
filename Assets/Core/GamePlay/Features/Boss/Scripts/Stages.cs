@@ -22,7 +22,7 @@ public abstract class Stages : MonoBehaviour
         health.HealthChanged -= OnHealthChanged;
     }
     // 0.66 0.33
-    private void OnHealthChanged(int obj)
+    private void OnHealthChanged(int delta)
     {
         for (int i = 0; i < healthLeftPercentStages.Length; i++)
         {

@@ -24,8 +24,9 @@ public class PlayerHealthUi : MonoBehaviour
         playerHelath.HealthChanged -= SetHealth;
     }
 
-    private void SetHealth(int newHealth)
+    private void SetHealth(int delta)
     {
+        int newHealth = playerHelath.currentHealth;
         newHealth = Math.Min(healths.Length, newHealth);
         for (int i = 0; i < newHealth; i++)
         {

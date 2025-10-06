@@ -753,6 +753,8 @@ GameObject:
   - component: {fileID: 111520416}
   - component: {fileID: 111520415}
   - component: {fileID: 111520419}
+  - component: {fileID: 111520421}
+  - component: {fileID: 111520420}
   m_Layer: 5
   m_Name: Canvas ============
   m_TagString: Untagged
@@ -881,6 +883,44 @@ MonoBehaviour:
   _moneyText: {fileID: 823695682}
   _bossStatesSlider: {fileID: 806732612}
   _goldChestNavigation: {fileID: 57771962}
+--- !u!114 &111520420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111520414}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &111520421
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111520414}
+  m_CullTransparentMesh: 1
 --- !u!1 &118431479
 GameObject:
   m_ObjectHideFlags: 0
@@ -1313,7 +1353,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_Sprite: {fileID: 3329003818696478807, guid: ea114d74753e3a2499ad4d1eabe59e76, type: 3}
-  m_Color: {r: 0.64684933, g: 0.8679245, b: 0.827194, a: 0.79607844}
+  m_Color: {r: 0.7459949, g: 0.7987421, b: 0.7717434, a: 0.79607844}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -9531,8 +9571,8 @@ Camera:
   m_GameObject: {fileID: 1985877666}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.09364237, g: 0.2830189, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0

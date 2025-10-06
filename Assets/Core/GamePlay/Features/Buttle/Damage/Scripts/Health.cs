@@ -12,7 +12,7 @@ public class Health : MonoBehaviour
     public float healthNormalize => (float)currentHealth / maxHealth;
     public bool Alive => currentHealth > 0;
     public bool Full => currentHealth ==maxHealth;
-    public event Action<int> HealthChanged;
+    public event Action<int> HealthChanged;//int = delta
 
     private void Awake()
     {
@@ -32,7 +32,7 @@ public class Health : MonoBehaviour
         }
 
         currentHealth += heal;
-        Notify();
+        Notify(heal);
     }
 
     public virtual bool TakeDamage(int damage)
@@ -43,7 +43,7 @@ public class Health : MonoBehaviour
         }
 
         currentHealth -= damage;
-        Notify();
+        Notify(-damage);
 
         if (currentHealth <= 0)
         {
@@ -53,9 +53,9 @@ public class Health : MonoBehaviour
         return true;
     }
 
-    private void Notify()
+    private void Notify(int delta)
     {
-        HealthChanged?.Invoke(currentHealth);
+        HealthChanged?.Invoke(delta);
         if (ReferenceEquals(healthSlider, null) == false)
         {
             healthSlider.maxValue = maxHealth;
