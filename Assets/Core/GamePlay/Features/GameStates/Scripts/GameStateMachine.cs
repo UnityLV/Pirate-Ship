@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityHFSM;
 
-//красный экран и пряска при получении урона
+
 //звуки
 //партинклы
+//главное меню, настройки в главном меню, настройки звука и качества в игре
+//выдача ачивок на экране смерти
 //
 //Глеб тут не смотри, тут сложно
 public class GameStateMachine : MonoBehaviour
@@ -12,6 +14,7 @@ public class GameStateMachine : MonoBehaviour
     private StateMachine game;
 
     public bool enable;
+    public bool enableSpawners;
     private void OnEnable()
     {
         if (enable == false) return;

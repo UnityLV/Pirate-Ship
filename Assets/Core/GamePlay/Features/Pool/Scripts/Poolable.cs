@@ -8,43 +8,10 @@ public class Poolable : MonoBehaviour
 {
     public event Action<Poolable> returnMe;
     private readonly List<Component> cachedComponents = new(5);
-    private int _lifetimeVersion;
 
     private void OnDisable()
     {
-        CancelInvoke();
         returnMe?.Invoke(this);
-    }
-
-    public Poolable LifeTime(float seconds = 10)
-    {
-        var currentVersion = ++_lifetimeVersion; // инкрементируем ДО запуска
-        LifeTimeAsync(seconds, currentVersion).Forget();
-        return this;
-    }
-
-    private async UniTaskVoid LifeTimeAsync(float seconds, int version)
-    {
-        Debug.LogError("Wait for dead");
-        await UniTask.Delay(TimeSpan.FromSeconds(seconds));
-
-#if UNITY_EDITOR
-        if (Application.isPlaying == false)
-        {
-            return;
-        }
-#endif
-        // проверяем, что это всё ещё актуальная версия
-        if (_lifetimeVersion == version)
-        {
-            ReturnToPool();
-        }
-    }
-
-    public void ReturnToPool()
-    {
-        _lifetimeVersion++; // инвалидируем все старые таймеры
-        gameObject.SetActive(false);
     }
 
     /// <summary>

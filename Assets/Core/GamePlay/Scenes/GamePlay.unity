@@ -6272,7 +6272,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1292952995}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13f6baa7d6fd345468be31b827691014, type: 3}
   m_Name: 
@@ -6280,7 +6280,7 @@ MonoBehaviour:
   coinPrefab: {fileID: 7173790500014582746, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
   spawnInterval: 0.1
   distance: 10
-  edge: 1
+  edge: 0
 --- !u!1 &1301218665
 GameObject:
   m_ObjectHideFlags: 0
@@ -6457,7 +6457,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305114378}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ad7faa5c2fb63b147b53922b1f4e95ef, type: 3}
   m_Name: 
@@ -6624,7 +6624,7 @@ MonoBehaviour:
   bosses:
   - {fileID: 8996068246539856157, guid: 677e4bea3a86740479ac31ba131178f3, type: 3}
   - {fileID: 8996068246539856157, guid: 7ffa96e9288b1204494d1b53328176f7, type: 3}
-  nextBossIndex: 1
+  nextBossIndex: 0
 --- !u!114 &1305114399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6657,14 +6657,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305114378}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 431a0060ebc94a988422ed648b5a8ac4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageRedScreenEffect
   fadeInTime: 0.12
   fadeOutTime: 0.28
-  effectAlpha: 0.2
+  effectAlpha: 0.1
 --- !u!1 &1310519182
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,7 +6,7 @@ using UnityEngine;
 public class GoldChest : MonoBehaviour
 {
     public static GoldChest Current;
-
+    public bool visible;
     private void Awake()
     {
         Current = this;
@@ -16,11 +16,13 @@ public class GoldChest : MonoBehaviour
     private void OnBecameVisible()
     {
         goldChestNavigation.Disable();
+        visible = true;
     }
 
     private void OnBecameInvisible()
     {
         goldChestNavigation.Enable();
+        visible = false;
     }
 
     private void OnDestroy()

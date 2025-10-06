@@ -41,6 +41,7 @@ public class PlayerDamageRedScreenEffect : MonoBehaviour
             if (delta >= 0 || redScreen == null)
                 return;
 
+            cameraShake.Shake(0.2f,0.3f);
             PlayRedScreenTween();
         }
         catch (Exception e)

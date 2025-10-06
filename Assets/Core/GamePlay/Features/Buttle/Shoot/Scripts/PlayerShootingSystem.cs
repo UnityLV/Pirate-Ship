@@ -119,7 +119,7 @@ public class PlayerShootingSystem : MonoBehaviour
             if (e.isVisible)
                 yield return e.transform;
 
-        if (GoldChest.Current != null)
+        if (GoldChest.Current != null && GoldChest.Current.visible)
             yield return GoldChest.Current.transform;
     }
 

@@ -9,7 +9,7 @@ public static class AutoPool
 {
     private static Dictionary<Poolable, ObjectPool> pools = new();
     
-    public static Poolable GetFromPool(this Poolable prefab,Vector3 position)
+    public static Poolable GetFromPool(this Poolable prefab, Vector3 position)
     {
         if (pools.TryGetValue(prefab,out ObjectPool pool))
         {
