@@ -7,10 +7,10 @@ using UnityEngine;
 #pragma warning disable CS8601
 public static class Handles
 {
-    public static bool UnequipItem(int itemId)
+    public static bool UnEquipItem(int itemId)
     {
-        Debug.unityLogger.Log("UnequipItem");
-        if (UserHaveThisItem(itemId, out int indexOf) == false)
+        Debug.unityLogger.Log("UnEquipItem");
+        if (UserEquipThisItem(itemId, out int indexOf) == false)
         {
             Debug.LogError("You attempted to unequip an item that you do NOT have");
             return false;
@@ -21,23 +21,70 @@ public static class Handles
         return true;
     }
 
-    public static void EquipItem(int itemId)
+    public static void EquipItem(int itemId, int atIndex)
     {
-        if (UserHaveThisItem(itemId, out _))
+        if (UserEquipThisItem(itemId, out _))
         {
-            Debug.LogError($"You attempted to equip an item you ALREADY have");
+            Debug.LogError($"You attempted to equip an item you ALREADY equip");
             return;
         }
 
-        int indexToInsert = Array.IndexOf(userData.Equipped, 0);
-
-        if (indexToInsert == -1)
+        if (userData.Equipped[atIndex] != 0)
         {
-            Debug.LogError($"No free space to equip an item");
+            Debug.LogError($"You attempted to equip an item in position where you ALREADY have item");
+            atIndex = Array.IndexOf(userData.Equipped, 0);
+
+            if (atIndex == -1)
+            {
+                Debug.LogError($"No free space to equip an item");
+                return;
+            }
+        }
+
+
+        userData.Equipped[atIndex] = itemId;
+        GameEventBus.UserDataUpdated?.Invoke();
+    }
+
+    public static bool UnPurchaseItem(int itemId)
+    {
+        Debug.unityLogger.Log("UnPurchaseItem");
+        if (UserPurchaseThisItem(itemId, out int indexOf) == false)
+        {
+            Debug.LogError("You attempted to UnPurchase an item that you do NOT purchase");
+            return false;
+        }
+
+        userData.Purchased[indexOf] = 0;
+        GameEventBus.UserDataUpdated?.Invoke();
+        return true;
+    }
+
+    public static void PurchaseItem(int itemId,int atIndex = -1)
+    {
+        if (UserPurchaseThisItem(itemId))
+        {
+            Debug.LogError($"You attempted to purchase an item you ALREADY purchase");
             return;
+        }
+
+        if (atIndex == -1)
+        {
+            atIndex = Array.IndexOf(userData.Equipped, 0);
         }
         
-        userData.Equipped[indexToInsert] = itemId;
+        if (userData.Purchased[atIndex] != 0)
+        {
+            Debug.LogError($"You attempted to purchase an item in position where you ALREADY have item");
+            atIndex = Array.IndexOf(userData.Equipped, 0);
+            if (atIndex == -1)
+            {
+                Debug.LogError($"No free space to purchase an item");
+                return;
+            }
+        }
+        
+        userData.Purchased[atIndex] = itemId;
         GameEventBus.UserDataUpdated?.Invoke();
     }
 
@@ -61,15 +108,31 @@ public static class Handles
         GameEventBus.UserMoneyUpdated?.Invoke();
     }
 
-    public static bool UserHaveThisItem(int itemId, out int index)
+    public static bool UserHaveThisItem(int itemId)
+    {
+        return UserEquipThisItem(itemId) || UserPurchaseThisItem(itemId);
+    }
+
+    public static bool UserEquipThisItem(int itemId, out int index)
     {
         index = Array.IndexOf(userData.Equipped, itemId);
         return index != -1;
     }
 
-    public static bool UserHaveThisItem(int itemId)
+    public static bool UserEquipThisItem(int itemId)
     {
-        return UserHaveThisItem(itemId, out _);
+        return UserEquipThisItem(itemId, out _);
+    }
+
+    public static bool UserPurchaseThisItem(int itemId, out int index)
+    {
+        index = Array.IndexOf(userData.Purchased, itemId);
+        return index != -1;
+    }
+
+    public static bool UserPurchaseThisItem(int itemId)
+    {
+        return UserPurchaseThisItem(itemId, out _);
     }
 
     public static bool UserCanByThisItem(int id)
@@ -122,7 +185,7 @@ public static class Handles
 
         return stats;
     }
-    
+
     public static void DisableAllComponents(this MonoBehaviour gameObject)
     {
         foreach (var component in gameObject.GetComponentsInChildren<MonoBehaviour>())
@@ -130,7 +193,7 @@ public static class Handles
             component.enabled = false;
         }
     }
-    
+
     public static void EnableAllComponents(this MonoBehaviour gameObject)
     {
         foreach (var component in gameObject.GetComponentsInChildren<MonoBehaviour>())

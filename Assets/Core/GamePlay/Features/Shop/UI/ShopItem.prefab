@@ -116,7 +116,7 @@ RectTransform:
   m_GameObject: {fileID: 4267663962010792041}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 80, y: 80, z: 80}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 427785282929465103}
@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 5948404096058996729}
   - component: {fileID: 7816187243925466456}
   - component: {fileID: 7907455753831458069}
+  - component: {fileID: 1451752493350216751}
   m_Layer: 5
   m_Name: ShopItem
   m_TagString: Untagged
@@ -233,5 +234,19 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
   background: {fileID: 7816187243925466456}
-  image: {fileID: 0}
   Id: 0
+--- !u!114 &1451752493350216751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4716566915144877036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88d4657a20c74291837d41bc76292ea4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Draggable
+  group: 1
+  storageIndex: 0
+  childrenOf: {fileID: 4267663962010792041}

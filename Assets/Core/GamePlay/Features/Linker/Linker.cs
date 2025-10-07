@@ -37,6 +37,7 @@ public class Linker : MonoBehaviour
     public static CanonLevelsSystem canonLevelSystem;
     public static PlayerRotation playerRotation;
     public static GameStateMachine gamesStateMachine;
+    public static Inventory2System inventory2System;
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;

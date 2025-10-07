@@ -6,6 +6,7 @@ using UnityEngine.Serialization;
 public class UserData
 {
     public int[] Equipped;
+    public int[] Purchased;
     public static int BossProgressionLevel;
     public static int MaxEquippedItems = 5;
 

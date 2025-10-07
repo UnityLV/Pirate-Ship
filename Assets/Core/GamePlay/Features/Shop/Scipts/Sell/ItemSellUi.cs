@@ -39,7 +39,6 @@ public class ItemSellUi : MonoBehaviour
         }
     }
 
-    private static bool UserHaveThisItem(int id) => Handles.UserHaveThisItem(id);
 
     private void DisableOffer()
     {

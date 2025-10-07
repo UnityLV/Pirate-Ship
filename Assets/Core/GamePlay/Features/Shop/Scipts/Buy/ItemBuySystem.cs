@@ -37,7 +37,7 @@ public class ItemBuySystem : MonoBehaviour
     private void BuyItem(int id)
     {
         ConsumeUserMoney(CalculatePrice(id));
-        EquipItem(id);
+        PurchaseItem(id);
         GameEventBus.ItemBought?.Invoke(id);
     }
 

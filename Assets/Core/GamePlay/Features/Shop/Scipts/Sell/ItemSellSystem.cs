@@ -21,7 +21,7 @@ public class ItemSellSystem : MonoBehaviour
         Sell(itemId);
         return; //fuck who asked you?
         //shop pop up for accepting sell
-        int sellPrice = Handles.CalculateSellPrice(itemId);
+        int sellPrice = CalculateSellPrice(itemId);
         popUp.Show(new PopUp.PopUpRequestData(
             $"Are you sure you want to sell this item for {sellPrice}?",
             "Sell item?",
@@ -33,9 +33,9 @@ public class ItemSellSystem : MonoBehaviour
 
     private void Sell(int id)
     {
-        if (Handles.UnequipItem(id))
+        if (UnPurchaseItem(id))
         {
-            Handles.AddUserMoney(Handles.CalculateSellPrice(id));
+            AddUserMoney(CalculateSellPrice(id));
             GameEventBus.UserDataUpdated?.Invoke();
             GameEventBus.ItemSold?.Invoke();
         }

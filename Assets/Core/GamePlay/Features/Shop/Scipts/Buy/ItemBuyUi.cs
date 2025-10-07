@@ -25,7 +25,7 @@ public class ItemBuyUi : MonoBehaviour
 
     private void OnItemClicked(int id, ItemContainer itemContainer)
     {
-        if (Handles.UserHaveThisItem(id) == false)
+        if (UserPurchaseThisItem(id) == false)
         {
             EnableOffer(id);
         }

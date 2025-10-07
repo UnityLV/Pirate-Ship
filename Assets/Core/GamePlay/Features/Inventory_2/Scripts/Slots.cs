@@ -1,10 +1,12 @@
-﻿using UnityEngine;
+﻿using System;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 public class Slots : MonoBehaviour
 {
     public void DrawModules(int[] modules)
     {
-        if (modules.Length >= transform.childCount)
+        if (modules.Length > transform.childCount)
         {
             Debug.LogError($"There is more modules in user data than slots for them");
         }
@@ -24,7 +26,12 @@ public class Slots : MonoBehaviour
     public void Insert(int id, int index)
     {
         var slot = GetChildAtIndex(index);
-        Instantiate(itemsInventory[id], slot);
+        if (slot.TryGetComponent(out ItemContainer container))
+        {
+            container.SetData(id,ItemUiState.Available);
+        }
+        var prefab = itemsInventory[id].Prefab;
+        var instance = Instantiate(prefab, slot);
     }
 
     public void ClearAll()

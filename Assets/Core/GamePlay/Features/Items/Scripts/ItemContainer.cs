@@ -1,6 +1,7 @@
 using System;
 using System.Security.Cryptography;
 using Sirenix.OdinInspector;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -8,6 +9,7 @@ using UnityEngine.UI;
 using UnityHFSM;
 
 #pragma warning disable CS8601 // Possible null reference assignment.
+
 
 [RequireComponent(typeof(Image))]
 public class ItemContainer : MonoBehaviour, IPointerClickHandler
@@ -18,17 +20,17 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
     public int Id;
 
     public static Action<int, ItemContainer> OnClick;
-    
-    public void SetData(int id, ItemView prefab, ItemUiState uiState)
+
+    public void SetData(int id, ItemUiState uiState)
     {
         Id = id;
         name = Id.ToString();
 
-        background.raycastTarget = uiState == ItemUiState.Available;
+        background.raycastTarget = true;
 
         Color color = uiState switch
         {
-            ItemUiState.Locked =>Color.black,
+            ItemUiState.Locked => Color.black,
             ItemUiState.Hidden => Color.clear,
             ItemUiState.Equipped => Color.clear,
             ItemUiState.Available => Color.white,
@@ -36,12 +38,13 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
             _ => Color.magenta
         };
         RemoveOldItem();
-        if (color != Color.clear && prefab != null)
+
+        if (color != Color.clear && id != 0)
         {
+            var prefab = itemsInventory[id].Prefab;
             var instance = Instantiate(prefab, itemPrent);
             instance.SetColor(color);
         }
-        
     }
 
     private void RemoveOldItem()
@@ -58,8 +61,13 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
     [Button]
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (Id == 0)
+        {
+            return;
+        }
         Debug.Log("Click");
         OnClick?.Invoke(Id, this);
         OnClicked?.Invoke();
     }
+    
 }
