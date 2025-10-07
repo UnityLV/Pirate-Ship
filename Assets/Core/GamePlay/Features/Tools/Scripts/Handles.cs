@@ -11,16 +11,11 @@ public static class Handles
         Debug.unityLogger.Log("UnequipItem");
         if (UserHaveThisItem(itemId, out int indexOf) == false)
         {
-            Debug.LogError("You attempted to unequip an item you do NOT have");
+            Debug.LogError("You attempted to unequip an item that you do NOT have");
             return false;
         }
 
-        for (int i = indexOf; i < userData.Equipped.Length - 1; i++)
-        {
-            userData.Equipped[i] = userData.Equipped[i + 1];
-        }
-
-        Array.Resize(ref userData.Equipped, userData.Equipped.Length - 1);
+        userData.Equipped[indexOf] = 0;
         GameEventBus.UserDataUpdated?.Invoke();
         return true;
     }
@@ -33,9 +28,15 @@ public static class Handles
             return;
         }
 
-        Array.Resize(ref userData.Equipped, userData.Equipped.Length + 1);
+        int indexToInsert = Array.IndexOf(userData.Equipped, 0);
 
-        userData.Equipped[^1] = itemId;
+        if (indexToInsert == -1)
+        {
+            Debug.LogError($"No free space to equip an item");
+            return;
+        }
+        
+        userData.Equipped[indexToInsert] = itemId;
         GameEventBus.UserDataUpdated?.Invoke();
     }
 
