@@ -16,17 +16,17 @@ public class ItemSellUi : MonoBehaviour
     {
         DisableOffer();
 
-        ItemUi.OnClick += OnItemClicked;
+        ItemContainer.OnClick += OnItemClicked;
         GameEventBus.ItemSold += DisableOffer;
     }
 
     private void OnDestroy()
     {
-        ItemUi.OnClick -= OnItemClicked;
+        ItemContainer.OnClick -= OnItemClicked;
         GameEventBus.ItemSold -= DisableOffer;
     }
 
-    private void OnItemClicked(int id, ItemUi item)
+    private void OnItemClicked(int id, ItemContainer item)
     {
         // try to show ui of sell offer
         if (UserHaveThisItem(id))

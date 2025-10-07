@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class ShopItemsUi : MonoBehaviour
 {
-    public ItemUi itemPrefab;
+    public ItemContainer itemPrefab;
 
     private void OnEnable()
     {
@@ -34,15 +34,15 @@ public class ShopItemsUi : MonoBehaviour
         SetDataInItems(Items, userData, transform.Items());
     }
 
-    private void SetDataInItems(Item[] Items, UserData userData, IEnumerable<ItemUi> items)
+    private void SetDataInItems(Item[] Items, UserData userData, IEnumerable<ItemContainer> items)
     {
         foreach ((var data, var ui) in Items.Zip(items, (itemData, itemUI) => (itemData, itemUI)))
         {
-            ui.SetData(data.Id, data.Sprite, ChooseItemState(data, userData));
+            ui.SetData(data.Id, data.Prefab, ChooseItemState(data, userData));
         }
     }
 
-    private void CreateItemUiForEveryInventoryItem(Item[] Items, ItemUi prefab,
+    private void CreateItemUiForEveryInventoryItem(Item[] Items, ItemContainer prefab,
         Transform parent)
     {
         for (var i = 0; i < Items.Length; i++)

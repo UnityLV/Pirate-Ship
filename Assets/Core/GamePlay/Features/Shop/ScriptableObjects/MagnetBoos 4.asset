@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b65f6752c8349e085d12e356dcf7567, type: 3}
   m_Name: MagnetBoos 4
   m_EditorClassIdentifier: 
-  Id: 19
+  Id: 20
   UnlockLevel: 3
   Price: 100
-  Sprite: {fileID: 21300000, guid: 0fac8f44973851d4595a8a15be6ad489, type: 3}
+  Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
   Stats:
   - Value: 4
     Type: 4

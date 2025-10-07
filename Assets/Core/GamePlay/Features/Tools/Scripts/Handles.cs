@@ -1,6 +1,7 @@
 ﻿global using static Handles;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 #pragma warning disable CS8601
@@ -103,7 +104,7 @@ public static class Handles
             stats[stat] = baseStatValue;
         }
 
-        foreach (var itemId in userData.Equipped)
+        foreach (var itemId in userData.Equipped.Where(id => id != 0))
         {
             Item item = itemsInventory.GetItemById(itemId);
             foreach (var stat in item.Stats)

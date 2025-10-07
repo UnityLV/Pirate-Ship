@@ -5,10 +5,10 @@ public class ItemUiBorder : MonoBehaviour
 {
     private void Awake()
     {
-        ItemUi.OnClick += ShowBorder;
+        ItemContainer.OnClick += ShowBorder;
     }
 
-    private void ShowBorder(int arg1, ItemUi arg2)
+    private void ShowBorder(int arg1, ItemContainer arg2)
     {
     }
 

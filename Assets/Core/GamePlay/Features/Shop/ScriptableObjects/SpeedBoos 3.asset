@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b65f6752c8349e085d12e356dcf7567, type: 3}
   m_Name: SpeedBoos 3
   m_EditorClassIdentifier: 
-  Id: 12
+  Id: 13
   UnlockLevel: 2
   Price: 75
-  Sprite: {fileID: 21300000, guid: 0a2fa97accfd18b409663a62cf5216c4, type: 3}
+  Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
   Stats:
   - Value: 3
     Type: 2

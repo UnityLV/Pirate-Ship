@@ -1,3 +1,5 @@
+using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 
@@ -9,17 +11,14 @@ using UnityEngine;
 //if item selected purchased highlight stats point in ship stats that this item can give
 //if item dragged from ship module and drop on inventory, put this item in inventory, this feature should work with swap system, this is very similar behaviour
 //if any item selected show sell button.
+
 public class Inventory2System : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public Slots slots;
 
-    // Update is called once per frame
-    void Update()
+    [Button]
+    public void Draw()
     {
-        
+        slots.DrawModules(userData.Equipped);
     }
 }

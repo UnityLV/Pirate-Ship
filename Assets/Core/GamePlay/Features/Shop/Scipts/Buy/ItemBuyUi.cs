@@ -13,17 +13,17 @@ public class ItemBuyUi : MonoBehaviour
 
     private void Awake()
     {
-        ItemUi.OnClick += OnItemClicked;
+        ItemContainer.OnClick += OnItemClicked;
         GameEventBus.ItemBought += DisableOffer;
     }
 
     private void OnDestroy()
     {
-        ItemUi.OnClick -= OnItemClicked;
+        ItemContainer.OnClick -= OnItemClicked;
         GameEventBus.ItemBought -= DisableOffer;
     }
 
-    private void OnItemClicked(int id, ItemUi itemUi)
+    private void OnItemClicked(int id, ItemContainer itemContainer)
     {
         if (Handles.UserHaveThisItem(id) == false)
         {
