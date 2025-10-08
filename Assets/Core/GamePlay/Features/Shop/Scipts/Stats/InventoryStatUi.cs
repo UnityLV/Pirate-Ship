@@ -7,12 +7,24 @@ public class InventoryStatUi : MonoBehaviour
 
     public Color activeColor;
     public Color inactiveColor;
+    public Color highlightColor;
 
     public void SetLevel(int level)
     {
         for (int i = 0; i < statsRow.Length; i++)
         {
             statsRow[i].color = i < level ? activeColor : inactiveColor;
+        }
+
+    }
+    
+ 
+    
+    public void AddHighlightLevel(int from,int length)
+    {
+        for (int i = from; i < from + length; i++)
+        {
+            statsRow[i].color = highlightColor;
         }
     }
 }

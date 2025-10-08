@@ -4,8 +4,6 @@ using UnityEngine;
 #pragma warning disable CS8601
 public class ItemBuySystem : MonoBehaviour
 {
-    
-
     private void Awake()
     {
         GameEventBus.ItemBuyAsk += ItemBuyAsk;

@@ -60,30 +60,24 @@ public static class Handles
         return true;
     }
 
-    public static void PurchaseItem(int itemId,int atIndex = -1)
+    public static void PurchaseItem(int itemId, int atIndex = -1)
     {
-        if (UserPurchaseThisItem(itemId))
+        if (UserHaveThisItem(itemId))
         {
-            Debug.LogError($"You attempted to purchase an item you ALREADY purchase");
+            Debug.LogError($"You attempted to purchase an item you ALREADY have");
             return;
         }
 
         if (atIndex == -1)
         {
-            atIndex = Array.IndexOf(userData.Equipped, 0);
+            atIndex = Array.IndexOf(userData.Purchased, 0);
         }
-        
+
         if (userData.Purchased[atIndex] != 0)
         {
             Debug.LogError($"You attempted to purchase an item in position where you ALREADY have item");
-            atIndex = Array.IndexOf(userData.Equipped, 0);
-            if (atIndex == -1)
-            {
-                Debug.LogError($"No free space to purchase an item");
-                return;
-            }
         }
-        
+
         userData.Purchased[atIndex] = itemId;
         GameEventBus.UserDataUpdated?.Invoke();
     }

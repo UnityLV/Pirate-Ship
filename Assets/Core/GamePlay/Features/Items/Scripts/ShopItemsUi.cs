@@ -58,9 +58,9 @@ public class ShopItemsUi : MonoBehaviour
             return ItemUiState.Locked;
         }
 
-        if (userData.Equipped.Contains(item.Id))
+        if (UserHaveThisItem(item.Id))
         {
-            return ItemUiState.Equipped;
+            return ItemUiState.Purchased;
         }
 
         return ItemUiState.Available;

@@ -33,7 +33,7 @@ public class DragElement : MonoBehaviour, IDragHandler, IBeginDragHandler
         }
     }
 
-    public static Action<DragElement> BeginDrag;
+ 
 
     public void OnDrag(PointerEventData eventData)
     {
@@ -45,7 +45,7 @@ public class DragElement : MonoBehaviour, IDragHandler, IBeginDragHandler
         {
             return;
         }
-        BeginDrag?.Invoke(this);
+        GameEventBus.BeginDrag?.Invoke(this);
     }
 
     public int GetDraggedItmId()

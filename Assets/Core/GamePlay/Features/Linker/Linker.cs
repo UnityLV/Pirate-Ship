@@ -38,6 +38,7 @@ public class Linker : MonoBehaviour
     public static PlayerRotation playerRotation;
     public static GameStateMachine gamesStateMachine;
     public static Inventory2System inventory2System;
+    public static InventoryStatsUI inventoryStatsUi;
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;

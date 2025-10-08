@@ -18,21 +18,21 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
     public UnityEvent OnClicked;
     public Image background;
     public int Id;
-
-    public static Action<int, ItemContainer> OnClick;
-
+    public ItemUiState state;
+    
     public void SetData(int id, ItemUiState uiState)
     {
         Id = id;
         name = Id.ToString();
-
+        state = uiState;
+        
         background.raycastTarget = true;
 
         Color color = uiState switch
         {
             ItemUiState.Locked => Color.black,
             ItemUiState.Hidden => Color.clear,
-            ItemUiState.Equipped => Color.clear,
+            ItemUiState.Purchased => Color.clear,
             ItemUiState.Available => Color.white,
             ItemUiState.Unclickable => Color.white,
             _ => Color.magenta
@@ -66,7 +66,7 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
             return;
         }
         Debug.Log("Click");
-        OnClick?.Invoke(Id, this);
+        GameEventBus.OnItemContainerClick?.Invoke(Id, this);
         OnClicked?.Invoke();
     }
     

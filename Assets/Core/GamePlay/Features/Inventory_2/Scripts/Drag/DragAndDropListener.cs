@@ -5,57 +5,33 @@ using UnityEngine.EventSystems;
 using ZLinq;
 
 
-public struct DragEvent
-{
-    public int itemDraggedId;
-    public int indexDraggedOn;
-    public StorageTypes from;
-    public StorageTypes to;
 
-    public DragEvent(int itemDraggedId, int indexDraggedOn, StorageTypes from, StorageTypes to)
-    {
-        this.itemDraggedId = itemDraggedId;
-        this.indexDraggedOn = indexDraggedOn;
-        this.from = from;
-        this.to = to;
-    }
-
-    public override string ToString()
-    {
-        return $"ItemDraggedId {itemDraggedId}, IndexDraggedOn {indexDraggedOn}";
-    }
-}
 
 
 public class DragAndDropListener : MonoBehaviour
 {
-    private StorageTypes from;
-    private int draggedItemId;
-    private int fromStorrageIndex;
+    private DragElement from;
     private Transform dragged;
 
     private Vector3 originalPosition;
     private Transform originalParent;
     public Canvas canvas;
 
-    public event Action<DragEvent> DragFinished;
 
     private void OnEnable()
     {
-        DragElement.BeginDrag += OnBeginDrag;
+        GameEventBus.BeginDrag += OnBeginDrag;
     }
 
     private void OnDisable()
     {
-        DragElement.BeginDrag -= OnBeginDrag;
+        GameEventBus.BeginDrag -= OnBeginDrag;
     }
 
     private void OnBeginDrag(DragElement dragElement)
     {
-        draggedItemId = dragElement.GetDraggedItmId();
-        from = dragElement.group;
+        from = dragElement;
         dragged = dragElement.GetGameObjectToDrag.transform;
-        fromStorrageIndex = dragElement.storageIndex;
         // Сохраняем оригинальную позицию и родителя
         originalPosition = dragged.transform.localPosition;
         originalParent = dragged.transform.parent;
@@ -108,9 +84,9 @@ public class DragAndDropListener : MonoBehaviour
 
 
         // Пытаемся выполнить drop
-        if (shipDropTarget != null && (fromStorrageIndex != shipDropTarget.storageIndex || from != shipDropTarget.group))
+        if (shipDropTarget != null && (from.storageIndex != shipDropTarget.storageIndex || from.group != shipDropTarget.group))
         {
-            DragEvent data = new DragEvent(draggedItemId, shipDropTarget.storageIndex, from, shipDropTarget.group);
+            DragEvent data = new DragEvent( from, shipDropTarget);
 
             DragAndDropLogic.PerformDrag(data);
         }
@@ -118,7 +94,9 @@ public class DragAndDropListener : MonoBehaviour
 
         // Сбрасываем состояние
         dragged = null;
-        draggedItemId = 0;
+        from = null;
+
+        GameEventBus.DragDrop?.Invoke();
     }
 
     private Vector2 GetTouchPosition()

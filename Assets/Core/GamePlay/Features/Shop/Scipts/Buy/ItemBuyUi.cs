@@ -9,23 +9,23 @@ public class ItemBuyUi : MonoBehaviour
 {
     public Button button;
     public TMP_Text aboutItemText;
-   
+
 
     private void Awake()
     {
-        ItemContainer.OnClick += OnItemClicked;
+        GameEventBus.OnItemContainerClick += OnItemClicked;
         GameEventBus.ItemBought += DisableOffer;
     }
 
     private void OnDestroy()
     {
-        ItemContainer.OnClick -= OnItemClicked;
+        GameEventBus.OnItemContainerClick -= OnItemClicked;
         GameEventBus.ItemBought -= DisableOffer;
     }
 
     private void OnItemClicked(int id, ItemContainer itemContainer)
     {
-        if (UserPurchaseThisItem(id) == false)
+        if (UserHaveThisItem(id) == false && itemContainer.state == ItemUiState.Available)
         {
             EnableOffer(id);
         }

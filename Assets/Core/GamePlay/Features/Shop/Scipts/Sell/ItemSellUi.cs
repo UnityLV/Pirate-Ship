@@ -10,20 +10,23 @@ public class ItemSellUi : MonoBehaviour
 {
     public Button button;
     public TMP_Text aboutItemText;
-   
+
 
     private void Awake()
     {
         DisableOffer();
 
-        ItemContainer.OnClick += OnItemClicked;
+        GameEventBus.OnItemContainerClick += OnItemClicked;
         GameEventBus.ItemSold += DisableOffer;
+        GameEventBus.DragDrop += DisableOffer;
     }
 
     private void OnDestroy()
     {
-        ItemContainer.OnClick -= OnItemClicked;
+        GameEventBus.OnItemContainerClick -= OnItemClicked;
         GameEventBus.ItemSold -= DisableOffer;
+        GameEventBus.DragDrop -= DisableOffer;
+
     }
 
     private void OnItemClicked(int id, ItemContainer item)
@@ -50,11 +53,8 @@ public class ItemSellUi : MonoBehaviour
     {
         button.Enable();
         aboutItemText.text = "Sell for " + Handles.CalculateSellPrice(itemId) + " coins";
-        
+
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() =>
-        {
-            GameEventBus.SellOfferAsk?.Invoke(itemId);
-        });
+        button.onClick.AddListener(() => { GameEventBus.SellOfferAsk?.Invoke(itemId); });
     }
 }

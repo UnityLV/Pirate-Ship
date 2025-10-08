@@ -7,7 +7,7 @@ public class PlayerRotation : MonoBehaviour
 {
     private bool faceRight = true;
     private bool prevDir;
-    public event Action changeDirection;
+
 
     private void Start()
     {
@@ -25,7 +25,7 @@ public class PlayerRotation : MonoBehaviour
         player.transform.localScale = new Vector3(faceRight ? 1 : -1, 1, 1);
         if (prevDir != faceRight)
         {
-            changeDirection?.Invoke();
+            GameEventBus.PlayerChangeDirection?.Invoke();
             prevDir = faceRight;
         }
     }

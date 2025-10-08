@@ -792,6 +792,7 @@ MonoBehaviour:
   - {fileID: 154074411372388504}
   activeColor: {r: 0.22327036, g: 1, b: 0.98636675, a: 1}
   inactiveColor: {r: 0.22352943, g: 1, b: 0.98823535, a: 0.31764707}
+  highlightColor: {r: 0.8930817, g: 0.7832633, b: 0.14322995, a: 0.8862745}
 --- !u!1 &7947426661962224372
 GameObject:
   m_ObjectHideFlags: 0

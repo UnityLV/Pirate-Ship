@@ -3,7 +3,7 @@ public enum ItemUiState
 {
     Locked,
     Available,
-    Equipped,
+    Purchased,
     Unclickable,
     Hidden
 }
