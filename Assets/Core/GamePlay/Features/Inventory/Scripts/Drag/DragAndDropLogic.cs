@@ -51,16 +51,17 @@ public static class StorageRegistry
 // КОНТЕЙНЕР СОБЫТИЯ DRAG
 public struct DragEvent
 {
-    private DragElement from;
-    private DragElement to;
-    public int itemDraggedId => from.GetDraggedItmId();
+    public ItemInteraction from;
+    public ItemInteraction to;
+    public int itemDraggedId;
     public int targetIndex => to.storageIndex;
     public StorageTypes fromType => from.group;
     public StorageTypes toType => to.group;
-    public DragEvent(DragElement from, DragElement to)
+    public DragEvent(ItemInteraction from, ItemInteraction to)
     {
         this.from = from;
         this.to = to;
+        itemDraggedId = FindItem(from.group, from.storageIndex);
     }
 }
 
@@ -93,5 +94,6 @@ public class DragAndDropLogic
         toStorage.PlaceItem(draggedId, data.targetIndex);
         // Если предмет был вытеснен — кладём его обратно в source (swap)
         if (theirId != 0) fromStorage.PlaceItem(theirId, fromIndex);
+
     }
 }

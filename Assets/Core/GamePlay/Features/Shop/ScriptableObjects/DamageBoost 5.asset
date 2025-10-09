@@ -16,6 +16,7 @@ MonoBehaviour:
   UnlockLevel: 4
   Price: 125
   Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
+  Icon: {fileID: -6338980238608909537, guid: af1fa19660c825b41936ed65b113c47b, type: 3}
   Stats:
   - Value: 5
     Type: 0

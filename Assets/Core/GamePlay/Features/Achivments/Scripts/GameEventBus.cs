@@ -15,12 +15,12 @@ public static class GameEventBus
     public static Action<int> ItemBuyAsk;
     public static Action<int> ItemBought;
     
-    public static Action<int> SelectedEquippedItem;//item index
     public static Action<int> SellOfferAsk;
     public static Action ItemSold;
     
-    public static Action<DragElement> BeginDrag;
-    public static Action<int, ItemContainer> OnItemContainerClick;//id
+    public static Action<ItemInteraction> BeginDrag;
+    public static Action<int, StorageTypes> OnItemClick;//id
+    public static Action OnItemClickUp;//id
     public static Action PlayerChangeDirection;
     public static Action DragDrop;
 }

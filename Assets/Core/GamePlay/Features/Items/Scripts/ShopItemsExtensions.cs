@@ -9,11 +9,11 @@ public static class ShopItemsExtensions
         return itemsContainer.childCount > 0;
     }
 
-    public static IEnumerable<ItemContainer> Items(this Transform itemsContainer)
+    public static IEnumerable<ItemVisualizer> Items(this Transform itemsContainer)
     {
         foreach (Transform child in itemsContainer)
         {
-            yield return child.GetComponent<ItemContainer>();
+            yield return child.GetComponent<ItemVisualizer>();
         }
     }
 }

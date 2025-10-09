@@ -739,7 +739,7 @@ GameObject:
   - component: {fileID: 4166067073718180536}
   - component: {fileID: 2736220657333051918}
   - component: {fileID: -3931020928918136562}
-  - component: {fileID: -2945120537924331871}
+  - component: {fileID: -2876457211683916704}
   m_Layer: 0
   m_Name: Module_MoveSpeed
   m_TagString: Untagged
@@ -812,18 +812,18 @@ MonoBehaviour:
   - {r: 0.19215688, g: 0.13725491, b: 0.13725491, a: 1}
   - {r: 1, g: 1, b: 1, a: 1}
   - {r: 0.19215688, g: 0.13725491, b: 0.13725491, a: 1}
---- !u!210 &-2945120537924331871
-SortingGroup:
+--- !u!114 &-2876457211683916704
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4976219862948830266}
   m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 9999
-  m_SortAtRoot: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4aeceb9312b1f4e9732c1c1cfdf25b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AddSortingGroupMaxLevelOnDrag
 --- !u!1 &5917661974424772195
 GameObject:
   m_ObjectHideFlags: 0

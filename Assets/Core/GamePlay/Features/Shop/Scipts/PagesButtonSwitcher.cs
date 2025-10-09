@@ -20,6 +20,14 @@ public class PagesButtonSwitcher : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        foreach (var p in pages)
+        {
+            p.PageObject.SetActive(p ==  pages[0]);
+        }
+    }
+
     [Serializable]
     public class Page
     {

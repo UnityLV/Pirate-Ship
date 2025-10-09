@@ -7,7 +7,7 @@ public class UserData
 {
     public int[] Equipped;
     public int[] Purchased;
-    public static int BossProgressionLevel;
+    public int BossProgressionLevel;
     public static int MaxEquippedItems = 5;
 
     public int coins;
@@ -15,5 +15,5 @@ public class UserData
  
 
     public static int coinsAllTime;
-    public static int startingGold = 200;
+    public static int startingGold = coinsAllTime / 10;
 }

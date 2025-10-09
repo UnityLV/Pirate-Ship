@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6695493858366051804}
   - component: {fileID: 2979273004548840096}
+  - component: {fileID: 967438814284739733}
   m_Layer: 0
   m_Name: Slots
   m_TagString: Untagged
@@ -137,6 +138,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 384f6ad6d00d4f8080452bb108eda61f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slots
+--- !u!114 &967438814284739733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251969205838261184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e20057fc0cf4d1399dc11d6bc50d894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldDragElementProvider
 --- !u!1 &342667212814627796
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,7 +177,7 @@ Transform:
   m_GameObject: {fileID: 342667212814627796}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.369, y: 0.35399997, z: 0}
+  m_LocalPosition: {x: -0.36899996, y: 0.354, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -246,7 +259,7 @@ Transform:
   m_GameObject: {fileID: 726268110691265552}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.15399998, y: 0.35399994, z: 0}
+  m_LocalPosition: {x: 0.15399998, y: 0.35399997, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -714,6 +727,7 @@ MonoBehaviour:
   group: 0
   storageIndex: 1
   childrenOf: {fileID: 4704720407834131516}
+  specific: {fileID: 0}
 --- !u!1 &4943315575745891860
 GameObject:
   m_ObjectHideFlags: 0
@@ -813,7 +827,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8437214902225127671}
-  - component: {fileID: 7900879802206296425}
   m_Layer: 0
   m_Name: ShipView
   m_TagString: Untagged
@@ -831,25 +844,13 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.326, y: -1.99, z: 0}
-  m_LocalScale: {x: 150, y: 150, z: 150}
+  m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 682651928011857880}
   - {fileID: 6695493858366051804}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!210 &7900879802206296425
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5025907450206167831}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 9999
-  m_SortAtRoot: 0
 --- !u!1 &5855611197133632698
 GameObject:
   m_ObjectHideFlags: 0
@@ -1136,6 +1137,7 @@ MonoBehaviour:
   group: 0
   storageIndex: 0
   childrenOf: {fileID: 7338528654477429311}
+  specific: {fileID: 0}
 --- !u!1 &7967540013702917997
 GameObject:
   m_ObjectHideFlags: 0
@@ -1282,7 +1284,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -107753888331883198, guid: ccd5e4ff11a957c468b7417f9a925c46, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1348,7 +1351,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -2945120537924331871, guid: ca5688afd8932a44fabccdc79e6022e2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1414,7 +1418,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -6566186191180583246, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

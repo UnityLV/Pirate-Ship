@@ -8,20 +8,23 @@ public class SelectedItemStatsVisualizer : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEventBus.SelectedEquippedItem += SelectedEquippedItem;
-        GameEventBus.OnItemContainerClick += OnItemClicked;
+        GameEventBus.OnItemClick += OnItemClicked;
         GameEventBus.DragDrop += ClearLastSelected;
     }
 
     private void OnDisable()
     {
-        GameEventBus.SelectedEquippedItem -= SelectedEquippedItem;
-        GameEventBus.OnItemContainerClick -= OnItemClicked;
+        GameEventBus.OnItemClick -= OnItemClicked;
         GameEventBus.DragDrop -= ClearLastSelected;
     }
 
-    private void OnItemClicked(int id, ItemContainer arg2)
+    private void OnItemClicked(int id, StorageTypes arg2)
     {
+        if (arg2 == StorageTypes.Equipped)
+        {
+            SelectedEquippedItem(id);
+            return;
+        }
         if (lastContainer == id)
         {
             lastContainer = -1;
@@ -35,14 +38,8 @@ public class SelectedItemStatsVisualizer : MonoBehaviour
         ShowAdditionalStatsFromThisItem(id);
     }
 
-    private void SelectedEquippedItem(int index)
+    private void SelectedEquippedItem(int itemId)
     {
-        int itemId = userData.Equipped[index];
-
-        if (itemId == 0)
-        {
-            return;
-        }
 
         if (lastEquipped == itemId)
         {

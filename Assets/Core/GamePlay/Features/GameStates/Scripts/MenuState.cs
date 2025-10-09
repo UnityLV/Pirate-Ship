@@ -21,6 +21,9 @@ public class MenuState : StateBase<string>
         playerHealthUi.Disable();
         menuButton.GetComponentInChildren<TMP_Text>().text = "Back to Game";
         settingsButton.Enable();
+        playerFocus.Focus(true);
+        shipDragElementProvider.EnableDrag();
+
     }
 
 
@@ -39,6 +42,10 @@ public class MenuState : StateBase<string>
         menuButton.GetComponentInChildren<TMP_Text>().text = "Menu";
         settingsButton.Disable();
         settings.Disable();
+        playerFocus.Focus(false);
+        shipDragElementProvider.DisableDrag();
+
+
     }
 
  

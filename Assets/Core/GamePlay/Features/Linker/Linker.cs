@@ -35,10 +35,10 @@ public class Linker : MonoBehaviour
     public static CameraShake cameraShake;
     
     public static CanonLevelsSystem canonLevelSystem;
-    public static PlayerRotation playerRotation;
     public static GameStateMachine gamesStateMachine;
-    public static InventorySystem inventorySystem;
     public static InventoryStatsUI inventoryStatsUi;
+    public static PlayerFocus playerFocus;
+    public static WorldDragElementProvider shipDragElementProvider;
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;

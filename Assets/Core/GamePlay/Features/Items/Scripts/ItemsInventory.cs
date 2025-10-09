@@ -12,6 +12,7 @@ public class ItemsInventory : ScriptableObject
     
     public Item this[int id] => GetItemById(id);
 
+
     public Item GetItemById(int id)
     {
         //lazy init

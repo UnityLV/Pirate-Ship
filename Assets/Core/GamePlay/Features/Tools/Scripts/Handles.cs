@@ -102,6 +102,17 @@ public static class Handles
         GameEventBus.UserMoneyUpdated?.Invoke();
     }
 
+    public static int FindItem(StorageTypes storage, int index)
+    {
+        return storage switch
+        {
+            StorageTypes.Equipped => userData.Equipped[index],
+            StorageTypes.Purchased => userData.Purchased[index],
+            StorageTypes.Shop => itemsInventory.Items[index].Id,
+            _ => 0,
+        };
+    }
+
     public static bool UserHaveThisItem(int itemId)
     {
         return UserEquipThisItem(itemId) || UserPurchaseThisItem(itemId);
@@ -131,7 +142,14 @@ public static class Handles
 
     public static bool UserCanByThisItem(int id)
     {
-        return CalculatePrice(id) < userData.coins;
+        return CalculatePrice(id) < userData.coins && ItemUnlocked(id);
+    }
+
+    public static bool ItemUnlocked(int itemId)
+    {
+        Item item = itemsInventory.GetItemById(itemId);
+
+        return Linker.userData.BossProgressionLevel >= item.UnlockLevel;
     }
 
     public static int CalculatePrice(int itemId)

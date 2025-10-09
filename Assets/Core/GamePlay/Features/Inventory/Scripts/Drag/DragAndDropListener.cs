@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 using ZLinq;
 
 
@@ -10,7 +12,7 @@ using ZLinq;
 
 public class DragAndDropListener : MonoBehaviour
 {
-    private DragElement from;
+    private ItemInteraction from;
     private Transform dragged;
 
     private Vector3 originalPosition;
@@ -28,10 +30,10 @@ public class DragAndDropListener : MonoBehaviour
         GameEventBus.BeginDrag -= OnBeginDrag;
     }
 
-    private void OnBeginDrag(DragElement dragElement)
+    private void OnBeginDrag(ItemInteraction itemInteraction)
     {
-        from = dragElement;
-        dragged = dragElement.GetGameObjectToDrag.transform;
+        from = itemInteraction;
+        dragged = itemInteraction.GetGameObjectToDrag.transform;
         // Сохраняем оригинальную позицию и родителя
         originalPosition = dragged.transform.localPosition;
         originalParent = dragged.transform.parent;
@@ -40,6 +42,12 @@ public class DragAndDropListener : MonoBehaviour
         dragged.transform.SetParent(canvas.transform, true);
         dragged.transform.SetAsLastSibling(); // Рисуем поверх всего
         dragged.transform.localScale *= 1.3f;
+
+        if (dragged.TryGetComponent(out AddSortingGroupMaxLevelOnDrag _))
+        {
+            SortingGroup g = dragged.AddComponent<SortingGroup>();
+            g.sortingOrder = 32767;
+        }
     }
 
 
@@ -69,10 +77,10 @@ public class DragAndDropListener : MonoBehaviour
         List<RaycastResult> results = new List<RaycastResult>();
         EventSystem.current.RaycastAll(eventData, results);
 
-        DragElement shipDropTarget = null;
+        ItemInteraction shipDropTarget = null;
         foreach (var result in results)
         {
-            shipDropTarget = result.gameObject.GetComponent<DragElement>();
+            shipDropTarget = result.gameObject.GetComponent<ItemInteraction>();
             if (shipDropTarget != null && shipDropTarget.gameObject != dragged.gameObject)
                 break;
         }
@@ -81,7 +89,14 @@ public class DragAndDropListener : MonoBehaviour
         dragged.transform.SetParent(originalParent, true);
         dragged.transform.localPosition = originalPosition;
         dragged.transform.localScale = Vector3.one;
-
+        if (dragged.TryGetComponent(out AddSortingGroupMaxLevelOnDrag _))
+        {
+            SortingGroup g = dragged.GetComponent<SortingGroup>();
+            if (g != null)
+            {
+                Destroy(g);
+            }
+        }
 
         // Пытаемся выполнить drop
         if (shipDropTarget != null && (from.storageIndex != shipDropTarget.storageIndex || from.group != shipDropTarget.group))

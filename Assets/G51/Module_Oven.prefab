@@ -305,7 +305,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8510819845706981975}
   - component: {fileID: -3908763614468041715}
-  - component: {fileID: -107753888331883198}
+  - component: {fileID: -8306986281233624346}
   m_Layer: 0
   m_Name: Module_Oven
   m_TagString: Untagged
@@ -348,18 +348,18 @@ MonoBehaviour:
   - {r: 0.1764706, g: 0.13333334, b: 0.13333334, a: 1}
   - {r: 1, g: 1, b: 1, a: 1}
   - {r: 0.1764706, g: 0.13333334, b: 0.13333334, a: 1}
---- !u!210 &-107753888331883198
-SortingGroup:
+--- !u!114 &-8306986281233624346
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3633843119624951658}
   m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 9999
-  m_SortAtRoot: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4aeceb9312b1f4e9732c1c1cfdf25b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AddSortingGroupMaxLevelOnDrag
 --- !u!1 &3647954856163386358
 GameObject:
   m_ObjectHideFlags: 0

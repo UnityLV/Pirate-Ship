@@ -11,7 +11,7 @@ public class ItemBuySystem : MonoBehaviour
 
     private void ItemBuyAsk(int id)
     {
-        if (EnoughMoney(id) == false)
+        if (UserCanByThisItem(id) == false)
         {
             ShowFuckYouPopUp(id);
             return;
@@ -38,11 +38,7 @@ public class ItemBuySystem : MonoBehaviour
         PurchaseItem(id);
         GameEventBus.ItemBought?.Invoke(id);
     }
-
-    private bool EnoughMoney(int id)
-    {
-        return UserCanByThisItem(id);
-    }
+    
 
     private bool HasSlots()
     {

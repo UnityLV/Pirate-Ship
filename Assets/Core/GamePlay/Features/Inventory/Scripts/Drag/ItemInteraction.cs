@@ -1,0 +1,74 @@
+﻿using System;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public enum StorageTypes
+{
+    Equipped,
+    Purchased,
+    Shop,
+}
+
+public class ItemInteraction : MonoBehaviour, IDragHandler, IBeginDragHandler, IPointerClickHandler,IPointerUpHandler
+{
+    public StorageTypes group;
+    public int storageIndex;
+    public GameObject childrenOf;
+    public GameObject specific;
+    public bool dragEnabled = true;
+    
+    public GameObject GetGameObjectToDrag
+    {
+        get
+        {
+            if (specific != null)
+            {
+                return specific;
+            }
+
+            if (childrenOf != null)
+            {
+                if (childrenOf.transform.childCount == 0)
+                {
+                    return null;
+                }
+
+                return childrenOf.transform.GetChild(0).gameObject;
+            }
+
+            return null;
+        }
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        if (GetGameObjectToDrag == null)
+        {
+            return;
+        }
+
+        if (dragEnabled == false)
+        {
+            return;
+        }
+
+        GameEventBus.BeginDrag?.Invoke(this);
+    }
+    
+    
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        GameEventBus.OnItemClick?.Invoke(FindItem(group, storageIndex), group);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        GameEventBus.OnItemClickUp?.Invoke();
+    }
+}

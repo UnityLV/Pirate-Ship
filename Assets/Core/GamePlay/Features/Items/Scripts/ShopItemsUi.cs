@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class ShopItemsUi : MonoBehaviour
 {
-    public ItemContainer itemPrefab;
+    public ItemVisualizer itemPrefab;
 
     private void OnEnable()
     {
@@ -34,26 +34,30 @@ public class ShopItemsUi : MonoBehaviour
         SetDataInItems(Items, userData, transform.Items());
     }
 
-    private void SetDataInItems(Item[] Items, UserData userData, IEnumerable<ItemContainer> items)
+    private void SetDataInItems(Item[] Items, UserData userData, IEnumerable<ItemVisualizer> items)
     {
         foreach ((var data, var ui) in Items.Zip(items, (itemData, itemUI) => (itemData, itemUI)))
         {
-            ui.SetData(data.Id, ChooseItemState(data, userData),false);
+            ItemUiState itemState = ChooseItemState(data);
+            ui.Visualize(data.Id, itemState);
         }
     }
 
-    private void CreateItemUiForEveryInventoryItem(Item[] Items, ItemContainer prefab,
+    private void CreateItemUiForEveryInventoryItem(Item[] Items, ItemVisualizer prefab,
         Transform parent)
     {
         for (var i = 0; i < Items.Length; i++)
         {
-            Instantiate(prefab, parent);
+            var item = Instantiate(prefab, parent);
+            item.GetComponent<ItemInteraction>().dragEnabled = false;
+            item.GetComponent<ItemInteraction>().storageIndex = i;
+            item.GetComponent<ItemInteraction>().group = StorageTypes.Shop;
         }
     }
 
-    private ItemUiState ChooseItemState(Item item, UserData userData)
+    private ItemUiState ChooseItemState(Item item)
     {
-        if (UserData.BossProgressionLevel < item.UnlockLevel)
+        if (ItemUnlocked(item.Id) == false)
         {
             return ItemUiState.Locked;
         }

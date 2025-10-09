@@ -1,7 +1,19 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEngine;
 
 public static class MonoBehaviourExtensions
 {
+
+    public static T GetOrAddComponent<T>(this MonoBehaviour mono) where T : Component
+    {
+        if (mono.TryGetComponent(out T component))
+        {
+            return component;
+        }
+
+        return mono.AddComponent<T>();
+    }
+    
     public static string GetChildPath(this MonoBehaviour parent, Component child)
     {
         Transform parentTransform = parent.transform;

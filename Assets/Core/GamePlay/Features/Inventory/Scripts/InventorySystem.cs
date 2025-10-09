@@ -18,7 +18,7 @@ public class InventorySystem : MonoBehaviour
     public PurchasedItemsUi purchasedItemsUi;
     public InventoryStatsUI statsUI;
 
-    public Slots slots;
+    public SlotsUi slotsUi;
 
     private void OnEnable()
     {
@@ -34,7 +34,7 @@ public class InventorySystem : MonoBehaviour
     [Button]
     public void Draw()
     {
-        slots.DrawModules(userData.Equipped);
+        slotsUi.DrawModules(userData.Equipped);
         statsUI.DrawStats();
         purchasedItemsUi.ShowItems();
     }

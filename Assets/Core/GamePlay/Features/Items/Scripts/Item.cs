@@ -8,6 +8,7 @@ public class Item : ScriptableObject
     [SerializeField] public int UnlockLevel;
     [SerializeField] public int Price;
     [SerializeField] public ItemView Prefab;
+    [SerializeField] public Sprite Icon;
     [SerializeField] public Stat[] Stats;
 
     private void OnValidate()

@@ -16,20 +16,23 @@ public class ItemSellUi : MonoBehaviour
     {
         DisableOffer();
 
-        GameEventBus.OnItemContainerClick += OnItemClicked;
+        GameEventBus.OnItemClick += OnItemClicked;
         GameEventBus.ItemSold += DisableOffer;
         GameEventBus.DragDrop += DisableOffer;
+        GameEventBus.BeginDrag += DisableOffer;
     }
 
     private void OnDestroy()
     {
-        GameEventBus.OnItemContainerClick -= OnItemClicked;
+        GameEventBus.OnItemClick -= OnItemClicked;
         GameEventBus.ItemSold -= DisableOffer;
         GameEventBus.DragDrop -= DisableOffer;
+        GameEventBus.BeginDrag -= DisableOffer;
+
 
     }
 
-    private void OnItemClicked(int id, ItemContainer item)
+    private void OnItemClicked(int id, StorageTypes item)
     {
         // try to show ui of sell offer
         if (UserHaveThisItem(id))
@@ -42,6 +45,10 @@ public class ItemSellUi : MonoBehaviour
         }
     }
 
+    private void DisableOffer(ItemInteraction _)
+    {
+        DisableOffer();
+    }
 
     private void DisableOffer()
     {

@@ -170,8 +170,12 @@ MonoBehaviour:
   bulletsOffcetAngle: 0
   spawnOffset: 0.2
   ignoreVisibility: 1
+  rotationSpeed: 0
   secondsBeforeAttackAnimationTrigger: 0
   animationTrigger:
+    m_PersistentCalls:
+      m_Calls: []
+  onShoot:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &8996068246539856157
@@ -234,8 +238,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43f66d5731394014a5fc22572075d3c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  healthLeftPercentStages:
-  - 0.5
   health: {fileID: 1318010228338268893}
   shooting: {fileID: 600849573741025907}
 --- !u!1 &8430229540923923353
