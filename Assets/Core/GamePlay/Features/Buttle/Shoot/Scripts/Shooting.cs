@@ -20,6 +20,7 @@ public class Shooting : MonoBehaviour
 
     public float secondsBeforeAttackAnimationTrigger;
     public UnityEvent animationTrigger;
+    public UnityEvent onShoot;
     private bool animationTriggered;
 
     private void Awake()
@@ -89,6 +90,7 @@ public class Shooting : MonoBehaviour
                 nextAngle += bulletsSeparateAngle;
             }
         }
+        onShoot.Invoke();
     }
 
     private void ShootWithAngle(Vector3 direction, float angle)

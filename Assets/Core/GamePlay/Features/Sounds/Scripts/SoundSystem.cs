@@ -1,4 +1,7 @@
+using System;
+using Ami.Extension;
 using Sirenix.OdinInspector;
+using UnityEngine;
 
 
 //выстрелы энеми
@@ -22,13 +25,15 @@ using Sirenix.OdinInspector;
 //стейты боссов
 //
 
-
 public class SoundSystem : SerializedMonoBehaviour
 {
+    public Poolable sourcePrefab;
     public SoundConfig coifig;
 
-    public void PlaySound(Sound soundType)
+    public void Play(Sound soundType, Vector2 position)
     {
+        var soundSource = sourcePrefab.GetFromPool(position);
+        // soundSource.GetComponentCached<AudioSource>().resource = coifig[soundType].
     }
 }
 
@@ -49,13 +54,13 @@ public enum Sound
     ShopPurchase,
     ShopSell,
     ShopItemSelect,
-    
+
     GameCountdown,
     GameStart,
-    
+
     MainMenu,
     TransitionClose,
     TransitionOpen,
-    
+
     CoinPickup,
 }

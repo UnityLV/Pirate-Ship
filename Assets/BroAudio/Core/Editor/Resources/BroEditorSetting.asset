@@ -22,8 +22,8 @@ MonoBehaviour:
   LastEditAudioAsset: 
   DirectReferenceDecision: 0
   AddressableDecision: 0
-  EditTheNewClipAfterSaveAs: 1
-  PingTheNewClipAfterSaveAs: 1
+  EditTheNewClipAfterSaveAs: 0
+  PingTheNewClipAfterSaveAs: 0
   HasSetupWizardAutoLaunched: 1
   VirtualTrackCount: 4
   AudioTypeSettings:

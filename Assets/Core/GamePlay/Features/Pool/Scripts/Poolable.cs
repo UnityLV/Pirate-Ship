@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Core.GamePlay.Features.Tools.Scripts;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -8,10 +9,17 @@ public class Poolable : MonoBehaviour
 {
     public event Action<Poolable> returnMe;
     private readonly List<Component> cachedComponents = new(5);
+    public int version;//we need this
 
     private void OnDisable()
     {
         returnMe?.Invoke(this);
+        version++;
+    }
+
+    public void ReturnToPool()
+    {
+        this.Disable();
     }
 
     /// <summary>
