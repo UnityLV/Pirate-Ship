@@ -305,7 +305,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8510819845706981975}
   - component: {fileID: -3908763614468041715}
-  - component: {fileID: 9021903871342038746}
+  - component: {fileID: -107753888331883198}
   m_Layer: 0
   m_Name: Module_Oven
   m_TagString: Untagged
@@ -348,7 +348,7 @@ MonoBehaviour:
   - {r: 0.1764706, g: 0.13333334, b: 0.13333334, a: 1}
   - {r: 1, g: 1, b: 1, a: 1}
   - {r: 0.1764706, g: 0.13333334, b: 0.13333334, a: 1}
---- !u!210 &9021903871342038746
+--- !u!210 &-107753888331883198
 SortingGroup:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

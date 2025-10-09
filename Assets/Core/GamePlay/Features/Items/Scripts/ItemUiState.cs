@@ -4,6 +4,6 @@ public enum ItemUiState
     Locked,
     Available,
     Purchased,
-    Unclickable,
+    UnClickable,
     Hidden
 }

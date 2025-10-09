@@ -24,7 +24,7 @@ public class PlayerSizeAnimation : MonoBehaviour
 
         Vector3 scaleBefore = player.transform.localScale;
         current = DOTween.Sequence();
-        current.Append(player.DOScale(scaleBefore * 1.3f , 0.2f));
+        current.Append(player.DOScale(scaleBefore * 1.2f , 0.2f));
         current.Append(player.DOScale(scaleBefore, 0.2f));
         current.OnComplete(() => current = null);
     }

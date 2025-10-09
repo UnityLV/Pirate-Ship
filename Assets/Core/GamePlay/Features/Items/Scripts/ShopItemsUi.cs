@@ -38,7 +38,7 @@ public class ShopItemsUi : MonoBehaviour
     {
         foreach ((var data, var ui) in Items.Zip(items, (itemData, itemUI) => (itemData, itemUI)))
         {
-            ui.SetData(data.Id, ChooseItemState(data, userData));
+            ui.SetData(data.Id, ChooseItemState(data, userData),false);
         }
     }
 

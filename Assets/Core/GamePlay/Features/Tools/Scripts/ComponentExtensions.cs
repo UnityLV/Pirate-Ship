@@ -23,5 +23,33 @@ public static class ComponentExtensions
         c.gameObject.SetActive(true);
     }
     
+    public static void EnableParent(this MonoBehaviour c)
+    {
+        if (c == null)
+        {
+            return;     
+        }
+        
+        if (c.transform.parent == null)
+        {
+            return;     
+        }
+        c.transform.gameObject.SetActive(true);
+    }
+    
+    public static void DisableParent(this MonoBehaviour c)
+    {
+        if (c == null)
+        {
+            return;     
+        }
+        
+        if (c.transform.parent == null)
+        {
+            return;     
+        }
+        c.transform.gameObject.SetActive(false);
+    }
+    
 
 }

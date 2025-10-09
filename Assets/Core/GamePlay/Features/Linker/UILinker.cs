@@ -21,6 +21,8 @@ public class UILinker : MonoBehaviour
     [SerializeField] private BossStatesSliderMarks _bossStatesSlider;
     [SerializeField] private GoldChestNavigationUI _goldChestNavigation;
     [SerializeField] private Image _screenRed;
+    [SerializeField] private Button _settingsButton;
+    [SerializeField] private RectTransform _settings;
     
     
     public static RectTransform inGameMenu;
@@ -38,6 +40,8 @@ public class UILinker : MonoBehaviour
     public static BossStatesSliderMarks bossStatesSlider;
     public static GoldChestNavigationUI goldChestNavigation;
     public static Image redScreen;
+    public static Button settingsButton;
+    public static RectTransform settings;
 
     private void Awake()
     {
@@ -56,5 +60,7 @@ public class UILinker : MonoBehaviour
         bossStatesSlider = _bossStatesSlider;
         goldChestNavigation = _goldChestNavigation;
         redScreen = _screenRed;
+        settingsButton = _settingsButton;
+        settings = _settings;
     }
 }

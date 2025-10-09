@@ -9,7 +9,7 @@ public class SceneLoader : MonoBehaviour
     public const string GameplaySceneName = "GamePlay";
 
     private const string TransitionSceneName = "Transition";
-
+    private static bool active = false;
     public void TransitionToSceneComponent(string sceneName)
     {
         SceneLoader.TransitionToScene(sceneName);
@@ -37,13 +37,17 @@ public class SceneLoader : MonoBehaviour
     // Call this method to start the scene transition
     private void StartTransition(string sceneName)
     {
+        if (active)
+        {
+            return;
+        }
         StartCoroutine(LoadScene(sceneName));
     }
 
     private IEnumerator LoadScene(string sceneName)
     {
-        string fromScene = SceneManager.GetActiveScene().name;
-
+        active = true;
+        Scene fromScene = SceneManager.GetActiveScene();
         // 1. Additively load the Transition scene
         // This will bring up your loading screen or transition animation
         yield return SceneManager.LoadSceneAsync(TransitionSceneName, LoadSceneMode.Additive);
@@ -53,8 +57,13 @@ public class SceneLoader : MonoBehaviour
         LoadingSceneGatesCloseAnimation.This.Play();
         // 2. Wait for a short moment
         // This gives the transition scene time to initialize
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSecondsRealtime(0.5f);
 
+        //disable all object on scene before they will be destroyed
+        foreach (GameObject obj in fromScene.GetRootGameObjects())
+        {
+            obj.SetActive(false);
+        }
         // 3. Unload the current Lobby scene
         // It's important to do this after the transition scene is loaded
         yield return SceneManager.UnloadSceneAsync(fromScene);
@@ -81,7 +90,7 @@ public class SceneLoader : MonoBehaviour
         //wait min time if scene loaded to fast
         if (Time.time - timeStartedAnimation < minLoadingTime)
         {
-            yield return new WaitForSeconds(minLoadingTime - (Time.time - timeStartedAnimation));
+            yield return new WaitForSecondsRealtime(minLoadingTime - (Time.time - timeStartedAnimation));
         }
 
         // 8. The scene is loaded, now allow it to become active
@@ -94,12 +103,13 @@ public class SceneLoader : MonoBehaviour
         LoadingSceneGatesOpenAnimation.This.Play();
 
         // 10. Wait for 1 second to allow any transition animations to finish
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSecondsRealtime(1f);
 
         // 11. Finally, unload the Transition scene
         yield return SceneManager.UnloadSceneAsync(TransitionSceneName);
 
         Debug.Log($"Scene transition complete: {fromScene} -> {sceneName}");
         Destroy(gameObject);
+        active = false;
     }
 }

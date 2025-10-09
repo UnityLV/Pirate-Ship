@@ -17,7 +17,7 @@ public class EquippedItemsUi : MonoBehaviour
             int id = userData.Equipped[i];
             if (id == 0)
             {
-                ItemsUi[i].SetData(0, ItemUiState.Hidden);
+                ItemsUi[i].SetData(0, ItemUiState.Available);
                 continue;
             }
 
@@ -27,7 +27,7 @@ public class EquippedItemsUi : MonoBehaviour
 
         for (int i = userData.Equipped.Length; i < ItemsUi.Length; i++)
         {
-            ItemsUi[i].SetData(0, ItemUiState.Hidden);
+            ItemsUi[i].SetData(0, ItemUiState.Available);
         }
     }
 }

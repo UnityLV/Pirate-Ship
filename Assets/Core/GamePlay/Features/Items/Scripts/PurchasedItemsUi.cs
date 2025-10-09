@@ -21,7 +21,7 @@ public class PurchasedItemsUi : MonoBehaviour
             int id = userData.Purchased[i];
             if (id == 0)
             {
-                ItemsUi[i].SetData(0, ItemUiState.Hidden);
+                ItemsUi[i].SetData(0, ItemUiState.Available);
                 continue;
             }
 

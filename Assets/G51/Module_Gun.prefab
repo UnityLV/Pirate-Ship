@@ -495,7 +495,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2910891627622728068}
   - component: {fileID: 8866025557356297436}
-  - component: {fileID: 7675499157337576021}
+  - component: {fileID: -6566186191180583246}
   m_Layer: 0
   m_Name: Module_Gun
   m_TagString: Untagged
@@ -543,7 +543,7 @@ MonoBehaviour:
   - {r: 0.1764706, g: 0.13333334, b: 0.13333334, a: 1}
   - {r: 0.8037735, g: 0.8037735, b: 0.8037735, a: 1}
   - {r: 0.1764706, g: 0.13333334, b: 0.13333334, a: 1}
---- !u!210 &7675499157337576021
+--- !u!210 &-6566186191180583246
 SortingGroup:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

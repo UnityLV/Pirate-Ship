@@ -20,13 +20,21 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
     public int Id;
     public ItemUiState state;
     
-    public void SetData(int id, ItemUiState uiState)
+    public void SetData(int id, ItemUiState uiState,bool dragEnabled = true)
     {
         Id = id;
         name = Id.ToString();
         state = uiState;
-        
-        background.raycastTarget = true;
+
+        background.raycastTarget = uiState switch
+        {
+            ItemUiState.Locked => false,
+            ItemUiState.Available => true,
+            ItemUiState.Purchased => false,
+            ItemUiState.UnClickable => false,
+            ItemUiState.Hidden => false,
+            _ => throw new ArgumentOutOfRangeException(nameof(uiState), uiState, null)
+        };
 
         Color color = uiState switch
         {
@@ -34,7 +42,7 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
             ItemUiState.Hidden => Color.clear,
             ItemUiState.Purchased => Color.clear,
             ItemUiState.Available => Color.white,
-            ItemUiState.Unclickable => Color.white,
+            ItemUiState.UnClickable => Color.white,
             _ => Color.magenta
         };
         RemoveOldItem();
@@ -45,6 +53,8 @@ public class ItemContainer : MonoBehaviour, IPointerClickHandler
             var instance = Instantiate(prefab, itemPrent);
             instance.SetColor(color);
         }
+
+        GetComponent<DragElement>().enabled = dragEnabled;
     }
 
     private void RemoveOldItem()

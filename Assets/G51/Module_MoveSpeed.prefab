@@ -739,7 +739,7 @@ GameObject:
   - component: {fileID: 4166067073718180536}
   - component: {fileID: 2736220657333051918}
   - component: {fileID: -3931020928918136562}
-  - component: {fileID: 5523542718395187026}
+  - component: {fileID: -2945120537924331871}
   m_Layer: 0
   m_Name: Module_MoveSpeed
   m_TagString: Untagged
@@ -812,7 +812,7 @@ MonoBehaviour:
   - {r: 0.19215688, g: 0.13725491, b: 0.13725491, a: 1}
   - {r: 1, g: 1, b: 1, a: 1}
   - {r: 0.19215688, g: 0.13725491, b: 0.13725491, a: 1}
---- !u!210 &5523542718395187026
+--- !u!210 &-2945120537924331871
 SortingGroup:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -39,7 +39,7 @@ public class LoadingSceneGatesOpenAnimation : MonoBehaviour
             return;
         }
 
-        t += Time.deltaTime / duration;
+        t += Time.unscaledDeltaTime  / duration;
 
         // Получаем значение из кривой анимации
         float curveValue = speedCurve.Evaluate(t);
