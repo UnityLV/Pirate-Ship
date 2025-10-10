@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-public class CanonLevelsSystem : MonoBehaviour
+public class PlayerCanonLevelsSystem : MonoBehaviour
 {
     public GameObject[] levels;
 

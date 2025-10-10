@@ -26,7 +26,7 @@ public class UILinker : MonoBehaviour
     
     
     public static RectTransform inGameMenu;
-    public static RectTransform fadeScreen;
+    public static RectTransform screenFade;
     public static RectTransform guideScreen;
     public static RectTransform joystickRect;
     public static RectTransform countdownScreen;
@@ -46,7 +46,7 @@ public class UILinker : MonoBehaviour
     private void Awake()
     {
         inGameMenu = _inGameMenu;
-        fadeScreen = _fadeScreen;
+        screenFade = _fadeScreen;
         guideScreen = _guideScreen;
         joystickRect = _joystick;
         countdownScreen = _countdownScreen;

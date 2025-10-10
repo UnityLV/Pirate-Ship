@@ -8,7 +8,9 @@ public class UserData
     public int[] Equipped;
     public int[] Purchased;
     public int BossProgressionLevel;
-    public static int MaxEquippedItems = 5;
+    public int ShipLevel = 1;
+    public const int ShipMaxLevel = 5;
+    public static int MaxEquippedItems = 2;
 
     public int coins;
     public static int hightScore;

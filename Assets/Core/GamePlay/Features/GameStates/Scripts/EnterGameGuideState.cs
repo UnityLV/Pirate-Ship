@@ -13,7 +13,7 @@ internal class EnterGameGuideState : StateBase<string>
     {
         Debug.Log("EnterGameGuideState OnEnter");
 
-        fadeScreen.Enable();
+        screenFade.Enable();
         guideScreen.Enable();
         inGameMenu.Disable();
         Time.timeScale = 0;
@@ -24,9 +24,9 @@ internal class EnterGameGuideState : StateBase<string>
     {
         Debug.Log("EnterGameGuideState OnExit");
 
-        if (fadeScreen != null)
+        if (screenFade != null)
         {
-            fadeScreen.Disable();
+            screenFade.Disable();
         }
         if (guideScreen != null)
         {
