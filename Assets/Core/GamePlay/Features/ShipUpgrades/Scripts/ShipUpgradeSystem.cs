@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+//upgrade ship from Items stats
 public class ShipUpgradeSystem : MonoBehaviour
 {
     private readonly Dictionary<StatType, IUpgradeApplier> appliers = new()
@@ -75,7 +76,7 @@ public class DamageUpgradeApplier : IUpgradeApplier
     public void Apply(int level)
     {
         //GiveDamageOnTrigger.playerDamageIncrement = (level - 1) * 2;
-        canonLevelSystem.SetLevel(level);
+        playerCanonLevelSystem.SetLevel(level);
     }
 }
 

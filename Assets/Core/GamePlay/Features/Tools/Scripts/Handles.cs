@@ -213,4 +213,22 @@ public static class Handles
             component.enabled = true;
         }
     }
+
+    public static int GetShipUpgradeCost()
+    {
+        return userData.ShipLevel switch
+        {
+            0 => 0,
+            1 => 100,
+            2 => 500,
+            3 => 1000,
+            4 => 2000,
+            5 => 999999,
+        };
+    }
+
+    public static bool UserCanByShipUpgrade()
+    {
+        return GetShipUpgradeCost() < userData.coins;
+    }
 }

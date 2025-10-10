@@ -34,7 +34,7 @@ public class Linker : MonoBehaviour
     public static GoldChestSpawnSystem goldChestSpawn;
     public static CameraShake cameraShake;
     
-    public static CanonLevelsSystem canonLevelSystem;
+    public static PlayerCanonLevelsSystem playerCanonLevelSystem;
     public static GameStateMachine gamesStateMachine;
     public static InventoryStatsUI inventoryStatsUi;
     public static PlayerFocus playerFocus;

@@ -23,4 +23,6 @@ public static class GameEventBus
     public static Action OnItemClickUp;//id
     public static Action PlayerChangeDirection;
     public static Action DragDrop;
+    public static Action ShipUpgradeAsk;
+    public static Action ShipUpgraded;
 }
