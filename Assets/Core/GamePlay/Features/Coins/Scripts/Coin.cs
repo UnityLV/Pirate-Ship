@@ -1,7 +1,9 @@
-﻿using UnityEngine;
+﻿using Ami.BroAudio;
+using UnityEngine;
 
 public class Coin : MonoBehaviour
 {
+    public SoundID coinPickupSound;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -9,11 +11,12 @@ public class Coin : MonoBehaviour
         {
             return;
         }
-        
+
         AddUserMoney(cost);
         gameObject.SetActive(false);
+        BroAudio.Play(coinPickupSound, transform.position);
     }
 
-    [HideInInspector] public int cost;//set when dropped
+    [HideInInspector] public int cost; //set when dropped
     [HideInInspector] public Vector3 magnetLinesStickForce;
 }

@@ -23,7 +23,6 @@ namespace Ami.BroAudio
         [SerializeField] PlaybackGroup _overrideGroup = null;
         [SerializeField] PositionMode _positionMode = default;
         [SerializeField] float _delay = 0f;
-
         public IAudioPlayer CurrentPlayer { get; private set; }
 
         ///<inheritdoc cref="IAudioPlayer.IsPlaying()"/>

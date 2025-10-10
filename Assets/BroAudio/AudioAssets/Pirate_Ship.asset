@@ -18,17 +18,17 @@ MonoBehaviour:
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 865ea11df1cc5b0409ab851ccdce14ee, type: 3}
-      Volume: 1
+    - AudioClip: {fileID: 8300000, guid: 4bf43f5cdb3c6c445aa55b61d33956b9, type: 3}
+      Volume: 0.46726382
       Delay: 0
       StartPosition: 0
-      EndPosition: 0
+      EndPosition: 10.938
       FadeIn: 0
-      FadeOut: 0
+      FadeOut: 3.09
       Weight: 0
     <MasterVolume>k__BackingField: 1
     <Loop>k__BackingField: 0
-    <SeamlessLoop>k__BackingField: 0
+    <SeamlessLoop>k__BackingField: 1
     <TransitionTime>k__BackingField: 0
     <SpatialSetting>k__BackingField: {fileID: 0}
     <Priority>k__BackingField: 128
@@ -36,49 +36,49 @@ MonoBehaviour:
     <PitchRandomRange>k__BackingField: 0
     <VolumeRandomRange>k__BackingField: 0
     <RandomFlags>k__BackingField: 0
-    SeamlessTransitionType: 0
+    SeamlessTransitionType: 1
     TransitionTempo:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
   - <Name>k__BackingField: EnemyShoot
-    <ID>k__BackingField: 268435459
-    MulticlipsPlayMode: 2
+    <ID>k__BackingField: 1073741824
+    MulticlipsPlayMode: 3
     _group: {fileID: 0}
     Clips:
     - AudioClip: {fileID: 8300000, guid: c3ad6ada1fd74de47abef98ad6b7f69e, type: 3}
       Volume: 1
       Delay: 0
-      StartPosition: 0
-      EndPosition: 0
+      StartPosition: 0.033
+      EndPosition: 0.033
       FadeIn: 0
-      FadeOut: 0
+      FadeOut: 0.383
       Weight: 0
     - AudioClip: {fileID: 8300000, guid: 67c961cf9899f224fb790fd657076b8a, type: 3}
       Volume: 1
       Delay: 0
-      StartPosition: 0
-      EndPosition: 0
+      StartPosition: 0.017
+      EndPosition: 0.129
       FadeIn: 0
-      FadeOut: 0
+      FadeOut: 0.56
       Weight: 0
     <MasterVolume>k__BackingField: 1
     <Loop>k__BackingField: 0
     <SeamlessLoop>k__BackingField: 0
     <TransitionTime>k__BackingField: 0
-    <SpatialSetting>k__BackingField: {fileID: 0}
+    <SpatialSetting>k__BackingField: {fileID: 11400000, guid: 7de170ad9a6d967409849badc0988389, type: 2}
     <Priority>k__BackingField: 128
-    <Pitch>k__BackingField: 1
-    <PitchRandomRange>k__BackingField: 0
+    <Pitch>k__BackingField: 1.01165
+    <PitchRandomRange>k__BackingField: 0.1347
     <VolumeRandomRange>k__BackingField: 0
-    <RandomFlags>k__BackingField: 0
+    <RandomFlags>k__BackingField: 1
     SeamlessTransitionType: 0
     TransitionTempo:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
   - <Name>k__BackingField: PlayerHit
-    <ID>k__BackingField: 268435460
+    <ID>k__BackingField: 1073741825
     MulticlipsPlayMode: 2
     _group: {fileID: 0}
     Clips:
@@ -517,45 +517,57 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: CoinPickup
-    <ID>k__BackingField: 268435476
+  - <Name>k__BackingField: CoinPickupSilver
+    <ID>k__BackingField: 805306370
     MulticlipsPlayMode: 3
     _group: {fileID: 0}
     Clips:
     - AudioClip: {fileID: 8300000, guid: a496b4e0d52477d49bf195d92b6d5f4d, type: 3}
       Volume: 1
       Delay: 0
-      StartPosition: 0
-      EndPosition: 0
+      StartPosition: 0.014
+      EndPosition: 0.604
       FadeIn: 0
       FadeOut: 0
       Weight: 0
     - AudioClip: {fileID: 8300000, guid: b7b32dd678a3c654e8c8ede6b7676481, type: 3}
-      Volume: 1
+      Volume: 0.49913037
       Delay: 0
-      StartPosition: 0
-      EndPosition: 0
+      StartPosition: 0.02
+      EndPosition: 0.67
       FadeIn: 0
       FadeOut: 0
       Weight: 0
     - AudioClip: {fileID: 8300000, guid: 4f1415faf217a4147b8e44e79a2d814e, type: 3}
-      Volume: 1
+      Volume: 0.49913037
       Delay: 0
-      StartPosition: 0
-      EndPosition: 0
+      StartPosition: 0.011
+      EndPosition: 0.668
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 57ff9589a3e28c04d915a62508b5d3b6, type: 3}
-      Volume: 1
-      Delay: 0
-      StartPosition: 0
-      EndPosition: 0
-      FadeIn: 0
-      FadeOut: 0
-      Weight: 0
+    <MasterVolume>k__BackingField: 1
+    <Loop>k__BackingField: 0
+    <SeamlessLoop>k__BackingField: 0
+    <TransitionTime>k__BackingField: 0
+    <SpatialSetting>k__BackingField: {fileID: 0}
+    <Priority>k__BackingField: 128
+    <Pitch>k__BackingField: 1
+    <PitchRandomRange>k__BackingField: 0
+    <VolumeRandomRange>k__BackingField: 0
+    <RandomFlags>k__BackingField: 0
+    SeamlessTransitionType: 0
+    TransitionTempo:
+      BPM: 0
+      Beats: 0
+    SnapToFullVolume: 0
+  - <Name>k__BackingField: CoinPickupGold
+    <ID>k__BackingField: 805306371
+    MulticlipsPlayMode: 3
+    _group: {fileID: 0}
+    Clips:
     - AudioClip: {fileID: 8300000, guid: 207fc3636133d4c4f872f86ff2e32e82, type: 3}
-      Volume: 1
+      Volume: 0.406376
       Delay: 0
       StartPosition: 0
       EndPosition: 0
@@ -563,7 +575,7 @@ MonoBehaviour:
       FadeOut: 0
       Weight: 0
     - AudioClip: {fileID: 8300000, guid: 72d83f39705ee4143975998b4ed7435e, type: 3}
-      Volume: 1
+      Volume: 0.47902298
       Delay: 0
       StartPosition: 0
       EndPosition: 0
@@ -571,7 +583,7 @@ MonoBehaviour:
       FadeOut: 0
       Weight: 0
     - AudioClip: {fileID: 8300000, guid: 3f5b088f768ce4a44adc9ec08508a2de, type: 3}
-      Volume: 1
+      Volume: 0.406376
       Delay: 0
       StartPosition: 0
       EndPosition: 0

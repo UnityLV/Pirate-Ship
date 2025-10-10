@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1964155544866292346}
   - component: {fileID: 913670812367281883}
   - component: {fileID: 7243385945498803009}
+  - component: {fileID: 4843127051323758251}
   m_Layer: 9
   m_Name: Enemy Ball
   m_TagString: Untagged
@@ -170,6 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Poolable
+  version: 0
 --- !u!114 &7243385945498803009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,3 +187,21 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 16375
+--- !u!114 &4843127051323758251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3647132141435588971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6b0215cc28d4b12807ce028e90bcf58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnEnableSound
+  _sound:
+    ID: 1073741824
+    _sourceAsset: {fileID: 11400000, guid: a5d26c48067c1e94a855e35f4de6e0a7, type: 2}
+    <DebugObject>k__BackingField: {fileID: 3647132141435588971}
+  overrideGroup: {fileID: 11400000, guid: 4cd67b2252167d849a66d88c71a804f3, type: 2}
+  asBGM: 0

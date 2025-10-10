@@ -48,6 +48,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ff896226924746af855e5a31319937, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coinPickupSound:
+    ID: 805306370
+    _sourceAsset: {fileID: 11400000, guid: a5d26c48067c1e94a855e35f4de6e0a7, type: 2}
+    <DebugObject>k__BackingField: {fileID: 4747904451209173056}
   cost: 0
   magnetLinesStickForce: {x: 0, y: 0, z: 0}
 --- !u!58 &6446257313793011491
@@ -183,3 +187,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Poolable
+  version: 0
