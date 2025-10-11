@@ -19,12 +19,12 @@ MonoBehaviour:
   SeamlessFadeInEase: 8
   SeamlessFadeOutEase: 11
   AudioFilterSlope: 1
-  UpdateMode: 0
+  UpdateMode: 1
   DefaultAudioPlayerPoolSize: 5
   PitchSetting: 1
-  AlwaysPlayMusicAsBGM: 1
+  AlwaysPlayMusicAsBGM: 0
   DefaultBGMTransition: 4
-  DefaultBGMTransitionTime: 2
+  DefaultBGMTransitionTime: 0.5
   DefaultChainedPlayModeLoop: 2
   DefaultChainedPlayModeTransitionTime: 0.1
   GlobalPlaybackGroup: {fileID: 11400000, guid: 4cd67b2252167d849a66d88c71a804f3, type: 2}

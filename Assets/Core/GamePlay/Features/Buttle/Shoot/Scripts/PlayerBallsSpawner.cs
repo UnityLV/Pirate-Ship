@@ -1,39 +1,13 @@
-﻿
-using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PlayerBallsSpawner : MonoBehaviour
 {
     public Poolable prefab;
-
     public static float BulletSpeed = 25;
-    
-    
 
-    // private void OnValidate()
-    // {
-    //     string[] guids = AssetDatabase.FindAssets(gameObject.name.Substring(0, 20));
-    //     foreach (Poolable prefab in guids.Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<Poolable>))
-    //     {
-    //         if (prefab.gameObject.name.StartsWith(gameObject.name.Substring(0,10)))
-    //         {
-    //             this.prefab = prefab;
-    //         }
-    //     }
-    // }
-
-    private void OnDrawGizmos()
-    {
-        if (prefab != null)
-        {
-            gameObject.name = $"{prefab.name,-20} x= {transform.localPosition.x,-5} y= {transform.localPosition.y}" ; 
-        }
-    }
-
-    private void Awake()
-    {
-        //preheat pool
-    }
+    [Header("Duga values")] public float minArcFactor = 0.1f; // плоская дуга (вверх/вниз)
+    public float maxArcFactor = 0.7f; // высокая дуга (сбоку)
+    public float arcHeightFactor;
 
     private void OnEnable()
     {
@@ -42,14 +16,25 @@ public class PlayerBallsSpawner : MonoBehaviour
 
     private void OnDisable()
     {
-        playerShootingSystem?.Forget(this);
+        playerShootingSystem.Forget(this);
     }
 
-    public void Spawn()
+    public void Spawn(Vector2 targetPos, float toTargetDistance)
     {
-        Vector2 toEnemyDirection = transform.right;
-        BallMovement bullet = prefab.GetFromPool(
-            transform.position + (Vector3)(toEnemyDirection.normalized)).GetComponentCached<BallMovement>();
-        bullet.direction = toEnemyDirection.normalized * BulletSpeed;
+        targetPos += (Vector2)transform.TransformVector(transform.localPosition);
+
+        Vector2 start = transform.position;
+        Vector2 dir = (targetPos - start).normalized;
+
+        // SIDE Factor — чем ближе к горизонтали, тем выше дуга
+        float sideFactor = Mathf.Abs(dir.x);
+
+        // Итоговая высота дуги для этого выстрела
+        arcHeightFactor = Mathf.Lerp(minArcFactor, maxArcFactor, sideFactor);
+
+        float arcHeight = Mathf.Max(toTargetDistance, 1f) * arcHeightFactor;
+
+        var bullet = prefab.GetFromPool(start).GetComponent<BallMovement>();
+        bullet.Launch(start, targetPos, arcHeight, BulletSpeed);
     }
 }

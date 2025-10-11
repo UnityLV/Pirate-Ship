@@ -3,9 +3,12 @@ using UnityEngine;
 public class ModuleGunView : MonoBehaviour
 {
     public Transform rotatableTransform;
-
-    public void LookAt(Vector3 pos)
+    public Vector3 lastPos;
+    public void LookAt(Vector3 direction)
     {
-        rotatableTransform.up = pos ;
+        lastPos = direction;
+        // гарантируем что направление — это вектор, а не цель
+        rotatableTransform.up = direction.normalized;
     }
+
 }

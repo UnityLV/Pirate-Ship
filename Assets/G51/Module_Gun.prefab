@@ -496,6 +496,7 @@ GameObject:
   - component: {fileID: 2910891627622728068}
   - component: {fileID: 8866025557356297436}
   - component: {fileID: -2814993876900604501}
+  - component: {fileID: 3872675361295976040}
   m_Layer: 0
   m_Name: Module_Gun
   m_TagString: Untagged
@@ -555,6 +556,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4aeceb9312b1f4e9732c1c1cfdf25b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddSortingGroupMaxLevelOnDrag
+--- !u!114 &3872675361295976040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7788711799650989241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c686bbe89a8b3d4384af80ecf2d197f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModuleGunView
+  rotatableTransform: {fileID: 2531185589376193592}
 --- !u!1 &8448895790673011466
 GameObject:
   m_ObjectHideFlags: 0
