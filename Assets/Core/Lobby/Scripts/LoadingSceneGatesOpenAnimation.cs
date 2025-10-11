@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector;
+﻿using Ami.BroAudio;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -30,6 +31,7 @@ public class LoadingSceneGatesOpenAnimation : MonoBehaviour
     public void Play()
     {
         t = 0;
+        BroAudio.Play(1073741834);
     }
 
     private void Update()

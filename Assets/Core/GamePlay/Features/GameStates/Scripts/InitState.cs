@@ -20,6 +20,6 @@ public class InitState : StateBase<string>
     public override void OnExit()
     {
         Debug.Log("InitState OnExit");
-        GameEventBus.OnEnterGameplay?.Invoke();
+        Event.EnterGameplay?.Invoke();
     }
 }

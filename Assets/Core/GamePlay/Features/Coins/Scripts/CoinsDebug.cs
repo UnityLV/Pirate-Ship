@@ -4,7 +4,7 @@ using Random = UnityEngine.Random;
 
 public class CoinsDebug : MonoBehaviour
 {
-    public Coin coinPrefab;
+    public CoinDropOnDeath coinDropOnDeath;
     public float spawnInterval = 2f;
     public float distance = 10;
     private float timer;
@@ -29,8 +29,9 @@ public class CoinsDebug : MonoBehaviour
 
     private void SpawnCoin()
     {
-        Vector2 spawnPoint = (Vector2)transform.position + ( edge ? Random.insideUnitCircle.normalized * distance : Random.insideUnitCircle * distance);
-        Instantiate(coinPrefab, spawnPoint, Quaternion.identity);
+        Vector2 spawnPoint = ( edge ? Random.insideUnitCircle.normalized * distance : Random.insideUnitCircle * distance);
+        transform.position = spawnPoint;
+        coinDropOnDeath.Drop();
     }
 
     private void OnDrawGizmosSelected()

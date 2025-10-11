@@ -16,18 +16,18 @@ public class ItemSellUi : MonoBehaviour
     {
         DisableOffer();
 
-        GameEventBus.OnItemClick += OnItemClicked;
-        GameEventBus.ItemSold += DisableOffer;
-        GameEventBus.DragDrop += DisableOffer;
-        GameEventBus.BeginDrag += DisableOffer;
+        Event.OnItemClick += OnItemClicked;
+        Event.ItemSold += DisableOffer;
+        Event.DragDrop += DisableOffer;
+        Event.BeginDrag += DisableOffer;
     }
 
     private void OnDestroy()
     {
-        GameEventBus.OnItemClick -= OnItemClicked;
-        GameEventBus.ItemSold -= DisableOffer;
-        GameEventBus.DragDrop -= DisableOffer;
-        GameEventBus.BeginDrag -= DisableOffer;
+        Event.OnItemClick -= OnItemClicked;
+        Event.ItemSold -= DisableOffer;
+        Event.DragDrop -= DisableOffer;
+        Event.BeginDrag -= DisableOffer;
 
 
     }
@@ -62,6 +62,6 @@ public class ItemSellUi : MonoBehaviour
         aboutItemText.text = "Sell for " + Handles.CalculateSellPrice(itemId) + " coins";
 
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => { GameEventBus.SellOfferAsk?.Invoke(itemId); });
+        button.onClick.AddListener(() => { Event.SellOfferAsk?.Invoke(itemId); });
     }
 }

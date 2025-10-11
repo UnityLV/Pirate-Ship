@@ -1,12 +1,16 @@
 ﻿using System;
 
-public static class GameEventBus
+public static class Event
 {
-    public static Action OnEnterGameplay;
-    public static Action OnEverySecond;
-    public static Action<int> OnBossButtleStarted; // boss index
-    public static Action<int> OnBossKilled; // boss index
-    public static Action<int> OnPlayerDamageTaken; // amount
+    public static Action EnterGameplay;
+    public static Action EverySecond;
+    
+    public static Action BossArriving;
+    public static Action BossStageChanges;
+    public static Action<int> BossBattleStarted; // boss index
+    public static Action<int> BossKilled; // boss index
+    
+    public static Action<int> PlayerDamageTaken; // amount
     public static Action EnemyKilled;
 
     public static Action UserDataUpdated;
@@ -25,4 +29,7 @@ public static class GameEventBus
     public static Action DragDrop;
     public static Action ShipUpgradeAsk;
     public static Action ShipUpgraded;
+    public static Action ExitedGuide;
+    public static Action ExitingMenu;
+    public static Action EnteringMenu;
 }

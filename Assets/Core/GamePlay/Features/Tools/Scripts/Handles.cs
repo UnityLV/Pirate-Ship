@@ -17,7 +17,7 @@ public static class Handles
         }
 
         userData.Equipped[indexOf] = 0;
-        GameEventBus.UserDataUpdated?.Invoke();
+        Event.UserDataUpdated?.Invoke();
         return true;
     }
 
@@ -43,7 +43,7 @@ public static class Handles
 
 
         userData.Equipped[atIndex] = itemId;
-        GameEventBus.UserDataUpdated?.Invoke();
+        Event.UserDataUpdated?.Invoke();
     }
 
     public static bool UnPurchaseItem(int itemId)
@@ -56,7 +56,7 @@ public static class Handles
         }
 
         userData.Purchased[indexOf] = 0;
-        GameEventBus.UserDataUpdated?.Invoke();
+        Event.UserDataUpdated?.Invoke();
         return true;
     }
 
@@ -79,7 +79,7 @@ public static class Handles
         }
 
         userData.Purchased[atIndex] = itemId;
-        GameEventBus.UserDataUpdated?.Invoke();
+        Event.UserDataUpdated?.Invoke();
     }
 
     public static void ConsumeUserMoney(int amount)
@@ -92,14 +92,14 @@ public static class Handles
 
         if (amount > 0)
         {
-            GameEventBus.UserMoneyUpdated?.Invoke();
+            Event.UserMoneyUpdated?.Invoke();
         }
     }
 
     public static void AddUserMoney(int amount)
     {
         userData.coins += amount;
-        GameEventBus.UserMoneyUpdated?.Invoke();
+        Event.UserMoneyUpdated?.Invoke();
     }
 
     public static int FindItem(StorageTypes storage, int index)

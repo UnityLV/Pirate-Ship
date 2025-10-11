@@ -11,7 +11,7 @@ public class PlayerHealth : Health
         if (value)
         {
             BroAudio.Play(playerDamage);
-            GameEventBus.OnPlayerDamageTaken?.Invoke(damage);
+            Event.PlayerDamageTaken?.Invoke(damage);
         }
 
         return value;

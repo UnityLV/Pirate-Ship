@@ -9,22 +9,22 @@ public class BossStatesSliderMarks : MonoBehaviour
 
     public void TryEnableMarks(Boss boss)
     {
-        Stages stages = boss.GetComponentInChildren<Stages>();
-        if (stages == null)
+        BossStages bossStages = boss.GetComponentInChildren<BossStages>();
+        if (bossStages == null)
         {
             this.Disable();
             return;
         }
         this.Enable();
         float size = marks[0].transform.parent.GetComponent<RectTransform>().rect.height;
-        for (int i = 0; i < stages.healthLeftPercentStages.Length; i++)
+        for (int i = 0; i < bossStages.healthLeftPercentStages.Length; i++)
         {
-            float normalizePos = stages.healthLeftPercentStages[i];
+            float normalizePos = bossStages.healthLeftPercentStages[i];
             marks[i].transform.localPosition = new Vector3(0, (size * normalizePos) - (size * 0.5f), 0);
             marks[i].Enable();
         }
 
-        for (int i = stages.healthLeftPercentStages.Length; i < marks.Length; i++)
+        for (int i = bossStages.healthLeftPercentStages.Length; i < marks.Length; i++)
         {
             marks[i].Disable();
         }

@@ -4,12 +4,12 @@ public class ShipUpgradeLevelsSystem : MonoBehaviour
 {
     private void OnEnable()
     {
-        GameEventBus.ShipUpgradeAsk += OnShipUpgradeAsk;
+        Event.ShipUpgradeAsk += OnShipUpgradeAsk;
     }
 
     private void OnDisable()
     {
-        GameEventBus.ShipUpgradeAsk -= OnShipUpgradeAsk;
+        Event.ShipUpgradeAsk -= OnShipUpgradeAsk;
     }
 
     private void OnShipUpgradeAsk()
@@ -27,7 +27,7 @@ public class ShipUpgradeLevelsSystem : MonoBehaviour
     {
         ConsumeUserMoney(GetShipUpgradeCost());
         userData.ShipLevel++;
-        GameEventBus.UserDataUpdated?.Invoke();
-        GameEventBus.ShipUpgraded?.Invoke();
+        Event.UserDataUpdated?.Invoke();
+        Event.ShipUpgraded?.Invoke();
     }
 }

@@ -1,4 +1,6 @@
-﻿using Core.GamePlay.Features.Tools.Scripts;
+﻿using Ami.BroAudio;
+using Ami.BroAudio.Runtime;
+using Core.GamePlay.Features.Tools.Scripts;
 using TMPro;
 using UnityEngine;
 using UnityHFSM;
@@ -23,7 +25,8 @@ public class MenuState : StateBase<string>
         settingsButton.Enable();
         playerFocus.Focus(true);
         shipDragElementProvider.EnableDrag();
-
+        
+        Event.EnteringMenu?.Invoke();
     }
 
 
@@ -44,7 +47,8 @@ public class MenuState : StateBase<string>
         settings.Disable();
         playerFocus.Focus(false);
         shipDragElementProvider.DisableDrag();
-
+        
+        Event.ExitingMenu?.Invoke();
 
     }
 

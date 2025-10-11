@@ -10,7 +10,6 @@ public class UserData
     public int BossProgressionLevel;
     public int ShipLevel = 1;
     public const int ShipMaxLevel = 5;
-    public static int MaxEquippedItems = 2;
 
     public int coins;
     public static int hightScore;

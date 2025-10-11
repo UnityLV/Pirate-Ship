@@ -11,12 +11,12 @@ public class ShopItemsUi : MonoBehaviour
     private void OnEnable()
     {
         ShowItems(itemsInventory, userData);
-        GameEventBus.ItemBought += OnItemBought;
+        Event.ItemBought += OnItemBought;
     }
 
     private void OnDisable()
     {
-        GameEventBus.ItemBought -= OnItemBought;
+        Event.ItemBought -= OnItemBought;
     }
 
     private void OnItemBought(int id)

@@ -5,13 +5,14 @@ public class OnDisableSound : MonoBehaviour
 {
     [SerializeField] private SoundID _sound;
     public bool _asBGM = false;
- 
 
-   private void OnDisable()
+
+    private void OnDisable()
     {
         if (_asBGM)
         {
-            BroAudio.Play(_sound).AsBGM();
+            BroAudio.Play(_sound).AsBGM().SetTransition(Transition.CrossFade, 0.1f);
+            
         }
         else
         {

@@ -34,6 +34,7 @@ internal class EnterGameGuideState : StateBase<string>
         }
         
         Showed = true;
+        Event.ExitedGuide?.Invoke();
     }
     
     /// <summary>

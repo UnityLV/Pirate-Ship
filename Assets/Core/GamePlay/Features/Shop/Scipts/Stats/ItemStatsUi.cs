@@ -9,16 +9,16 @@ public class ItemStatsUi : MonoBehaviour
     private void OnEnable()
     {
         ClearAllTexts();
-        GameEventBus.OnItemClick += OnItemClick;
-        GameEventBus.ItemBought += OnItemBought;
-        GameEventBus.ItemSold += OnItemSold;
+        Event.OnItemClick += OnItemClick;
+        Event.ItemBought += OnItemBought;
+        Event.ItemSold += OnItemSold;
     }
 
     private void OnDisable()
     {
-        GameEventBus.OnItemClick -= OnItemClick;
-        GameEventBus.ItemBought -= OnItemBought;
-        GameEventBus.ItemSold -= OnItemSold;
+        Event.OnItemClick -= OnItemClick;
+        Event.ItemBought -= OnItemBought;
+        Event.ItemSold -= OnItemSold;
     }
 
     private void OnItemClick(int itemId, StorageTypes arg2)

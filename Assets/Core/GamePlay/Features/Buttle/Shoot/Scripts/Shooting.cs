@@ -36,6 +36,11 @@ public class Shooting : MonoBehaviour
             return;
         }
 
+        if (player.gameObject.activeSelf == false)
+        {
+            return;
+        }
+
         fireCooldown -= Time.deltaTime * FireRate;
 
         if (fireCooldown / FireRate < secondsBeforeAttackAnimationTrigger && animationTriggered == false)
@@ -53,7 +58,7 @@ public class Shooting : MonoBehaviour
             }
 
             Shoot();
-            fireCooldown = 1;
+            fireCooldown = Random.Range(0.9f, 1.1f);
             animationTriggered = false;
         }
 

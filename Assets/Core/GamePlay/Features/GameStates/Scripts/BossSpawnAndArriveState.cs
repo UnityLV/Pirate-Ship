@@ -1,4 +1,5 @@
-﻿using Core.GamePlay.Features.Tools.Scripts;
+﻿using Ami.BroAudio;
+using Core.GamePlay.Features.Tools.Scripts;
 using DG.Tweening;
 using UnityEngine;
 using UnityHFSM;
@@ -25,6 +26,9 @@ public class BossSpawnAndArriveState : StateBase<string>
             .SetEase(Ease.Linear);
 
         joystick.Enable();
+        
+        Event.BossArriving?.Invoke();
+
     }
 
     private Boss CreateBossInPassiveState()

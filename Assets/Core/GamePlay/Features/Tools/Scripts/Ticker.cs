@@ -16,6 +16,6 @@ public class Ticker : MonoBehaviour
 
     private void RaiseEverySecond()
     {
-        GameEventBus.OnEverySecond?.Invoke();
+        Event.EverySecond?.Invoke();
     }
 }

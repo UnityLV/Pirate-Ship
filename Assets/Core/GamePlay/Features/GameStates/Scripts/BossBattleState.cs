@@ -1,4 +1,5 @@
-﻿using Core.GamePlay.Features.Tools.Scripts;
+﻿using Ami.BroAudio;
+using Core.GamePlay.Features.Tools.Scripts;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityHFSM;
@@ -28,7 +29,7 @@ public class BossBattleState : StateBase<string>
             bossStatesSlider.TryEnableMarks(boss);
         }
         
-        GameEventBus.OnBossButtleStarted?.Invoke(bossSpawner.LastSpawnedBossId);
+        Event.BossBattleStarted?.Invoke(bossSpawner.LastSpawnedBossId);
     }
 
   

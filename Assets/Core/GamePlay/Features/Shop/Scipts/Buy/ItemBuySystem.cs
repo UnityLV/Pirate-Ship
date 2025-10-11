@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using Ami.BroAudio;
 using UnityEngine;
 
 #pragma warning disable CS8601
@@ -6,7 +8,7 @@ public class ItemBuySystem : MonoBehaviour
 {
     private void Awake()
     {
-        GameEventBus.ItemBuyAsk += ItemBuyAsk;
+        Event.ItemBuyAsk += ItemBuyAsk;
     }
 
     private void ItemBuyAsk(int id)
@@ -36,17 +38,17 @@ public class ItemBuySystem : MonoBehaviour
     {
         ConsumeUserMoney(CalculatePrice(id));
         PurchaseItem(id);
-        GameEventBus.ItemBought?.Invoke(id);
+        Event.ItemBought?.Invoke(id);
     }
     
 
     private bool HasSlots()
     {
-        return UserData.MaxEquippedItems > userData.Equipped.Length;
+        return userData.Purchased.Any(p => p == 0);
     }
 
     private void OnDestroy()
     {
-        GameEventBus.ItemBuyAsk -= ItemBuyAsk;
+        Event.ItemBuyAsk -= ItemBuyAsk;
     }
 }

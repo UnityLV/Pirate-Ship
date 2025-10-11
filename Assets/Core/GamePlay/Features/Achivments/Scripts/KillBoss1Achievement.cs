@@ -10,12 +10,12 @@ public class KillBoss1Achievement : AchievementDefinition
     {
         IsIncremental = false;
         Target = 1;
-        GameEventBus.OnBossKilled += OnBossKilled;
+        Event.BossKilled += OnBossKilled;
     }
 
     protected override void Unsubscribe()
     {
-        GameEventBus.OnBossKilled -= OnBossKilled;
+        Event.BossKilled -= OnBossKilled;
     }
 
     private void OnBossKilled(int bossIndex)

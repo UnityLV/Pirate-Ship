@@ -2,7 +2,7 @@
 using DG.Tweening;
 using TMPro;
 
-public class Boss1Stages : Stages
+public class Boss1Stages : BossStages
 {
     public Shooting shooting;
 
@@ -25,7 +25,7 @@ public class Boss1Stages : Stages
 
         if (index == 1)
         {
-            shooting.FireRate = 4;
+            shooting.FireRate = 3;
             shooting.extraBulletsCount = 7;
             shooting.bulletsSeparateAngle = 45;
             shooting.rotationSpeed = 45;

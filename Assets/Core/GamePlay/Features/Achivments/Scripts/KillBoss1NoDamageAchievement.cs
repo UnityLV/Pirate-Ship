@@ -8,16 +8,16 @@ public class KillBoss1NoDamageAchievement : AchievementDefinition
     {
         IsIncremental = false;
         Target = 1;
-        GameEventBus.OnBossButtleStarted += OnLevelStarted;
-        GameEventBus.OnPlayerDamageTaken += OnDamageTaken;
-        GameEventBus.OnBossKilled += OnBossKilled;
+        Event.BossBattleStarted += OnLevelStarted;
+        Event.PlayerDamageTaken += OnDamageTaken;
+        Event.BossKilled += OnBossKilled;
     }
 
     protected override void Unsubscribe()
     {
-        GameEventBus.OnBossButtleStarted -= OnLevelStarted;
-        GameEventBus.OnPlayerDamageTaken -= OnDamageTaken;
-        GameEventBus.OnBossKilled -= OnBossKilled;
+        Event.BossBattleStarted -= OnLevelStarted;
+        Event.PlayerDamageTaken -= OnDamageTaken;
+        Event.BossKilled -= OnBossKilled;
     }
 
     private void OnLevelStarted(int levelId)

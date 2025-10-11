@@ -13,14 +13,14 @@ public class ShipUpgradeLevelsUi : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEventBus.ShipUpgraded += Display;
+        Event.ShipUpgraded += Display;
         upgradeButton.onClick.AddListener(OnUpgradeClick);
 
     }
 
     private void OnDisable()
     {
-        GameEventBus.ShipUpgraded -= Display;
+        Event.ShipUpgraded -= Display;
         upgradeButton.onClick.RemoveListener(OnUpgradeClick);
     }
 
@@ -49,7 +49,7 @@ public class ShipUpgradeLevelsUi : MonoBehaviour
 
     private void OnUpgradeClick()
     {
-        GameEventBus.ShipUpgradeAsk?.Invoke();
+        Event.ShipUpgradeAsk?.Invoke();
     }
 
     private void ShowMaxLevelOnUpgradeButton()

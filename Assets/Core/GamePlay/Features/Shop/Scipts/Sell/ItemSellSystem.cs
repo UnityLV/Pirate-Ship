@@ -8,12 +8,12 @@ public class ItemSellSystem : MonoBehaviour
 
     private void Awake()
     {
-        GameEventBus.SellOfferAsk += AskForSell;
+        Event.SellOfferAsk += AskForSell;
     }
 
     private void OnDestroy()
     {
-        GameEventBus.SellOfferAsk -= AskForSell;
+        Event.SellOfferAsk -= AskForSell;
     }
 
     private void AskForSell(int itemId)
@@ -36,8 +36,8 @@ public class ItemSellSystem : MonoBehaviour
         if (UnPurchaseItem(id))
         {
             AddUserMoney(CalculateSellPrice(id));
-            GameEventBus.UserDataUpdated?.Invoke();
-            GameEventBus.ItemSold?.Invoke();
+            Event.UserDataUpdated?.Invoke();
+            Event.ItemSold?.Invoke();
         }
     }
 }

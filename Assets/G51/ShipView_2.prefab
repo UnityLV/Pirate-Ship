@@ -814,7 +814,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DragElement
   group: 0
-  storageIndex: 1
+  storageIndex: 2
   childrenOf: {fileID: 3078689204732590447}
   specific: {fileID: 0}
   dragEnabled: 1

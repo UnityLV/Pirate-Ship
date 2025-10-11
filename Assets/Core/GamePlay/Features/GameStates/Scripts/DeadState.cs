@@ -6,7 +6,7 @@ using UnityHFSM;
 
 public class DeadState : StateBase<string>
 {
-    private const float deadAnimationTime = 3;
+    private const float deadAnimationTime = 5;
     private const float deadOrtoSizeScaler = 1.5f;
 
 

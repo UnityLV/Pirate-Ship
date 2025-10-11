@@ -22,12 +22,12 @@ public class DragAndDropListener : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEventBus.BeginDrag += OnBeginDrag;
+        Event.BeginDrag += OnBeginDrag;
     }
 
     private void OnDisable()
     {
-        GameEventBus.BeginDrag -= OnBeginDrag;
+        Event.BeginDrag -= OnBeginDrag;
     }
 
     private void OnBeginDrag(ItemInteraction itemInteraction)
@@ -111,7 +111,7 @@ public class DragAndDropListener : MonoBehaviour
         dragged = null;
         from = null;
 
-        GameEventBus.DragDrop?.Invoke();
+        Event.DragDrop?.Invoke();
     }
 
     private Vector2 GetTouchPosition()

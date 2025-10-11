@@ -7,12 +7,12 @@ public class PlayerSizeAnimation : MonoBehaviour
     private Sequence current;
     private void OnEnable()
     {
-        GameEventBus.PlayerChangeDirection += PlayerRotationOnchangeDirection;
+        Event.PlayerChangeDirection += PlayerRotationOnchangeDirection;
     }
 
     private void OnDisable()
     {
-        GameEventBus.PlayerChangeDirection -= PlayerRotationOnchangeDirection;
+        Event.PlayerChangeDirection -= PlayerRotationOnchangeDirection;
     }
 
     private void PlayerRotationOnchangeDirection()

@@ -8,14 +8,14 @@ public class SelectedItemStatsVisualizer : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEventBus.OnItemClick += OnItemClicked;
-        GameEventBus.DragDrop += ClearLastSelected;
+        Event.OnItemClick += OnItemClicked;
+        Event.DragDrop += ClearLastSelected;
     }
 
     private void OnDisable()
     {
-        GameEventBus.OnItemClick -= OnItemClicked;
-        GameEventBus.DragDrop -= ClearLastSelected;
+        Event.OnItemClick -= OnItemClicked;
+        Event.DragDrop -= ClearLastSelected;
     }
 
     private void OnItemClicked(int id, StorageTypes arg2)

@@ -5,7 +5,7 @@ public class ItemUiBorder : MonoBehaviour
 {
     private void Awake()
     {
-        GameEventBus.OnItemClick += ShowBorder;
+        Event.OnItemClick += ShowBorder;
     }
 
     private void ShowBorder(int arg1, StorageTypes arg2)

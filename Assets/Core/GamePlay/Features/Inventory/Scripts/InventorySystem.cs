@@ -23,12 +23,12 @@ public class InventorySystem : MonoBehaviour
     private void OnEnable()
     {
         Draw();
-        GameEventBus.UserDataUpdated += Draw;
+        Event.UserDataUpdated += Draw;
     }
 
     private void OnDisable()
     {
-        GameEventBus.UserDataUpdated -= Draw;
+        Event.UserDataUpdated -= Draw;
     }
 
     [Button]

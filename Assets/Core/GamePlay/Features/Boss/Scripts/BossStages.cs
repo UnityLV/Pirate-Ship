@@ -1,7 +1,8 @@
+using Ami.BroAudio;
 using UnityEngine;
 
 [RequireComponent(typeof(Health))]
-public abstract class Stages : MonoBehaviour
+public abstract class BossStages : MonoBehaviour
 {
     public abstract float[] healthLeftPercentStages { get; }
     
@@ -30,6 +31,7 @@ public abstract class Stages : MonoBehaviour
             {
                 stage = i;
                 EnterStage(i);
+                Event.BossStageChanges?.Invoke();
             }
         }
     }

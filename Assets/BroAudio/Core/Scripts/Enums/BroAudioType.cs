@@ -10,7 +10,8 @@ namespace Ami.BroAudio
 		Ambience = 1 << 2,
 		SFX = 1 << 3,
 		VoiceOver = 1 << 4,
+		SomeShit = 1 << 5,
 
-		All = Music | UI | Ambience | SFX | VoiceOver,
+		All = Music | UI | Ambience | SFX | VoiceOver | SomeShit,
 	} 
 }

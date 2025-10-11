@@ -43,6 +43,7 @@ public class ItemInteraction : MonoBehaviour, IDragHandler, IBeginDragHandler, I
 
     public void OnDrag(PointerEventData eventData)
     {
+        
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -57,18 +58,19 @@ public class ItemInteraction : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             return;
         }
 
-        GameEventBus.BeginDrag?.Invoke(this);
+        Event.BeginDrag?.Invoke(this);
     }
     
     
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        GameEventBus.OnItemClick?.Invoke(FindItem(group, storageIndex), group);
+        if (FindItem(group, storageIndex) == 0) return;
+        Event.OnItemClick?.Invoke(FindItem(group, storageIndex), group);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        GameEventBus.OnItemClickUp?.Invoke();
+        Event.OnItemClickUp?.Invoke();
     }
 }

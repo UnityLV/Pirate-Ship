@@ -10,12 +10,12 @@ public class LaunchGame20TimesAchievement : AchievementDefinition
     {
         IsIncremental = true;
         Target = 20;
-        GameEventBus.OnEnterGameplay += OnLaunch;
+        Event.EnterGameplay += OnLaunch;
     }
 
     protected override void Unsubscribe()
     {
-        GameEventBus.OnEnterGameplay -= OnLaunch;
+        Event.EnterGameplay -= OnLaunch;
     }
 
     private void OnLaunch() => AddProgress(1);

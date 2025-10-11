@@ -6,6 +6,6 @@ public class ModuleGunView : MonoBehaviour
 
     public void LookAt(Vector3 pos)
     {
-        rotatableTransform.up = pos - rotatableTransform.position;
+        rotatableTransform.up = pos ;
     }
 }

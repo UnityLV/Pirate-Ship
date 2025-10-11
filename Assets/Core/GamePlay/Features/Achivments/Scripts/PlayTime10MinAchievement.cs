@@ -8,13 +8,13 @@ public class PlayTime10MinAchievement : AchievementDefinition
     {
         IsIncremental = true;
         Target = 600; // 10 минут
-        GameEventBus.OnEverySecond += OnTick;
+        Event.EverySecond += OnTick;
     }
 
 
     protected override void Unsubscribe()
     {
-        GameEventBus.OnEverySecond -= OnTick;
+        Event.EverySecond -= OnTick;
     }
 
 

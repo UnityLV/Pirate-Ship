@@ -40,7 +40,7 @@ public class PlayerShootingSystem : MonoBehaviour
             }
 
             shootingRotator.SetDirection(direction); //set direction to root of all spawners
-
+            FindFirstObjectByType<ModuleGunView>()?.LookAt(direction);
             foreach (var spawner in activeSpawners)
             {
                 spawner.Spawn();

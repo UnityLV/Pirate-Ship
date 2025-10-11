@@ -10,7 +10,7 @@ public class OnEnableSound : MonoBehaviour
     {
         if (asBGM)
         {
-            BroAudio.Play(_sound, overrideGroup).AsBGM();
+            BroAudio.Play(_sound).AsBGM();
         }
         else
         {

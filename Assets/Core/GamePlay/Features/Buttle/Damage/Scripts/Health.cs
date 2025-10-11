@@ -1,4 +1,5 @@
 ﻿using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,7 +37,8 @@ public class Health : MonoBehaviour
         Notify(heal);
     }
 
-    public virtual bool TakeDamage(int damage)
+    [Button]
+    public virtual bool TakeDamage(int damage = 1)
     {
         if (currentHealth <= 0)
         {

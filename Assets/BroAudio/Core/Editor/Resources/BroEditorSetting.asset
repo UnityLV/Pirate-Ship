@@ -29,7 +29,7 @@ MonoBehaviour:
   AudioTypeSettings:
   - AudioType: 1
     Color: {r: 0.003921569, g: 0.18431373, b: 0.5294118, a: 0.29803923}
-    DrawedProperty: 3087
+    DrawedProperty: 35855
   - AudioType: 2
     Color: {r: 0.05490196, g: 0.6117647, b: 0.53333336, a: 0.29803923}
     DrawedProperty: 33807

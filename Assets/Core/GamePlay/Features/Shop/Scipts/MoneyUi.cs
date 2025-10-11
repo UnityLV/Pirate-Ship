@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -8,17 +9,22 @@ public class MoneyUi : MonoBehaviour
     private void OnEnable()
     {
         UpdateUi();
-        GameEventBus.UserMoneyUpdated += UpdateUi;
+        Event.UserMoneyUpdated += UpdateUi;
     }
 
     private void OnDisable()
     {
-        GameEventBus.UserMoneyUpdated -= UpdateUi;
+        Event.UserMoneyUpdated -= UpdateUi;
     }
 
     private void UpdateUi()
     {
         text ??= GetComponentInChildren<TMP_Text>();
         text.text = $"{userData.coins}$";
+        // Плавный переход от текущей анимации к новой
+        text.transform.DOComplete(); // Завершает текущую анимацию
+        text.transform.DOKill();     // Убивает её
+        text.transform.DOPunchScale(Vector3.one * 0.7f, 0.2f, 0, 0.5f);
+
     }
 }

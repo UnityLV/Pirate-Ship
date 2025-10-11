@@ -1,5 +1,7 @@
-﻿using UnityEngine;
+﻿using Ami.BroAudio;
+using UnityEngine;
 using UnityHFSM;
+using Transition = Ami.BroAudio.Transition;
 
 public class WinBossBattleState : StateBase<string>
 {
@@ -10,7 +12,7 @@ public class WinBossBattleState : StateBase<string>
     public override void OnEnter()
     {
         Debug.Log("WinBossBattleState OnEnter");
-        GameEventBus.OnBossKilled?.Invoke(bossSpawner.LastSpawnedBossId);
+        Event.BossKilled?.Invoke(bossSpawner.LastSpawnedBossId);
     }
 
   
