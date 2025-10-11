@@ -1,7 +1,5 @@
-﻿using Ami.BroAudio;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityHFSM;
-using Transition = Ami.BroAudio.Transition;
 
 public class WinBossBattleState : StateBase<string>
 {

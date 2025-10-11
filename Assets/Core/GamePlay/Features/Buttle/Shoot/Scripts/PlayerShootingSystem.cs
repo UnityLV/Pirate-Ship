@@ -28,26 +28,22 @@ public class PlayerShootingSystem : MonoBehaviour
             }
 
             Vector2 predictedTargetPosition = (Vector2)player.position + shootDisplacement;
-          
 
-            // ---- ДОБАВЛЯЕМ: Поворот визуального ствола по касательной дуги ----
-            // Берём первый спавнер — если нужен offset учти его, иначе просто transform.position
-            if (activeSpawners.Count > 0)
+
             {
                 var spawner = activeSpawners[0];
-                Vector2 spawnPos = spawner.transform.position; // учти offset если у тебя он есть!
+                Vector2 spawnPos = transform.position;
                 float toTargetDistance = (predictedTargetPosition - spawnPos).magnitude;
-                float arcHeight = Mathf.Max(toTargetDistance, 1f) * spawner.arcHeightFactor; // или адаптивную высоту, если используешь
+                float arcHeight = Mathf.Max(toTargetDistance, 1f) *
+                                  spawner.arcHeightFactor; // или адаптивную высоту, если используешь
 
                 Vector2 controlPoint = (spawnPos + predictedTargetPosition) * 0.5f + Vector2.up * arcHeight;
 
                 // Касательная к дуге в т.0 — ЭТО ВЕКТОР НАЧАЛЬНОЙ VELOCITY!
-                Vector2 initialVelocity = (controlPoint - spawnPos).normalized * PlayerBallsSpawner.BulletSpeed;
-
-                FindFirstObjectByType<ModuleGunView>()?.LookAt(initialVelocity);
-                SetDirection(shootingRotator.transform, initialVelocity);
+                Vector2 initialVelocity = (controlPoint - spawnPos);
+                SetDirection(transform, initialVelocity);
             }
-            // -----------------------------------------------------------------
+
 
             foreach (var spawner in activeSpawners)
             {
@@ -93,7 +89,8 @@ public class PlayerShootingSystem : MonoBehaviour
 
         if (velocity != Vector2.zero)
         {
-            nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, velocity * 0.95f, playerPosition, PlayerBallsSpawner.BulletSpeed);
+            nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, velocity * 0.95f, playerPosition,
+                PlayerBallsSpawner.BulletSpeed);
         }
 
         return nearestEnemyPosition - (Vector2)playerPosition;
@@ -108,7 +105,8 @@ public class PlayerShootingSystem : MonoBehaviour
             yield return GoldChest.Current.transform;
     }
 
-    private Vector2 PredictEnemyPosition(Vector2 enemyPos, Vector2 enemyVelocity, Vector2 shooterPos, float projectileSpeed)
+    private Vector2 PredictEnemyPosition(Vector2 enemyPos, Vector2 enemyVelocity, Vector2 shooterPos,
+        float projectileSpeed)
     {
         Vector2 displacement = enemyPos - (Vector2)shooterPos;
         float a = Vector2.Dot(enemyVelocity, enemyVelocity) - projectileSpeed * projectileSpeed;

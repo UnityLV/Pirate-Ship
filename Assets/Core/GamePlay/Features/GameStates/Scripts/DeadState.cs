@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Core.GamePlay.Features.Tools.Scripts;
 using DG.Tweening;
 using UnityEngine;
@@ -68,7 +69,7 @@ public class DeadScreenState : StateBase<string>
 
         UserData.hightScore = Math.Max(UserData.hightScore, userData.coins);
         UserData.coinsAllTime += userData.coins;
-        UserData.startingGold = UserData.coinsAllTime / 10;
+        UserData.startingGold = (UserData.coinsAllTime / 10) + AchievementManager.This.definitions.Where(d => d.State.unlocked).Sum(d => d.rewardStartCoins);
         userData.coins = 0;
         Debug.Log("DeadState OnExit");
     }

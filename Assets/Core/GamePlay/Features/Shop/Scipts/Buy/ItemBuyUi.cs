@@ -1,5 +1,4 @@
-﻿using System;
-using Core.GamePlay.Features.Tools.Scripts;
+﻿using Core.GamePlay.Features.Tools.Scripts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

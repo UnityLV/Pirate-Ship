@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 #pragma warning disable CS8601
 public class ItemSellSystem : MonoBehaviour

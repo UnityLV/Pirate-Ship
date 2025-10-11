@@ -1,8 +1,4 @@
-﻿using System;
-using DG.Tweening;
-using TMPro;
-
-public class Boss1Stages : BossStages
+﻿public class Boss1Stages : BossStages
 {
     public Shooting shooting;
 

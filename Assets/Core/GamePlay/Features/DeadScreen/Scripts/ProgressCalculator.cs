@@ -1,6 +1,3 @@
-using System;
-using UnityEngine;
-
 public class ProgressCalculator 
 {
     public static float CalculateProgressNormalize()

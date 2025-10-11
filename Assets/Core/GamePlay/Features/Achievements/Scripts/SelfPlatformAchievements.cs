@@ -2,6 +2,7 @@
 {
     public void Initialize()
     {
+        
     }
 
     public void SetUnlocked(string id)

@@ -2,7 +2,7 @@
 
 public static class Event
 {
-    public static Action EnterGameplay;
+    public static Action EnterGame;
     public static Action EverySecond;
     
     public static Action BossArriving;

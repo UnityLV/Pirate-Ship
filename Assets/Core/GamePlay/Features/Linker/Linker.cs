@@ -8,37 +8,37 @@ using Object = UnityEngine.Object;
 [DefaultExecutionOrder(-1000)]
 public class Linker : MonoBehaviour
 {
-    public static GameBounds gameBounds;
+    public static GameBounds gameBounds;//границы камеры
     public static Joystick joystick;
     public static Transform player;
     public static Rigidbody2D playerRB;
 
     public static PlayerMovement playerMovement;
-    public static Func<Vector3> nextSpawnPoint;
-    public static Func<Vector3> nextFarSpawnPoint;
+    public static Func<Vector3> nextSpawnPoint;//for enemies
+    public static Func<Vector3> nextFarSpawnPoint;//for gold chest
     public static SpawnPoints spawnPoints;
-    public static EnemyCollection enemyCollection;
+    public static EnemyCollection enemyCollection;//all enemies except boss
 
     public static PlayerShootingSystem playerShootingSystem;
-    public static PlayerShootingRotator shootingRotator;
 
-    public static InputSystem input;
+    public static InputSystem input;//for future mouse input
 
     public static BossSpawner bossSpawner;
-    public static BossTimerTracker bossTimer;
+    public static BossTimerTracker bossTimer;//calculate when spawn boss
 
-    public static ItemsInventory itemsInventory;
+    public static ItemsInventory itemsInventory;//all items DB
     public static UserData userData;
     public static PlayerHealth playerHelath;
     public static CoinMagnet coinMagnet;
     public static GoldChestSpawnSystem goldChestSpawn;
     public static CameraShake cameraShake;
     
-    public static PlayerCanonLevelsSystem playerCanonLevelSystem;
+    public static PlayerCanonLevelsSystem playerCanonLevelSystem;//levels of damage
     public static GameStateMachine gamesStateMachine;
     public static InventoryStatsUI inventoryStatsUi;
-    public static PlayerFocus playerFocus;
-    public static WorldDragElementProvider shipDragElementProvider;
+    public static PlayerFocus playerFocus;//focus on player in menu
+    public static WorldDragElementProvider shipDragElementProvider;//enable drag on player
+    public static NewAchievementsTracker newAchievementsTracker;//to show in the end
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;
@@ -78,7 +78,7 @@ public class Linker : MonoBehaviour
                 {
                     // !!! ВАЖНО: Если компонент критически важен, можно бросить ошибку.
                     Debug.LogError(
-                        $"Linker: Критическое статическое поле '{field.Name}' типа '{field.FieldType.Name}' не найдено на сцене!");
+                        $"Linker: Критическое статическое поле {field.Name} типа {field.FieldType.Name} не найдено на сцене!");
                 }
 
                 // else: Поле уже было присвоено вручную (например, в Awake)

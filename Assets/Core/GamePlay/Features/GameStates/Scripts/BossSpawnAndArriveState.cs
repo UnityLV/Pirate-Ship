@@ -1,5 +1,4 @@
-﻿using Ami.BroAudio;
-using Core.GamePlay.Features.Tools.Scripts;
+﻿using Core.GamePlay.Features.Tools.Scripts;
 using DG.Tweening;
 using UnityEngine;
 using UnityHFSM;

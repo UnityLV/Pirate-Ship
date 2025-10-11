@@ -1,7 +1,4 @@
-﻿using System;
-using Sirenix.OdinInspector;
-using Unity.VisualScripting;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SimpleHealthSlider : MonoBehaviour
 {

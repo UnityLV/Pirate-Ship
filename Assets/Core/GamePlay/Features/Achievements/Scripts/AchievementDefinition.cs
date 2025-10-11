@@ -31,7 +31,8 @@ public class AchievementDefinition : ScriptableObject
         this.platform = platform;
         this.getState = getState;
         this.save = save;
-        if (!_subscribed)
+
+        if (State.unlocked == false && !_subscribed)
         {
             Subscribe();
             _subscribed = true;
@@ -62,6 +63,7 @@ public class AchievementDefinition : ScriptableObject
         platform.SetUnlocked(Id);
         platform.Flush(); // Steam: покажет нотификацию после StoreStats
         save();
+        newAchievementsTracker.AddUnlocked(this);
     }
 
     protected void AddProgress(int delta)

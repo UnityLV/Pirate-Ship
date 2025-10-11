@@ -1,5 +1,4 @@
 ﻿using System;
-using UnityEngine.Serialization;
 
 #pragma warning disable CS8601
 [Serializable]

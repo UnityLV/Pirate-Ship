@@ -1,5 +1,4 @@
 ﻿global using static UILinker;
-using Sirenix.OdinInspector.Editor.Internal.UIToolkitIntegration;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

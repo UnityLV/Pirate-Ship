@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.VisualScripting;
 using UnityEngine;
 
-
+[DefaultExecutionOrder(-1001)]
 public class AchievementManager : MonoBehaviour
 {
     public AchievementDefinition[] definitions;
@@ -66,6 +65,11 @@ public class AchievementManager : MonoBehaviour
     
     private void OnDestroy()
     {
+        if (This != this)
+        {
+            return;
+        }
+        
         if (definitions != null)
         {
             foreach (var def in definitions)
@@ -73,11 +77,6 @@ public class AchievementManager : MonoBehaviour
         }
 
         Save();
-
-        if (This == this)
-        {
-            This = null;
-        }
     }
 
     private AchievementState GetState(string id)

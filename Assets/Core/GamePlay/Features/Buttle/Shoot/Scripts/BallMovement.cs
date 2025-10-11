@@ -6,35 +6,41 @@ public class BallMovement : MonoBehaviour
     Vector2 startPos, endPos, controlPoint;
     float totalLength = 1f;
     float travelled = 0f;
-    public float moveSpeed = 25f; // желаемая постоянная скорость
+    public float moveSpeed = 25f;
 
-    public void Launch(Vector2 from, Vector2 to, float height, float speed)
+    private float offsetY;
+
+    public void Launch(Vector2 from, Vector2 to, float height, float speed, float offsetY)
     {
         startPos = from;
         endPos = to;
         controlPoint = (from + to) * 0.5f + Vector2.up * height;
         moveSpeed = speed;
         travelled = 0;
-        totalLength = GetArcLength(30); // сэмплов обычно 20-40 достаточно
+        totalLength = GetArcLength(30);
+
+        this.offsetY = offsetY;
         transform.position = from;
     }
 
     void Update()
     {
-    
-
         travelled += moveSpeed * Time.deltaTime;
         float t = Mathf.Clamp01(travelled / totalLength);
 
-        transform.position = GetBezier(t);
+        Vector2 bezierPos = GetBezier(t);
+        Vector2 tangent = GetBezierTangent(t).normalized;
+        Vector2 perp = new Vector2(-tangent.y, tangent.x);
 
-        // Поворот по траектории
+        // ВСЕГДА держим дуги параллельно: каждая дуга на offsetY от центра
+        transform.position = bezierPos + perp * offsetY;
+
+        // Поворот по ходу
         if (t < 1f)
         {
-            Vector2 dir = GetBezierTangent(t);
-            if (dir != Vector2.zero)
+            if (tangent != Vector2.zero)
             {
-                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                float angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
             }
         }
@@ -47,12 +53,13 @@ public class BallMovement : MonoBehaviour
     Vector2 GetBezier(float t)
     {
         return Mathf.Pow(1 - t, 2) * startPos
-               + 2 * (1 - t) * t * controlPoint
-               + Mathf.Pow(t, 2) * endPos;
+             + 2 * (1 - t) * t * controlPoint
+             + Mathf.Pow(t, 2) * endPos;
     }
     Vector2 GetBezierTangent(float t)
     {
-        return 2 * (1 - t) * (controlPoint - startPos) + 2 * t * (endPos - controlPoint);
+        return 2 * (1 - t) * (controlPoint - startPos)
+             + 2 * t * (endPos - controlPoint);
     }
     float GetArcLength(int samples)
     {

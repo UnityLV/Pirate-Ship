@@ -1,4 +1,3 @@
-using System;
 using Ami.BroAudio;
 using Ami.BroAudio.Runtime;
 using UnityEngine;
