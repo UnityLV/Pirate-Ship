@@ -30,7 +30,7 @@ public class BallMovement : MonoBehaviour
         rb.position = from;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         travelled += moveSpeed * Time.deltaTime;
         float t = Mathf.Clamp01(travelled / totalLength);
@@ -40,8 +40,7 @@ public class BallMovement : MonoBehaviour
         Vector2 perp = new Vector2(-tangent.y, tangent.x);
 
         // ВСЕГДА держим дуги параллельно: каждая дуга на offsetY от центра
-        rb.position = bezierPos + perp * offsetY;
-
+        rb.MovePosition(bezierPos + perp * offsetY);
         // Поворот по ходу
         if (t < 1f)
         {

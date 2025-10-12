@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 5107389103279168207}
   - component: {fileID: 6327759076727007475}
   - component: {fileID: 7407698896356075775}
+  - component: {fileID: 5046838308780549256}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -102,7 +103,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spriteToFlip: {fileID: 1720998689599387419}
   speed: 2
-  rb: {fileID: 0}
+  rb: {fileID: 252215710103254051}
 --- !u!58 &7442578639853236785
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -203,6 +204,7 @@ MonoBehaviour:
   bulletsOffcetAngle: 0
   spawnOffset: 0.2
   ignoreVisibility: 0
+  rotationSpeed: 0
   secondsBeforeAttackAnimationTrigger: 0.2
   animationTrigger:
     m_PersistentCalls:
@@ -210,6 +212,21 @@ MonoBehaviour:
       - m_Target: {fileID: 8687254558212270369}
         m_TargetAssemblyTypeName: FlashingAnimation, Assembly-CSharp
         m_MethodName: Flash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onShoot:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5046838308780549256}
+        m_TargetAssemblyTypeName: Ami.BroAudio.SoundSource, BroAudio
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -295,6 +312,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Poolable
+  version: 0
+--- !u!114 &5046838308780549256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 385ffc06106304cc3824d5bcf25a7037, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BroAudio::Ami.BroAudio.SoundSource
+  _onlyPlayOnce: 0
+  _playOnEnable: 0
+  _stopOnDisable: 0
+  _overrideFadeOut: -1
+  _sound:
+    ID: 1073741824
+    _sourceAsset: {fileID: 11400000, guid: a5d26c48067c1e94a855e35f4de6e0a7, type: 2}
+    <DebugObject>k__BackingField: {fileID: 706013456960423811}
+  _overrideGroup: {fileID: 11400000, guid: 4cd67b2252167d849a66d88c71a804f3, type: 2}
+  _positionMode: 2
+  _delay: 0
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

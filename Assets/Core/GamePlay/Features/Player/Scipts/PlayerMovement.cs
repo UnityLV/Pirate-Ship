@@ -8,22 +8,6 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public float AdditionalHoldSpeed;
 
     private float FinalSpeed => Speed + AdditionalHoldSpeed + ExtraSpeed;
-
-
-    private void Update()
-    {
-        return;
-        if (input == null || player == null)
-        {
-            return;
-        }
-
-        Vector3 direction = input.Direction;
-
-        float magnitude = direction.magnitude; 
-        magnitude = speedCurve.Evaluate(magnitude);
-        player.transform.Translate(direction.normalized * Time.deltaTime * FinalSpeed * magnitude);
-    }
     
     Vector3 direction = Vector3.zero;
     private void FixedUpdate()
@@ -36,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (input.Direction == Vector2.zero)
         {
-            direction = Vector3.Lerp(direction, input.Direction, Time.deltaTime * 5);
+            direction = Vector3.Lerp(direction, input.Direction, Time.fixedDeltaTime * 5);
         }
         else
         {

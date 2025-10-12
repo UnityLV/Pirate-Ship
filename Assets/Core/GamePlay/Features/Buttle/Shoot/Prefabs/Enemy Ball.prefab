@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 4882196970698577721}
   - component: {fileID: 913670812367281883}
   - component: {fileID: 7243385945498803009}
-  - component: {fileID: 4843127051323758251}
   - component: {fileID: 4532352457915372698}
   - component: {fileID: 1641571857755490480}
   m_Layer: 9
@@ -175,24 +174,6 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 16375
---- !u!114 &4843127051323758251
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3647132141435588971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6b0215cc28d4b12807ce028e90bcf58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OnEnableSound
-  _sound:
-    ID: 1073741824
-    _sourceAsset: {fileID: 11400000, guid: a5d26c48067c1e94a855e35f4de6e0a7, type: 2}
-    <DebugObject>k__BackingField: {fileID: 3647132141435588971}
-  overrideGroup: {fileID: 11400000, guid: 4cd67b2252167d849a66d88c71a804f3, type: 2}
-  asBGM: 0
 --- !u!114 &4532352457915372698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,7 +211,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0

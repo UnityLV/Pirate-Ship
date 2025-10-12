@@ -37,6 +37,6 @@ public class CoinsDebug : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, distance);
+        Gizmos.DrawWireSphere(Vector3.zero, distance);
     }
 }

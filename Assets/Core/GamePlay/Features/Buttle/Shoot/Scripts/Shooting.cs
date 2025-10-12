@@ -114,6 +114,6 @@ public class Shooting : MonoBehaviour
     {
         Poolable bullet = bulletPrefab.GetFromPool((Vector2)(transform.position + (Vector3)(direction.normalized * spawnOffset)));
         
-        bullet.GetComponentCached<EnemyBall>().velocity = direction.normalized * BulletSpeed;
+        bullet.GetComponentCached<EnemyBall>().rb.linearVelocity = direction.normalized * BulletSpeed;
     }
 }
