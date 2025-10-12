@@ -1,14 +1,15 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 
-public class CoinDropOnDeath : MonoBehaviour , IDeadCallback
+public class CoinDropOnDeath : MonoBehaviour, IDeadCallback
 {
     public int toDrop;
     public CoinDropConfig config;
 
     public static int extraCoins = 0; //from upgrades
-    
+
     public void Drop()
     {
         int leftToDrop = toDrop + extraCoins;
@@ -32,11 +33,19 @@ public class CoinDropOnDeath : MonoBehaviour , IDeadCallback
             coin.cost = maxCost.cost;
             leftToDrop -= maxCost.cost;
 
-            coin.GetComponent<Rigidbody2D>().AddForce(Random.insideUnitCircle * 9, ForceMode2D.Impulse);
+            SetKinematic(coin.rb);
+            coin.rb.AddForce(Random.insideUnitCircle * 9, ForceMode2D.Impulse);
         }
     }
 
-    public void OnDead()
+    private async void SetKinematic(Rigidbody2D rb)
+    {
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        await UniTask.WaitForSeconds(2f);
+        rb.bodyType = RigidbodyType2D.Kinematic;
+    }
+
+public void OnDead()
     {
         Drop();
     }

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Coin : MonoBehaviour
 {
+    public Rigidbody2D rb;
     public SoundID coinPickupSound;
 
     private void OnTriggerEnter2D(Collider2D other)

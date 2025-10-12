@@ -1,14 +1,21 @@
+using System;
 using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
 public class BallMovement : MonoBehaviour
 {
+    public Rigidbody2D rb;
     Vector2 startPos, endPos, controlPoint;
     float totalLength = 1f;
     float travelled = 0f;
     public float moveSpeed = 25f;
 
     private float offsetY;
+
+    private void OnValidate()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
 
     public void Launch(Vector2 from, Vector2 to, float height, float speed, float offsetY)
     {
@@ -20,7 +27,7 @@ public class BallMovement : MonoBehaviour
         totalLength = GetArcLength(30);
 
         this.offsetY = offsetY;
-        transform.position = from;
+        rb.position = from;
     }
 
     void Update()
@@ -33,7 +40,7 @@ public class BallMovement : MonoBehaviour
         Vector2 perp = new Vector2(-tangent.y, tangent.x);
 
         // ВСЕГДА держим дуги параллельно: каждая дуга на offsetY от центра
-        transform.position = bezierPos + perp * offsetY;
+        rb.position = bezierPos + perp * offsetY;
 
         // Поворот по ходу
         if (t < 1f)
@@ -41,7 +48,7 @@ public class BallMovement : MonoBehaviour
             if (tangent != Vector2.zero)
             {
                 float angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+                rb.rotation = angle;
             }
         }
         else
