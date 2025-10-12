@@ -28,10 +28,20 @@ public class BallMovement : MonoBehaviour
 
         this.offsetY = offsetY;
         rb.position = from;
+        interationToDisable = 0;
     }
+
+    private int interationToDisable = 0;
 
     void FixedUpdate()
     {
+        interationToDisable--;
+        if (interationToDisable == 1)
+        {
+            this.Disable();
+            return;
+        }
+
         travelled += moveSpeed * Time.deltaTime;
         float t = Mathf.Clamp01(travelled / totalLength);
 
@@ -52,21 +62,23 @@ public class BallMovement : MonoBehaviour
         }
         else
         {
-            this.Disable();
+            interationToDisable = 2;
         }
     }
 
     Vector2 GetBezier(float t)
     {
         return Mathf.Pow(1 - t, 2) * startPos
-             + 2 * (1 - t) * t * controlPoint
-             + Mathf.Pow(t, 2) * endPos;
+               + 2 * (1 - t) * t * controlPoint
+               + Mathf.Pow(t, 2) * endPos;
     }
+
     Vector2 GetBezierTangent(float t)
     {
         return 2 * (1 - t) * (controlPoint - startPos)
-             + 2 * t * (endPos - controlPoint);
+               + 2 * t * (endPos - controlPoint);
     }
+
     float GetArcLength(int samples)
     {
         float length = 0;
@@ -78,6 +90,7 @@ public class BallMovement : MonoBehaviour
             length += (p - prev).magnitude;
             prev = p;
         }
+
         return length;
     }
 }

@@ -7030,7 +7030,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enable: 1
-  enableSpawners: 0
+  enableSpawners: 1
 --- !u!114 &1305114393
 MonoBehaviour:
   m_ObjectHideFlags: 0

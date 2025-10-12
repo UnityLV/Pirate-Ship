@@ -2,7 +2,9 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using TouchPhase = UnityEngine.TouchPhase;
 
 
 public class DragAndDropListener : MonoBehaviour
@@ -55,7 +57,7 @@ public class DragAndDropListener : MonoBehaviour
 
         dragged.transform.localPosition = touchPos + new Vector2(0, 50f);
         // Проверяем отпускание
-        if (Input.GetMouseButtonUp(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended))
+        if (IsTouchEnded())
         {
             HandleDragEnd();
         }
@@ -109,10 +111,41 @@ public class DragAndDropListener : MonoBehaviour
         Event.DragDrop?.Invoke();
     }
 
+
+    public bool IsTouchEnded()
+    {
+        // Если есть активный сенсорный экран и хотя бы одно касание
+        if (Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
+        {
+            // Проверяем phase первого касания
+            var touch = Touchscreen.current.touches[0];
+            // Если касание закончилось (Ended или Canceled), то считается завершённым
+            return touch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Ended ||
+                   touch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Canceled;
+        }
+        // Для мыши: считаем "ended", если левая кнопка не нажата (можно использовать leftButton)
+        if (Mouse.current != null)
+        {
+            return Mouse.current.leftButton.isPressed == false;
+        }
+        // Если нет ни мыши, ни тачскрина, считаем touch законченным
+        return true;
+    }
+
+
     private Vector2 GetTouchPosition()
     {
-        if (Input.touchCount > 0)
-            return Input.GetTouch(0).position;
-        return Input.mousePosition;
+        // Проверяем наличие сенсорного экрана и активных касаний
+        if (Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
+        {
+            return Touchscreen.current.touches[0].position.ReadValue();
+        }
+        // Используем мышь, если нет касаний
+        if (Mouse.current != null)
+        {
+            return Mouse.current.position.ReadValue();
+        }
+        // Возвращаем вектор нулевого положения, если ничего не найдено
+        return Vector2.zero;
     }
 }

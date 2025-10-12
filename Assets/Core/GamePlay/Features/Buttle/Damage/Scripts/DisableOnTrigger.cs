@@ -10,7 +10,7 @@ public class DisableOnTrigger : MonoBehaviour
         {
             return;
         }
-        
+        Debug.Log("DISABLE " + gameObject.name);
         gameObject.SetActive(false);
     }
 
