@@ -1,7 +1,10 @@
 fileFormatVersion: 2
-guid: ff9326f482dd57b4a90468c12b0bc4b4
+guid: 1db2b0027873b394a8fcc7f52b52e916
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -7199562897246736126
+    second: Whee2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -45,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -93,169 +96,54 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: oven_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 399
-        width: 128
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb1fe29c2928ef340ad185a37384e32b
-      internalID: -1779539682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: oven_1
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 399
-        width: 128
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 742e895ae12b0404097243b85f967a76
-      internalID: -1605940632
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: oven_2
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 399
-        width: 128
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 340efadbd7d72ab42bb8a8e2c0a803d4
-      internalID: 964200940
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: oven_3
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 399
-        width: 128
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f802ee7e7fc2ce746b9e19c54077f8e6
-      internalID: 248068334
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: oven_4
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 272
-        width: 128
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 09cd9c70de142f8478047193a4285907
-      internalID: -111971764
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: oven_5
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 272
-        width: 128
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a244722238a8a3146851901b79b21585
-      internalID: 1016925240
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: oven_6
-      rect:
-        serializedVersion: 2
-        x: 31
-        y: 147
-        width: 66
-        height: 84
-      alignment: 9
-      pivot: {x: 0.49723718, y: 0.24818112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f7213d638012a748a176166708e8365
-      internalID: -1647516276
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: oven_7
+      name: Module_Wheel_0
       rect:
         serializedVersion: 2
         x: 27
-        y: 86
+        y: 343
         width: 74
         height: 53
       alignment: 0
@@ -264,10 +152,76 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201b68b90b3061c90800000000000000
+      internalID: -7199562897246736126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Module_Wheel_1
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 275
+        width: 66
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37040d3102c39944ca5d2e80db29a1a8
-      internalID: 1759504838
+      spriteID: 134779569c0856c4a8eee03c411026f6
+      internalID: -1104051902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Module_Wheel_2
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 178
+        width: 36
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94468be1f2e1d694cb88fd2bf17f5023
+      internalID: -760724727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Module_Wheel_3
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 116
+        width: 52
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d1d9001ed421764db9acc511d5f84ed
+      internalID: -1424697917
       vertices: []
       indices: 
       edges: []
@@ -276,7 +230,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: eed898a1fd294cb478f2a7c8a20663a6
+    spriteID: f289c1b3e80d50e4ba0dc980d268cd5d
     internalID: 0
     vertices: []
     indices: 
@@ -286,14 +240,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      oven_0: -1779539682
-      oven_1: -1605940632
-      oven_2: 964200940
-      oven_3: 248068334
-      oven_4: -111971764
-      oven_5: 1016925240
-      oven_6: -1647516276
-      oven_7: 1759504838
+      Module_Wheel_0: -7199562897246736126
+      Module_Wheel_1: -1104051902
+      Module_Wheel_2: -760724727
+      Module_Wheel_3: -1424697917
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
