@@ -12,8 +12,12 @@ public class InitState : StateBase<string>
     {
         Debug.Log("InitState OnEnter");
         SoundManager.Init();
-
+        Application.targetFrameRate = 60;
         userData.coins = UserData.startingGold;
+
+#if UNITY_EDITOR
+        userData.coins += 1000;
+#endif
         shipViewSpawner.CreateShipWithLevel(1);
     }
 

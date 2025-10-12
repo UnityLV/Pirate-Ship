@@ -27,7 +27,6 @@ public class BossSpawnAndArriveState : StateBase<string>
         joystick.Enable();
         
         Event.BossArriving?.Invoke();
-
     }
 
     private Boss CreateBossInPassiveState()

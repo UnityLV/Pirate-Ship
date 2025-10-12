@@ -52,7 +52,7 @@ MonoBehaviour:
   coinPickupSound:
     ID: 805306371
     _sourceAsset: {fileID: 11400000, guid: a5d26c48067c1e94a855e35f4de6e0a7, type: 2}
-    <DebugObject>k__BackingField: {fileID: 4747904451209173056, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
+    <DebugObject>k__BackingField: {fileID: 4747904451209173056}
   cost: 0
   magnetLinesStickForce: {x: 0, y: 0, z: 0}
 --- !u!58 &6446257313793011491
@@ -90,7 +90,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.54
+  m_Radius: 0.23
 --- !u!212 &1700221321419383130
 SpriteRenderer:
   m_ObjectHideFlags: 0

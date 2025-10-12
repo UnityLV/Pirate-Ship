@@ -2684,7 +2684,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthSlider: {fileID: 0}
   simpleHealthSlizer: {fileID: 0}
-  maxHealth: 999
+  maxHealth: 10
   currentHealth: 1
   playerDamage:
     ID: 1073741825
@@ -3464,8 +3464,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1210058190}
-  - {fileID: 1292952996}
   - {fileID: 1305114379}
+  - {fileID: 1292952996}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &671411671
@@ -4860,9 +4860,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_3
       objectReference: {fileID: 0}
+    - target: {fileID: 706013456960423811, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 823421994135224132, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: speed
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1350709360305923671, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6831,7 +6835,7 @@ MonoBehaviour:
   UserData:
     Equipped: 00000000
     Purchased: 000000000000000004000000050000000000000000000000000000000000000000000000000000000000000000000000
-    BossProgressionLevel: 0
+    BossProgressionLevel: 3
     ShipLevel: 1
     coins: 500
 --- !u!114 &1305114382
@@ -6977,7 +6981,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enable: 1
-  enableSpawners: 0
+  enableSpawners: 1
 --- !u!114 &1305114393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7648,9 +7652,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_2
       objectReference: {fileID: 0}
+    - target: {fileID: 706013456960423811, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 823421994135224132, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: speed
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1350709360305923671, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10019,7 +10027,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 706013456960423811, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 823421994135224132, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: speed
@@ -10065,9 +10073,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1797395255791693984, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 8.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 1797395255791693984, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2495659188588842706, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: maxHealth
-      value: 999
+      value: 3999
       objectReference: {fileID: 0}
     - target: {fileID: 2495659188588842706, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: currentHealth
@@ -10542,9 +10558,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_1
       objectReference: {fileID: 0}
+    - target: {fileID: 706013456960423811, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 823421994135224132, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: speed
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1350709360305923671, guid: 7510503f2d401714bb4610bf15f49023, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12680,6 +12700,8 @@ MonoBehaviour:
   axisOptions: 0
   snapX: 0
   snapY: 0
+  allowPhantomInput: 1
+  edgeThreshold: 50
   background: {fileID: 3881087802916545996}
   handle: {fileID: 3881087802852968397}
   moveThreshold: 1

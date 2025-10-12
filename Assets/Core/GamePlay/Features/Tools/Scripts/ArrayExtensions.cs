@@ -4,7 +4,7 @@ public static class ArrayExtensions
 {
     public static T Random<T>(this T[] arr)
     {
-        if (arr == null)
+        if (arr == null || arr.Length == 0)
         {
             return (default);
         }

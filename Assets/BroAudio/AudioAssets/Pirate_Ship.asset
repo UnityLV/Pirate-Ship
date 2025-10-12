@@ -354,7 +354,7 @@ MonoBehaviour:
       Beats: 0
     SnapToFullVolume: 0
   - <Name>k__BackingField: ShopItemSelect
-    <ID>k__BackingField: 268435470
+    <ID>k__BackingField: 1073741835
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips: []
@@ -374,7 +374,7 @@ MonoBehaviour:
       Beats: 0
     SnapToFullVolume: 0
   - <Name>k__BackingField: GameStart
-    <ID>k__BackingField: 268435472
+    <ID>k__BackingField: 1073741836
     MulticlipsPlayMode: 3
     _group: {fileID: 0}
     Clips:

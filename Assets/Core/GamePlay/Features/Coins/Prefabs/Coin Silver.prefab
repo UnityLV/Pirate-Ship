@@ -90,7 +90,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.54
+  m_Radius: 0.23
 --- !u!212 &1700221321419383130
 SpriteRenderer:
   m_ObjectHideFlags: 0
