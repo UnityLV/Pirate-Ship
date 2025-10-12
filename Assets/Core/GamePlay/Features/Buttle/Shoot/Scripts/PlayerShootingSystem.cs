@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
 public class PlayerShootingSystem : MonoBehaviour
@@ -8,6 +9,8 @@ public class PlayerShootingSystem : MonoBehaviour
 
     private float fireCooldown;
     private List<PlayerBallsSpawner> activeSpawners = new();
+
+    public readonly Vector2 defaultFirePositon = new Vector2(0, 0.7f);
 
     public void StartMe(PlayerBallsSpawner spawner) => activeSpawners.Add(spawner);
     public void Forget(PlayerBallsSpawner spawner) => activeSpawners.Remove(spawner);
@@ -31,6 +34,17 @@ public class PlayerShootingSystem : MonoBehaviour
 
 
             {
+                                 
+                var gunModule = player.GetComponentsInChildren<ModuleGunView>().Random();
+                if (gunModule != null)
+                {
+                    transform.position = gunModule.transform.position + new Vector3(0,0.9f);
+                }
+                else
+                {
+                    transform.localPosition = playerShootingSystem.defaultFirePositon;
+                }
+                
                 var spawner = activeSpawners[0];
                 Vector2 spawnPos = transform.position;
                 float toTargetDistance = (predictedTargetPosition - spawnPos).magnitude;
@@ -42,6 +56,8 @@ public class PlayerShootingSystem : MonoBehaviour
                 // Касательная к дуге в т.0 — ЭТО ВЕКТОР НАЧАЛЬНОЙ VELOCITY!
                 Vector2 initialVelocity = (controlPoint - spawnPos);
                 SetDirection(transform, initialVelocity);
+                
+    
             }
 
 

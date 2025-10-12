@@ -65,6 +65,8 @@ public class DragAndDropListener : MonoBehaviour
 
     private void HandleDragEnd()
     {
+        var dragged = this.dragged;
+        this.dragged = null;//dispose state
         // Raycast для поиска DragDropTarget под курсором
         PointerEventData eventData = new PointerEventData(EventSystem.current)
         {
@@ -105,7 +107,7 @@ public class DragAndDropListener : MonoBehaviour
 
 
         // Сбрасываем состояние
-        dragged = null;
+      
         from = null;
 
         Event.DragDrop?.Invoke();

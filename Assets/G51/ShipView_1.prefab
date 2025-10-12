@@ -545,6 +545,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8437214902225127671}
+  - component: {fileID: 4978798074686888435}
   m_Layer: 0
   m_Name: ShipView_1
   m_TagString: Untagged
@@ -562,13 +563,25 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.326, y: -1.99, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 682651928011857880}
   - {fileID: 6695493858366051804}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4978798074686888435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5025907450206167831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e27f90e1cd434721ba7a25847dfccf83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipView
 --- !u!1 &5855611197133632698
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,7 +773,6 @@ GameObject:
   - component: {fileID: 2100981623629549803}
   - component: {fileID: 3258075148780192459}
   - component: {fileID: 5635584249900376705}
-  - component: {fileID: 6627666437749924026}
   - component: {fileID: 5463157007314259766}
   m_Layer: 0
   m_Name: Slot_0
@@ -826,19 +838,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6627666437749924026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7338528654477429311}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed82f3a074e044ffb16400ab40f11941, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Slot
-  index: 0
 --- !u!114 &5463157007314259766
 MonoBehaviour:
   m_ObjectHideFlags: 0

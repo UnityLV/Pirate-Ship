@@ -37,8 +37,8 @@ public class Linker : MonoBehaviour
     public static GameStateMachine gamesStateMachine;
     public static InventoryStatsUI inventoryStatsUi;
     public static PlayerFocus playerFocus;//focus on player in menu
-    public static WorldDragElementProvider shipDragElementProvider;//enable drag on player
     public static NewAchievementsTracker newAchievementsTracker;//to show in the end
+    public static ShipViewUpgrader shipViewSpawner;//to show in the end
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;

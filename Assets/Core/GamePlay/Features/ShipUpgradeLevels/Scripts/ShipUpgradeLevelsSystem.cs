@@ -1,4 +1,7 @@
+using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
+
 
 public class ShipUpgradeLevelsSystem : MonoBehaviour
 {
@@ -23,10 +26,25 @@ public class ShipUpgradeLevelsSystem : MonoBehaviour
         UpgradeShipLevel();
     }
 
+    [Button]
     private void UpgradeShipLevel()
     {
+        if (userData.ShipLevel == UserData.ShipMaxLevel)
+        {
+            Debug.LogWarning("Ship is already max level");
+            return;
+        }
+
         ConsumeUserMoney(GetShipUpgradeCost());
         userData.ShipLevel++;
+        Array.Resize(ref userData.Equipped, userData.ShipLevel);
+
+        shipViewSpawner.CreateShipWithLevel(userData.ShipLevel);
+
+        player.GetComponentInChildren<Slots>().DrawModules();
+        player.GetComponentInChildren<WorldDragElementProvider>().EnableDrag();
+ 
+
         Event.UserDataUpdated?.Invoke();
         Event.ShipUpgraded?.Invoke();
     }

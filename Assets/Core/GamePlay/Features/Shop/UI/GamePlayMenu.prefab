@@ -3084,7 +3084,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inventory2System
   purchasedItemsUi: {fileID: 2616555130019057699}
   statsUI: {fileID: 3031637670664148069}
-  slotsUi: {fileID: 0}
 --- !u!1 &6826030384255819432
 GameObject:
   m_ObjectHideFlags: 0
@@ -3094,7 +3093,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4521818025704165730}
-  - component: {fileID: 7183742861665035183}
   m_Layer: 5
   m_Name: Ship
   m_TagString: Untagged
@@ -3124,18 +3122,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7183742861665035183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6826030384255819432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1040be9362ed42d393647d99f9ed3d97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipUpgradeLevelsSystem
 --- !u!1 &6939628535663420381
 GameObject:
   m_ObjectHideFlags: 0

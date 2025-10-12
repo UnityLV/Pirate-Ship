@@ -224,6 +224,7 @@ public static class Handles
             3 => 1000,
             4 => 2000,
             5 => 999999,
+            _ => 0,
         };
     }
 

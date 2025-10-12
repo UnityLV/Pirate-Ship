@@ -22,7 +22,7 @@ public class MenuState : StateBase<string>
         menuButton.GetComponentInChildren<TMP_Text>().text = "Back to Game";
         settingsButton.Enable();
         playerFocus.Focus(true);
-        shipDragElementProvider.EnableDrag();
+       player.GetComponentInChildren<WorldDragElementProvider>()?.EnableDrag();
         
         Event.EnteringMenu?.Invoke();
     }
@@ -44,9 +44,12 @@ public class MenuState : StateBase<string>
         settingsButton.Disable();
         settings.Disable();
         playerFocus.Focus(false);
-        shipDragElementProvider.DisableDrag();
+        player.GetComponentInChildren<WorldDragElementProvider>()?.DisableDrag();
         
         Event.ExitingMenu?.Invoke();
+        
+        
+   
 
     }
 

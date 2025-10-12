@@ -13,7 +13,6 @@ public class GiveDamageOnTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("GIVE DAMGE " + gameObject.name);
         Health health = collision.GetComponent<Health>();
 
         if (health != null && health.enabled)

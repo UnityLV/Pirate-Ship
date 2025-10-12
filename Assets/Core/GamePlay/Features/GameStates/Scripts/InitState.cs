@@ -14,6 +14,7 @@ public class InitState : StateBase<string>
         SoundManager.Init();
 
         userData.coins = UserData.startingGold;
+        shipViewSpawner.CreateShipWithLevel(1);
     }
 
 

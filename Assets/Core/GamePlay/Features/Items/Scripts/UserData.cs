@@ -7,7 +7,7 @@ public class UserData
     public int[] Equipped;
     public int[] Purchased;
     public int BossProgressionLevel;
-    public int ShipLevel = 1;
+    public int ShipLevel = 1;//from 1 to 5
     public const int ShipMaxLevel = 5;
 
     public int coins;

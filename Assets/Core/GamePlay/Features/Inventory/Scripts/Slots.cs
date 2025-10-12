@@ -1,25 +1,35 @@
-﻿using UnityEngine;
+﻿using System;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
-public class SlotsUi : MonoBehaviour
+public class Slots : MonoBehaviour
 {
-    public void DrawModules(int[] modules)
+    private void OnEnable()
     {
-        if (modules.Length > transform.childCount)
+        DrawModules();
+    }
+
+    [Button]
+    public void DrawModules()
+    {
+        if (userData.Equipped.Length > transform.childCount)
         {
-            Debug.LogError($"There is more modules in user data than slots for them");
+            Debug.LogWarning($"There is more modules in user data than slots for them");
         }
         
-        for (int i = 0; i < modules.Length && i < transform.childCount; i++)
+        for (int i = 0; i < userData.Equipped.Length && i < transform.childCount; i++)
         {
             if (HasOldModule(i))
             {
                 RemoveAt(i);
             }
-            if (modules[i] != 0)
+            if (userData.Equipped[i] != 0)
             {
-                InsertNewMoule(modules[i], i);
+                InsertNewMoule(userData.Equipped[i], i);
             }
         }
+        
+  
     }
     public void InsertNewMoule(int id, int index)
     {

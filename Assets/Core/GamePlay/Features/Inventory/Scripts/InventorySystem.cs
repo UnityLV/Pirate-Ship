@@ -16,9 +16,7 @@ public class InventorySystem : MonoBehaviour
 {
     public PurchasedItemsUi purchasedItemsUi;
     public InventoryStatsUI statsUI;
-
-    public SlotsUi slotsUi;
-
+    
     private void OnEnable()
     {
         Draw();
@@ -33,7 +31,7 @@ public class InventorySystem : MonoBehaviour
     [Button]
     public void Draw()
     {
-        slotsUi.DrawModules(userData.Equipped);
+        player.GetComponentInChildren<Slots>().DrawModules();
         statsUI.DrawStats();
         purchasedItemsUi.ShowItems();
     }

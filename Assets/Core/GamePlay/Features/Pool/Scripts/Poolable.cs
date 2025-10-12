@@ -39,7 +39,6 @@ public class Poolable : MonoBehaviour
             }
         }
 
-        Debug.Log("find new");
         var component = GetComponentInChildren<T>();
         if (component == null)
         {
