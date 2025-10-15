@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Default Local Group
+  m_GUID: cdfe6d39450b2b247afbe5d0dc69b811
+  m_SerializeEntries:
+  - m_GUID: 057de73919d2c0d4fbbc9614f6f12e24
+    m_Address: Assets/Core/GamePlay/Features/Sounds/SoundCollection/Sea Beast Battle
+      (Fantasy Combat Music).mp3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: d888e60d0c5d8724eb6c014539b6947f, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 20d59b7a2f112e54697803ae546d87c5, type: 2}
+    - {fileID: 11400000, guid: 408f721ac5c3d3d478c4980ce266a27a, type: 2}

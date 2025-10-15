@@ -37,25 +37,4 @@ internal class EnterGameGuideState : StateBase<string>
         Event.ExitedGuide?.Invoke();
     }
     
-    /// <summary>
-    /// Проверяет, был ли выполнен тап/клик (завершение касания или отпускание кнопки мыши).
-    /// Работает как на мобильных устройствах, так и на ПК.
-    /// </summary>
-    /// <returns>True, если произошел тап или клик.</returns>
-    public static bool IsTapOrClick()
-    {
-        // Проверка тача на мобильных устройствах
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended)
-        {
-            return true;
-        }
-    
-        // Проверка клика мыши на ПК
-        if (Input.GetMouseButtonUp(0))
-        {
-            return true;
-        }
-    
-        return false;
-    }
 }

@@ -19,6 +19,8 @@ public class SoundFromEvents : MonoBehaviour
 
     private void OnEnable()
     {
+        BroAudio.LoadAllAssetsAsync(bossArrive);
+        
         var bgm = gameplayBackground.Play().AsBGM();
         bgm.SetTransition(Transition.CrossFade, 0.2f);
         

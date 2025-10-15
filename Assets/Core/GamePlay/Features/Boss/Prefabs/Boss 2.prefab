@@ -21,6 +21,8 @@ GameObject:
   - component: {fileID: 8837266070654582293}
   - component: {fileID: 3840789355410733055}
   - component: {fileID: -6969192934801796095}
+  - component: {fileID: 3349487992293513745}
+  - component: {fileID: 7133589383250790859}
   m_Layer: 7
   m_Name: Boss 2
   m_TagString: Untagged
@@ -169,12 +171,16 @@ MonoBehaviour:
   FireRate: 1
   BulletSpeed: 8
   extraBulletsCount: 4
-  bulletsSeparateAngle: 5
+  bulletsSeparateAngle: 10
   bulletsOffcetAngle: 0
   spawnOffset: 0.2
   ignoreVisibility: 1
+  rotationSpeed: 0
   secondsBeforeAttackAnimationTrigger: 0
   animationTrigger:
+    m_PersistentCalls:
+      m_Calls: []
+  onShoot:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &8996068246539856157
@@ -231,8 +237,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7b76459fa3f4c57a87dda3b17289d2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackState: 10
-  ringState: 4
+  attackState: 7
+  ringState: 7
   expandRings:
     serializedVersion: 2
     m_Curve:
@@ -277,6 +283,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   rings: {fileID: 3087906496872805637}
   shooting: {fileID: 600849573741025907}
+  ringShooting: {fileID: 7133589383250790859}
 --- !u!114 &3840789355410733055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,6 +308,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58249ded911244b2a070d6804c26e9d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3349487992293513745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2564920247483170654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f4b2886600849fb906b8b9ee8b7ecd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss2Stages
+  health: {fileID: 1318010228338268893}
+  shooting: {fileID: 600849573741025907}
+--- !u!114 &7133589383250790859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2564920247483170654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  FireRate: 0.5
+  BulletSpeed: 5
+  extraBulletsCount: 12
+  bulletsSeparateAngle: 30
+  bulletsOffcetAngle: 0
+  spawnOffset: 0.2
+  ignoreVisibility: 1
+  rotationSpeed: 22.5
+  secondsBeforeAttackAnimationTrigger: 0
+  animationTrigger:
+    m_PersistentCalls:
+      m_Calls: []
+  onShoot:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2832062579917117784
 GameObject:
   m_ObjectHideFlags: 0
@@ -345,7 +394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3421089eebb74350a4c8d87cce99e7fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotateSpeed: 30
+  rotateSpeed: 22.5
   element: {fileID: 2683244661675572920, guid: eeac00767871fdf41bb042efbfd1f1c4, type: 3}
   elementCount: 8
   spawnedElements: []
@@ -393,7 +442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3421089eebb74350a4c8d87cce99e7fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotateSpeed: 30
+  rotateSpeed: 22.5
   element: {fileID: 2683244661675572920, guid: be29abf966f6e5045a46709480c9fb1f, type: 3}
   elementCount: 8
   spawnedElements: []

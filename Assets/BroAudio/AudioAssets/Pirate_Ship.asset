@@ -13,12 +13,19 @@ MonoBehaviour:
   m_Name: Pirate_Ship
   m_EditorClassIdentifier: BroAudio::Ami.BroAudio.Data.AudioAsset
   Entities:
-  - <Name>k__BackingField: BackgroundMusic
+  - UseAddressables: 0
+    <Name>k__BackingField: BackgroundMusic
     <ID>k__BackingField: 268435458
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 4bf43f5cdb3c6c445aa55b61d33956b9, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 4bf43f5cdb3c6c445aa55b61d33956b9, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -41,12 +48,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: EnemyShoot
+  - UseAddressables: 0
+    <Name>k__BackingField: EnemyShoot
     <ID>k__BackingField: 1073741824
     MulticlipsPlayMode: 3
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: c3ad6ada1fd74de47abef98ad6b7f69e, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: c3ad6ada1fd74de47abef98ad6b7f69e, type: 3}
       Volume: 0.33030805
       Delay: 0
       StartPosition: 0.04
@@ -54,7 +68,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0.383
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 67c961cf9899f224fb790fd657076b8a, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 67c961cf9899f224fb790fd657076b8a, type: 3}
       Volume: 0.35888487
       Delay: 0
       StartPosition: 0.022
@@ -77,12 +97,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: PlayerHit
+  - UseAddressables: 0
+    <Name>k__BackingField: PlayerHit
     <ID>k__BackingField: 1073741825
     MulticlipsPlayMode: 2
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 12a87bc4ce6b8dd42bcd46fce122bb74, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 12a87bc4ce6b8dd42bcd46fce122bb74, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0.057
@@ -90,7 +117,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 58304eb4417ddff49bd87fc6dd84ce57, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 58304eb4417ddff49bd87fc6dd84ce57, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0.033
@@ -98,7 +131,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: d965b51e96a1b254d822e41bb46c03d1, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: d965b51e96a1b254d822e41bb46c03d1, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0.082
@@ -121,12 +160,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: PlayerDeath
+  - UseAddressables: 0
+    <Name>k__BackingField: PlayerDeath
     <ID>k__BackingField: 268435461
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 68d675f48efa84549a0aa7e6938a2ccd, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 68d675f48efa84549a0aa7e6938a2ccd, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -149,12 +195,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: UIClick
+  - UseAddressables: 0
+    <Name>k__BackingField: UIClick
     <ID>k__BackingField: 1073741826
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: e978cf7567ededc4cbac4fffbe072afb, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: e978cf7567ededc4cbac4fffbe072afb, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -177,12 +230,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: BossFightStart
+  - UseAddressables: 0
+    <Name>k__BackingField: BossFightStart
     <ID>k__BackingField: 1073741827
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 37d1ac13c6e63f942b5fbddd6808ea5b, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 37d1ac13c6e63f942b5fbddd6808ea5b, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0.062
@@ -205,12 +265,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: BossFight
+  - UseAddressables: 1
+    <Name>k__BackingField: BossFight
     <ID>k__BackingField: 268435465
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 057de73919d2c0d4fbbc9614f6f12e24, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 057de73919d2c0d4fbbc9614f6f12e24
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 0}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -233,12 +300,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: BossDefeat
+  - UseAddressables: 0
+    <Name>k__BackingField: BossDefeat
     <ID>k__BackingField: 1073741831
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: dbbe3e9d7ecea1444bb435bacf623337, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: dbbe3e9d7ecea1444bb435bacf623337, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -261,12 +335,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: BossStateChange
+  - UseAddressables: 0
+    <Name>k__BackingField: BossStateChange
     <ID>k__BackingField: 1073741830
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: a109468fda6b76948aebf7b99d0ea4a6, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: a109468fda6b76948aebf7b99d0ea4a6, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0.443
@@ -289,12 +370,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: ShopPurchase
+  - UseAddressables: 0
+    <Name>k__BackingField: ShopPurchase
     <ID>k__BackingField: 1073741828
     MulticlipsPlayMode: 2
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: bd6ad186a26f6af44a967d642e984eed, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: bd6ad186a26f6af44a967d642e984eed, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -302,7 +390,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 889881dfc61451e4895278551aa9d3ae, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 889881dfc61451e4895278551aa9d3ae, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -325,12 +419,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: ShopSell
+  - UseAddressables: 0
+    <Name>k__BackingField: ShopSell
     <ID>k__BackingField: 1073741829
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 3ea4c5bb6ef03a94db88ad4cd58dbc56, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 3ea4c5bb6ef03a94db88ad4cd58dbc56, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -353,7 +454,8 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: ShopItemSelect
+  - UseAddressables: 0
+    <Name>k__BackingField: ShopItemSelect
     <ID>k__BackingField: 1073741835
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
@@ -373,12 +475,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: GameStart
+  - UseAddressables: 0
+    <Name>k__BackingField: GameStart
     <ID>k__BackingField: 1073741836
     MulticlipsPlayMode: 3
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 5874b3cb4976bfc47aa52565aa217e8c, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 5874b3cb4976bfc47aa52565aa217e8c, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -386,7 +495,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 0926a6069dbcff34a922cd4c110b6d26, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 0926a6069dbcff34a922cd4c110b6d26, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -394,7 +509,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: dbf543c744ef39040aa7baf9ddb51ac0, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: dbf543c744ef39040aa7baf9ddb51ac0, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -402,7 +523,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 90d161edfb2ae02418a04277e00972fe, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 90d161edfb2ae02418a04277e00972fe, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -410,7 +537,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 5a750083bfe0320488bf770899d2771f, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 5a750083bfe0320488bf770899d2771f, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -433,12 +566,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: MainMenu
+  - UseAddressables: 0
+    <Name>k__BackingField: MainMenu
     <ID>k__BackingField: 805306372
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 7fb4c23b5c02cc94b968d560d12bb172, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 7fb4c23b5c02cc94b968d560d12bb172, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -461,12 +601,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: TransitionClose
+  - UseAddressables: 0
+    <Name>k__BackingField: TransitionClose
     <ID>k__BackingField: 1073741833
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: f01a3639cbd17b646bd85f5f15b3c384, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: f01a3639cbd17b646bd85f5f15b3c384, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0
@@ -489,12 +636,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: TransitionOpen
+  - UseAddressables: 0
+    <Name>k__BackingField: TransitionOpen
     <ID>k__BackingField: 1073741834
     MulticlipsPlayMode: 0
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: c22686c745d2d874fb2f9112865a52f5, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: c22686c745d2d874fb2f9112865a52f5, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0.176
@@ -517,12 +671,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: CoinPickupSilver
+  - UseAddressables: 0
+    <Name>k__BackingField: CoinPickupSilver
     <ID>k__BackingField: 805306370
     MulticlipsPlayMode: 3
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: a496b4e0d52477d49bf195d92b6d5f4d, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: a496b4e0d52477d49bf195d92b6d5f4d, type: 3}
       Volume: 1
       Delay: 0
       StartPosition: 0.02
@@ -530,7 +691,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0.036
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: b7b32dd678a3c654e8c8ede6b7676481, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: b7b32dd678a3c654e8c8ede6b7676481, type: 3}
       Volume: 0.3109803
       Delay: 0
       StartPosition: 0.02
@@ -538,7 +705,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0.014
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 4f1415faf217a4147b8e44e79a2d814e, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 4f1415faf217a4147b8e44e79a2d814e, type: 3}
       Volume: 0.49913037
       Delay: 0
       StartPosition: 0.011
@@ -561,12 +734,19 @@ MonoBehaviour:
       BPM: 0
       Beats: 0
     SnapToFullVolume: 0
-  - <Name>k__BackingField: CoinPickupGold
+  - UseAddressables: 0
+    <Name>k__BackingField: CoinPickupGold
     <ID>k__BackingField: 805306371
     MulticlipsPlayMode: 3
     _group: {fileID: 0}
     Clips:
-    - AudioClip: {fileID: 8300000, guid: 207fc3636133d4c4f872f86ff2e32e82, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 207fc3636133d4c4f872f86ff2e32e82, type: 3}
       Volume: 0.406376
       Delay: 0
       StartPosition: 0
@@ -574,7 +754,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 72d83f39705ee4143975998b4ed7435e, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 72d83f39705ee4143975998b4ed7435e, type: 3}
       Volume: 0.47902298
       Delay: 0
       StartPosition: 0
@@ -582,7 +768,13 @@ MonoBehaviour:
       FadeIn: 0
       FadeOut: 0
       Weight: 0
-    - AudioClip: {fileID: 8300000, guid: 3f5b088f768ce4a44adc9ec08508a2de, type: 3}
+    - AudioClipAssetReference:
+        m_AssetGUID: 
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+      AudioClip: {fileID: 8300000, guid: 3f5b088f768ce4a44adc9ec08508a2de, type: 3}
       Volume: 0.406376
       Delay: 0
       StartPosition: 0

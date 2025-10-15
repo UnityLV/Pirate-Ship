@@ -4,9 +4,6 @@ using UnityEngine;
 using UnityHFSM;
 
 
-
-
-//выдача ачивок на экране смерти
 //Стейты босса 2
 //Босс 3 финальный
 //финализация стиля UI расставить красиов всё
@@ -56,7 +53,7 @@ public class GameStateMachine : MonoBehaviour
 
         game.AddTransition(nameof(InitState), nameof(battle));
         game.AddTransition(nameof(InitState), nameof(EnterGameGuideState));
-        game.AddTransition(nameof(EnterGameGuideState), nameof(battle), t => EnterGameGuideState.IsTapOrClick() || EnterGameGuideState.Showed);
+        game.AddTransition(nameof(EnterGameGuideState), nameof(battle), t => DragAndDropListener.IsTouchEnded() || EnterGameGuideState.Showed);
         game.AddTransition(nameof(battle), nameof(MenuState), t => menuButton.IsPressed && battle.HasPendingTransition == false);
 
         game.AddTransition(nameof(MenuState), nameof(CountDownBattleState), t => menuButton.IsPressed);

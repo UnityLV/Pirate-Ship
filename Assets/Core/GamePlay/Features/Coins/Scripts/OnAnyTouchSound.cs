@@ -1,4 +1,7 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using TouchPhase = UnityEngine.TouchPhase;
 
 public class OnAnyTouchSound : SoundBase
 {
@@ -12,14 +15,18 @@ public class OnAnyTouchSound : SoundBase
 
     private void Update()
     {
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began )
+
+        if (Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
         {
-            touchDownPosition = Input.GetTouch(0).position;
+            // Проверяем phase первого касания
+            var touch = Touchscreen.current.touches[0];
+
+            if (touch.phase.value == UnityEngine.InputSystem.TouchPhase.Ended && touch.startPosition == touch.position)
+            {
+                PlayOnScreenPosition(new Vector2(touch.position.x.value,touch.position.y.value));
+            }
         }
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended && touchDownPosition ==  Input.GetTouch(0).position)
-        {
-            PlayOnScreenPosition(Input.GetTouch(0).deltaPosition);
-        }
+
     }
 
     private void OnDisable()

@@ -10,7 +10,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        rb ??= GetComponent<Rigidbody2D>();
     }
 
     private void FixedUpdate()

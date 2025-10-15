@@ -16,8 +16,9 @@ public class Shooting : MonoBehaviour
     private float fireCooldown = 1;
     private VisibleCheck visibleCheck;
     public bool ignoreVisibility;
+    public bool startWithDelay = true;
     public float rotationSpeed = 0;
-
+    public bool wall;
     public float secondsBeforeAttackAnimationTrigger;
     public UnityEvent animationTrigger;
     public UnityEvent onShoot;
@@ -26,7 +27,7 @@ public class Shooting : MonoBehaviour
     private void Awake()
     {
         visibleCheck = GetComponentInChildren<VisibleCheck>();
-        fireCooldown = 1;
+        fireCooldown = startWithDelay ? 1 : 0;
     }
 
     private void Update()
@@ -79,26 +80,48 @@ public class Shooting : MonoBehaviour
 
         Vector2 enemyPosition = transform.position;
         Vector2 toPlayerDirection = playerPosition - enemyPosition;
-
-        ShootWithAngle(toPlayerDirection, bulletsOffcetAngle);
-        float nextAngle = bulletsSeparateAngle;
-
-        for (int i = 0; i < extraBulletsCount; i++)
+        ShootWithAngle(transform.position, toPlayerDirection, bulletsOffcetAngle);
+        if (wall)
         {
-            if (i % 2 == 0)
+            float nextAngle = bulletsSeparateAngle;
+
+            for (int i = 0; i < extraBulletsCount; i++)
             {
-                ShootWithAngle(toPlayerDirection, bulletsOffcetAngle + nextAngle);
-            }
-            else
-            {
-                ShootWithAngle(toPlayerDirection, bulletsOffcetAngle - nextAngle);
-                nextAngle += bulletsSeparateAngle;
+                Vector3 offcet = Vector3.Cross(Vector3.forward, toPlayerDirection.normalized);
+
+                if (i % 2 == 0)
+                {
+                    ShootWithAngle(transform.position + (offcet * nextAngle), toPlayerDirection, bulletsOffcetAngle);
+                }
+                else
+                {
+                    ShootWithAngle(transform.position - (offcet * nextAngle), toPlayerDirection, bulletsOffcetAngle);
+                    nextAngle += bulletsSeparateAngle;
+                }
             }
         }
+        else
+        {
+            float nextAngle = bulletsSeparateAngle;
+
+            for (int i = 0; i < extraBulletsCount; i++)
+            {
+                if (i % 2 == 0)
+                {
+                    ShootWithAngle(transform.position, toPlayerDirection, bulletsOffcetAngle + nextAngle);
+                }
+                else
+                {
+                    ShootWithAngle(transform.position, toPlayerDirection, bulletsOffcetAngle - nextAngle);
+                    nextAngle += bulletsSeparateAngle;
+                }
+            }
+        }
+
         onShoot.Invoke();
     }
 
-    private void ShootWithAngle(Vector3 direction, float angle)
+    private void ShootWithAngle(Vector3 from, Vector3 direction, float angle)
     {
         // Преобразуем направление в угол в градусах
         float mainAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -107,13 +130,14 @@ public class Shooting : MonoBehaviour
 
         Vector2 newDirection = new Vector2(Mathf.Cos(newAngle * Mathf.Deg2Rad), Mathf.Sin(newAngle * Mathf.Deg2Rad));
 
-        Shoot(newDirection);
+        Shoot(from, newDirection);
     }
 
-    private void Shoot(Vector2 direction)
+    private void Shoot(Vector3 from, Vector2 direction)
     {
-        Poolable bullet = bulletPrefab.GetFromPool((Vector2)(transform.position + (Vector3)(direction.normalized * spawnOffset)));
-        
+        Poolable bullet =
+            bulletPrefab.GetFromPool((Vector2)(from + (Vector3)(direction.normalized * spawnOffset)));
+
         bullet.GetComponentCached<EnemyBall>().rb.linearVelocity = direction.normalized * BulletSpeed;
     }
 }

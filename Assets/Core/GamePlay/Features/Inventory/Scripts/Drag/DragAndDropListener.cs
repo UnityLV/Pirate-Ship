@@ -114,7 +114,7 @@ public class DragAndDropListener : MonoBehaviour
     }
 
 
-    public bool IsTouchEnded()
+    public static bool IsTouchEnded()
     {
         // Если есть активный сенсорный экран и хотя бы одно касание
         if (Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
@@ -128,10 +128,10 @@ public class DragAndDropListener : MonoBehaviour
         // Для мыши: считаем "ended", если левая кнопка не нажата (можно использовать leftButton)
         if (Mouse.current != null)
         {
-            return Mouse.current.leftButton.isPressed == false;
+            return Mouse.current.leftButton.wasReleasedThisFrame;
         }
         // Если нет ни мыши, ни тачскрина, считаем touch законченным
-        return true;
+        return false;
     }
 
 

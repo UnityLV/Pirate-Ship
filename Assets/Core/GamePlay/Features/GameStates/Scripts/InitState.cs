@@ -11,8 +11,7 @@ public class InitState : StateBase<string>
     public override void OnEnter()
     {
         Debug.Log("InitState OnEnter");
-        SoundManager.Init();
-        Application.targetFrameRate = 60;
+
         userData.coins = UserData.startingGold;
 
 #if UNITY_EDITOR

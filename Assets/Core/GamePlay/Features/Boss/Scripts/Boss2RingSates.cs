@@ -1,0 +1,52 @@
+﻿using System.Collections;
+using DG.Tweening;
+using UnityEngine;
+
+public class Boss2RingSates : MonoBehaviour
+{
+    public float attackState = 5;
+    public float ringState = 3;
+
+    public AnimationCurve expandRings;
+
+    public Boss2Rings rings;
+    public Shooting shooting;
+
+    public Shooting ringShooting;
+
+    private IEnumerator Start()
+    {
+        float originalRadius = rings.radius;
+        float radiusFinal = originalRadius * 4;
+
+        rings.Activate();
+
+
+        float transitionSeconds = 7;
+
+        while (true)
+        {
+            //state attacking
+            shooting.enabled = true;
+            ringShooting.enabled = false;
+
+            yield return new WaitForSeconds(attackState);
+
+            //state rings big
+            shooting.enabled = false;
+
+            ringShooting.enabled = true;
+            DOTween.To(() => rings.radius, v => rings.radius = v, radiusFinal, transitionSeconds).SetEase(expandRings);
+            yield return new WaitForSeconds(transitionSeconds);
+
+            //stay expanded rings
+            yield return new WaitForSeconds(ringState - 1);
+            ringShooting.enabled = false;
+            yield return new WaitForSeconds(1);
+
+
+            DOTween.To(() => rings.radius, v => rings.radius = v, originalRadius, transitionSeconds).SetEase(expandRings);
+            yield return new WaitForSeconds(transitionSeconds);
+        }
+    }
+}
