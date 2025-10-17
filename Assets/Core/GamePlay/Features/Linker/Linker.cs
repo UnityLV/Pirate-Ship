@@ -9,7 +9,6 @@ using Object = UnityEngine.Object;
 public class Linker : MonoBehaviour
 {
     public static GameBounds gameBounds;//границы камеры
-    public static Joystick joystick;
     public static Transform player;
     public static Rigidbody2D playerRB;
 

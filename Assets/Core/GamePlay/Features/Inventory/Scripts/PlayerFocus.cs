@@ -39,7 +39,6 @@ public class PlayerFocus : MonoBehaviour
 
     private float CalculateOrthoSize()
     {
-
         float currentPixelsPerUnit = Screen.height / (Camera.main.orthographicSize * 2f);
         float playerCurrentScreenSize = playerShipWorldUnitsWidth * currentPixelsPerUnit;
         float desiredScreenSize = playerBorder.rect.width;

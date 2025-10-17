@@ -1,4 +1,6 @@
 ﻿using Ami.BroAudio;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 public class PlayerHealth : Health
 {
@@ -12,8 +14,16 @@ public class PlayerHealth : Health
         {
             BroAudio.Play(playerDamage);
             Event.PlayerDamageTaken?.Invoke(damage);
+            FreezeTime().Forget();
         }
 
         return value;
+    }
+
+    private async UniTaskVoid FreezeTime()
+    {
+        Time.timeScale = 0.1f;
+        await UniTask.WaitForSeconds(0.1f);
+        Time.timeScale = 1;
     }
 }

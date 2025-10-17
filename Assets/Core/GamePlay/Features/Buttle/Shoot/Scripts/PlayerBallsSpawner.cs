@@ -31,7 +31,7 @@ public class PlayerBallsSpawner : MonoBehaviour
         // Берём Y как смещение по "ширине дуги"
         float offsetY = transform.localPosition.y;
 
-        var bullet = prefab.GetFromPool(start).GetComponent<BallMovement>();
+        var bullet = prefab.InstantiateFromPool(start).GetComponent<BallMovement>();
         bullet.Launch(start, targetPos, arcHeight, BulletSpeed, offsetY);
     }
 

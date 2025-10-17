@@ -24,7 +24,7 @@ public class BossSpawnAndArriveState : StateBase<string>
             .SetUpdate(false)
             .SetEase(Ease.Linear);
 
-        joystick.Enable();
+       
         
         Event.BossArriving?.Invoke();
     }

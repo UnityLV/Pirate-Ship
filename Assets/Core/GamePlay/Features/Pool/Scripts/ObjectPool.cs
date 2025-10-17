@@ -8,17 +8,17 @@ using Object = UnityEngine.Object;
 public static class AutoPool
 {
     private static Dictionary<Poolable, ObjectPool> pools = new();
-    
-    public static Poolable GetFromPool(this Poolable prefab, Vector3 position)
+
+    public static Poolable InstantiateFromPool(this Poolable prefab, Vector3 position)
     {
-        if (pools.TryGetValue(prefab,out ObjectPool pool))
+        if (pools.TryGetValue(prefab, out ObjectPool pool))
         {
             return pool.Get(position);
         }
 
         return (pools[prefab] = new ObjectPool(prefab)).Get(position);
     }
-    
+
 
     public static void Dispose()
     {
@@ -41,7 +41,7 @@ public class ObjectPool : IDisposable
         poolParent = new GameObject($"Pool of {prefab.gameObject.name}'s");
         pool = new ObjectPool<Poolable>(() =>
         {
-            var result = Object.Instantiate(prefab, poolParent.transform);
+            var result = Object.Instantiate(prefab, new Vector3(999, 999), Quaternion.identity, poolParent.transform);
             result.returnMe += poolable => pool.Release(poolable);
 
             return result;
@@ -51,6 +51,7 @@ public class ObjectPool : IDisposable
             {
                 return;
             }
+
             Object.Destroy(p.gameObject);
         }, collectionCheck: false);
     }

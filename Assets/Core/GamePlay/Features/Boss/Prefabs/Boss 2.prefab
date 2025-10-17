@@ -170,12 +170,14 @@ MonoBehaviour:
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 1
   BulletSpeed: 8
-  extraBulletsCount: 4
-  bulletsSeparateAngle: 10
+  extraBulletsCount: 2
+  bulletsSeparateAngle: 1
   bulletsOffcetAngle: 0
   spawnOffset: 0.2
   ignoreVisibility: 1
+  startWithDelay: 1
   rotationSpeed: 0
+  wall: 1
   secondsBeforeAttackAnimationTrigger: 0
   animationTrigger:
     m_PersistentCalls:
@@ -322,6 +324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boss2Stages
   health: {fileID: 1318010228338268893}
   shooting: {fileID: 600849573741025907}
+  shootingRing: {fileID: 7133589383250790859}
 --- !u!114 &7133589383250790859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -342,7 +345,9 @@ MonoBehaviour:
   bulletsOffcetAngle: 0
   spawnOffset: 0.2
   ignoreVisibility: 1
+  startWithDelay: 1
   rotationSpeed: 22.5
+  wall: 0
   secondsBeforeAttackAnimationTrigger: 0
   animationTrigger:
     m_PersistentCalls:

@@ -1,18 +1,13 @@
-using Ami.BroAudio.Runtime;
-using Unity.IO.LowLevel.Unsafe;
+
 using UnityEngine;
 using UnityHFSM;
 
-
-//Стейты босса 2
+//frease 0.1 ser on damage
 //Босс 3 финальный
 //финализация стиля UI расставить красиов всё
 //монетки исчезают
 //стреляет навесом игрок
 
-
-
-//Глеб тут не смотри, тут сложно
 public class GameStateMachine : MonoBehaviour
 {
     private StateMachine battle;

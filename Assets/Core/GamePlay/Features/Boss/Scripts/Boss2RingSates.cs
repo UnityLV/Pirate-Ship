@@ -36,7 +36,7 @@ public class Boss2RingSates : MonoBehaviour
             shooting.enabled = false;
 
             ringShooting.enabled = true;
-            DOTween.To(() => rings.radius, v => rings.radius = v, radiusFinal, transitionSeconds).SetEase(expandRings);
+            DOTween.To(() => rings.radius, v => rings.radius = v, radiusFinal, transitionSeconds).SetEase(expandRings).SetUpdate(false);
             yield return new WaitForSeconds(transitionSeconds);
 
             //stay expanded rings
@@ -45,7 +45,7 @@ public class Boss2RingSates : MonoBehaviour
             yield return new WaitForSeconds(1);
 
 
-            DOTween.To(() => rings.radius, v => rings.radius = v, originalRadius, transitionSeconds).SetEase(expandRings);
+            DOTween.To(() => rings.radius, v => rings.radius = v, originalRadius, transitionSeconds).SetEase(expandRings).SetUpdate(false);
             yield return new WaitForSeconds(transitionSeconds);
         }
     }

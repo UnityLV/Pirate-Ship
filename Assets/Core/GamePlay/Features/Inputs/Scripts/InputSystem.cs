@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class InputSystem : MonoBehaviour
 {
+    public Joystick Joystick;
+    public DirectMovement DirectMovement;
     public bool useJoystick;
 
     public Vector2 Direction
@@ -10,9 +12,10 @@ public class InputSystem : MonoBehaviour
         {
             if (useJoystick)
             {
-                return joystick.Input;
+                return Joystick.Input;
             }
-            return Vector2.zero;
+
+            return DirectMovement.Input;
         }
     }
 }

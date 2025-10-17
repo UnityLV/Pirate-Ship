@@ -11,30 +11,27 @@ public class Boss2Stages : BossStages
     public Shooting shootingRing;
 
     public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
-
-    protected override void OnValidate()
-    {
-        base.OnValidate();
-        shooting = GetComponent<Shooting>();
-    }
+    
 
     [Button]
     protected override void EnterStage(int index)
     {
         if (index == 0)
         {
+            shooting.bulletsSeparateAngle *= 1.1f;
             shooting.extraBulletsCount = 4;
+            
             shootingRing.FireRate *= 1.2f;
             shootingRing.rotationSpeed *=  1.2f;
         }
 
         if (index == 1)
         {
-            shooting.FireRate = 1.5f;
+            shooting.bulletsSeparateAngle *= 1.1f;
             shooting.extraBulletsCount = 6;
             
-            shootingRing.FireRate *=  1.2f;
-            shootingRing.rotationSpeed *=  1.2f;
+            shootingRing.FireRate *=  1.5f;
+            shootingRing.rotationSpeed *=  1.5f;
         }
     }
 }

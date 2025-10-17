@@ -31,6 +31,6 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
         Vector3 spawnPoint = nextSpawnPoint();
-        enemyPrefab.GetFromPool(spawnPoint);
+        enemyPrefab.InstantiateFromPool(spawnPoint);
     }
 }

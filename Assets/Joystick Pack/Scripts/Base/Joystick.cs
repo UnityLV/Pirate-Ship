@@ -31,7 +31,7 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
     private bool isPhantomInputActive = false;
     private Vector2 phantomOriginScreen = Vector2.zero;
     private Vector2 phantomOriginInput = Vector2.zero;
-    public Vector3 Input => Vector3.zero + (Vector3)input;
+    public Vector3 Input =>(Vector3)input;
 
     protected virtual void Start()
     {

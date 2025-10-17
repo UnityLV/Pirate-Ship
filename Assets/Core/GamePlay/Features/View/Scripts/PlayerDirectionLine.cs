@@ -5,6 +5,7 @@ public class PlayerDirectionLine : MonoBehaviour
 {
     public LineRenderer line;
     public Transform endOfLine;
+    private float velocity;
 
     private void Update()
     {
@@ -22,11 +23,33 @@ public class PlayerDirectionLine : MonoBehaviour
             endOfLine.Enable();
         }
 
-        Vector2 from = player.transform.position;
-        Vector2 to = input.Direction * playerRB.linearVelocity.magnitude / 2;
+        velocity = Mathf.Lerp(velocity, playerRB.linearVelocity.magnitude, 1f * Time.deltaTime);
+        if (playerRB.linearVelocity == Vector2.zero)
+        {
+            velocity = 0;
+        }
 
+        if (playerRB.linearVelocity.magnitude < velocity)
+        {
+            velocity = playerRB.linearVelocity.magnitude;
+        }
+
+        Vector2 from = player.transform.position;
+
+        Vector2 to = default;
+        if (input.useJoystick)
+        {
+            to = input.Direction * (velocity + 1) / 1;
+            to += from;
+        }
+        else
+        {
+            to = input.DirectMovement.targetPos;
+        }
+
+        line.SetPosition(0, from);
         line.SetPosition(1, to);
-        line.widthMultiplier = to.magnitude / 4;
-        endOfLine.localPosition = to;
+        line.widthMultiplier = Mathf.Min(velocity,10) / 4;
+        endOfLine.position = to;
     }
 }

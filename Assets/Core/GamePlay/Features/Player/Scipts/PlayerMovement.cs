@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
             //return;
         }
 
-        if (input.Direction == Vector2.zero)
+        if (input.Direction == Vector2.zero && input.useJoystick)
         {
             direction = Vector3.Lerp(direction, input.Direction, Time.fixedDeltaTime * 5);
         }
@@ -28,9 +28,17 @@ public class PlayerMovement : MonoBehaviour
         }
 
         float magnitude = speedCurve.Evaluate(direction.magnitude);
+
+        if (FinalSpeed > 30 && input.useJoystick == false)
+        {
+            playerRB.MovePosition(input.DirectMovement.targetPos);
+        }
+        else
+        {
+            playerRB.linearVelocity = direction.normalized * (FinalSpeed * magnitude);
+
+        }
     
-    
-        playerRB.linearVelocity = direction.normalized * (FinalSpeed * magnitude);
     }
     
 }
