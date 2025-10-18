@@ -15,7 +15,7 @@ public class GameplayState : StateBase<string>
 
         inGameMenu.Disable();
 
-        joystickRect.Enable();
+        moveSystem.enabled = true;
         playerHealthUi.Enable();
         menuButton.Enable();
         bossTimerUi.Enable();

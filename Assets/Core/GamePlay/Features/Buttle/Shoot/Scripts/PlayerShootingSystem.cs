@@ -114,6 +114,11 @@ public class PlayerShootingSystem : MonoBehaviour
 
     private static IEnumerable<Transform> GetTargets()
     {
+        if (Boss.Current != null && Boss.Current.IsVisible && Boss.Current.GetComponent<Health>().enabled)
+        {
+            yield return Boss.Current.transform;
+            yield break;
+        }
         foreach (var e in enemyCollection)
             if (e.isVisible)
                 yield return e.transform;

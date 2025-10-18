@@ -1,9 +1,11 @@
+using Unity.Mathematics;
 using UnityEngine;
 
+//автоматич переключаться в режам дальнего виденья когда X на границе экррана
 public class PirateCamera : MonoBehaviour
 {
     public CameraShake cameraShake;
-    public float deadZone = 0.1f;
+    public Vector2 deadZone;
     public Vector2 Offset;
     public float LerpSpeed = 5f;
     public float moveAheadDistance = 1;
@@ -21,21 +23,40 @@ public class PirateCamera : MonoBehaviour
         Transform cameraTransform = Camera.main.transform;
 
         Vector2 toPlayer = player.transform.position - cameraTransform.position;
-        if (Mathf.Abs(toPlayer.x) < deadZone && Mathf.Abs(toPlayer.y) < deadZone)
-        {
-            return;
-        }
+        Vector2 fromPlayer = cameraTransform.position - player.transform.position;
+
 
         // Calculate the new target position for the camera
-        Vector3 targetPosition = new Vector3(
-            player.transform.position.x + Offset.x,
-            player.transform.position.y + Offset.y,
-            cameraTransform.position.z
-        );
+
+        Vector3 targetPosition = player.transform.position + (Vector3)Offset;
+        targetPosition.z = cameraTransform.position.z;
+
 
         Vector3 aheadPosition = playerRB.linearVelocity;
         aheadDirection = Vector3.Lerp(aheadDirection, aheadPosition, Time.deltaTime * moveAheadBlend);
-        targetPosition += aheadDirection * moveAheadDistance;
+        Vector3 aheadOffcet = aheadDirection * moveAheadDistance;
+
+        // Рассчитываем разницу между позицией игрока и камерой (с учётом Offset)
+        Vector2 delta = (Vector2)(player.transform.position + (Vector3)Offset - cameraTransform.position);
+
+        if (Mathf.Abs(delta.x) > deadZone.x)
+        {
+            targetPosition.x = cameraTransform.position.x + (delta.x - Mathf.Sign(delta.x) * deadZone.x) + aheadOffcet.x;
+        }
+        else
+        {
+            targetPosition.x = cameraTransform.position.x;
+        }
+
+        if (Mathf.Abs(delta.y) > deadZone.y)
+        {
+            targetPosition.y = cameraTransform.position.y + (delta.y - Mathf.Sign(delta.y) * deadZone.y) + aheadOffcet.y;
+        }
+        else
+        {
+            targetPosition.y = cameraTransform.position.y;
+        }
+
 
         // Interpolate the camera towards the target position
         Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, Time.deltaTime * LerpSpeed);
@@ -50,5 +71,29 @@ public class PirateCamera : MonoBehaviour
 
         // Apply the final position to the camera
         cameraTransform.position = lerpedPosition + (Vector3)cameraShake.GetShakeOffset();
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (Camera.main == null || player == null)
+            return;
+
+        Transform cam = Camera.main.transform;
+
+        // Центр зоны рассчитывается с учётом смещения Offset
+        Vector3 center = player.transform.position + (Vector3)Offset;
+
+        // Гизмо для Offset
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(player.transform.position, center);
+        Gizmos.DrawSphere(center, 0.1f);
+
+
+        // Для наглядности также можно показать текущую позицию камеры
+        Vector3 size = new Vector3(deadZone.x * 2, deadZone.y * 2, 0);
+
+        // Рисуем зону dead zone
+        Gizmos.color = new Color(0, 1, 0, 0.3f);
+        Gizmos.DrawWireCube(transform.position, size);
     }
 }

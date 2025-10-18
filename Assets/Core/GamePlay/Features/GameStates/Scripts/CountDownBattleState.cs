@@ -18,7 +18,6 @@ public class CountDownBattleState : StateBase<string>
     {
         Debug.Log("CountDownEnterGameplayState OnEnter");
 
-        joystickRect.Enable();
         countdownScreen.Enable();
         timeSinseEnter = Time.unscaledTime;
     }

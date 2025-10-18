@@ -14,12 +14,12 @@ public class PlayerRotation : MonoBehaviour
 
     private void Update()
     {
-        if (input == null || player == null || input.Direction.x == 0)
+        if (moveSystem == null || player == null || moveSystem.Input.x == 0)
         {
             return;
         }
 
-        faceRight = input.Direction.x > 0;
+        faceRight = moveSystem.Input.x > 0;
         player.transform.localScale = new Vector3(faceRight ? 1 : -1, 1, 1);
         if (prevDir != faceRight)
         {

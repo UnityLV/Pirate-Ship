@@ -1,0 +1,163 @@
+using System;
+using Core.GamePlay.Features.Tools.Scripts;
+using Sirenix.OdinInspector;
+using UnityEngine;
+using UnityHFSM;
+
+public abstract class MoveState : State<MoveType>
+{
+    public abstract Vector2 Input { get; protected set; }
+    public abstract Vector2 DestanationPosition { get; }
+
+    public abstract void OnFixedLogic();
+}
+
+public class JoystickMoveState : MoveState
+{
+    public override Vector2 Input { get; protected set; }
+
+    public override Vector2 DestanationPosition => ((Input * ((velocity / 2) + 4)) + (Vector2)player.position);
+    private float velocity;
+
+    public override void OnEnter()
+    {
+        joystick.enabled = true;
+        joystick.Enable();
+
+        camera.deadZone = new Vector2(6, 10);
+        camera.LerpSpeed = 6;
+        camera.Offset = new Vector2(0, -4f);
+    }
+
+    public override void OnLogic()
+    {
+        Vector2 joystickInput = joystick.Input;
+        Vector2 newInput = Vector2.zero;
+
+        if (joystickInput == Vector2.zero)
+        {
+            //slow down with inertia
+            newInput = Vector3.Lerp(Input, Vector3.zero, Time.fixedDeltaTime * 5);
+        }
+        else
+        {
+            newInput = joystickInput;
+        }
+
+        Input = newInput;
+
+        //move X far from ship on speed increse
+        velocity = Mathf.Lerp(velocity, playerRB.linearVelocity.magnitude, 1f * Time.deltaTime);
+        if (playerRB.linearVelocity == Vector2.zero)
+        {
+            velocity = 0;
+        }
+
+        if (playerRB.linearVelocity.magnitude < velocity)
+        {
+            velocity = playerRB.linearVelocity.magnitude;
+        }
+    }
+
+    public override void OnFixedLogic()
+    {
+        float magnitude = playerMovement.speedCurve.Evaluate(Input.magnitude);
+
+        playerRB.linearVelocity = Input.normalized * (playerMovement.FinalSpeed * magnitude);
+    }
+
+    public override void OnExit()
+    {
+        joystick.enabled = false;
+        joystick.Disable();
+    }
+}
+
+public class DirectMoveState : MoveState
+{
+    public override Vector2 Input { get; protected set; }
+    private Vector2 targetPosition;
+
+    public override void OnEnter()
+    {
+        fingerDelta.enabled = true;
+        fingerDelta.deltaChanged += OnDeltaChanged;
+        targetPosition = player.position;
+        camera.deadZone = new Vector2(3, 9);
+        camera.LerpSpeed = 2;
+        camera.Offset = new Vector2(0, 6);
+    }
+
+    private void OnDeltaChanged(Vector2 screenDelta)
+    {
+        float currentUnitPerPixel = (Camera.main.orthographicSize * 2f) / Screen.height;
+
+        targetPosition += screenDelta * (currentUnitPerPixel);
+    }
+
+    public override Vector2 DestanationPosition => targetPosition;
+
+    public override void OnFixedLogic()
+    {
+        Input = targetPosition - (Vector2)player.position;
+
+
+        float magnitude = playerMovement.speedCurve.Evaluate(Input.magnitude);
+
+        playerRB.linearVelocity = Input.normalized * (playerMovement.FinalSpeed * magnitude);
+    }
+
+
+    public override void OnExit()
+    {
+        fingerDelta.enabled = false;
+        fingerDelta.deltaChanged -= OnDeltaChanged;
+    }
+}
+
+public class MoveSystem : MonoBehaviour
+{
+    private StateMachine<MoveType, MoveType> sm;
+    public Vector2 Input => ((MoveState)sm.ActiveState).Input;
+    public Vector2 DestanationPosition => ((MoveState)sm.ActiveState).DestanationPosition;
+    public float magnitude => Input.magnitude;
+
+    private void Awake()
+    {
+        sm = new StateMachine<MoveType, MoveType>();
+        sm.AddState(MoveType.Direct, new DirectMoveState());
+        sm.AddState(MoveType.Joystick, new JoystickMoveState());
+
+        sm.AddTriggerTransitionFromAny(MoveType.Joystick, MoveType.Joystick);
+        sm.AddTriggerTransitionFromAny(MoveType.Direct, MoveType.Direct);
+
+        sm.Init();
+    }
+
+    private void Update()
+    {
+        sm.OnLogic();
+    }
+
+    private void FixedUpdate()
+    {
+        ((MoveState)sm.ActiveState)?.OnFixedLogic();
+    }
+
+    [Button]
+    public void SwitchTo(MoveType type)
+    {
+        sm.Trigger(type);
+    }
+
+    public static implicit operator Vector2(MoveSystem moveSystem)
+    {
+        return moveSystem.Input!;
+    }
+}
+
+public enum MoveType
+{
+    Joystick,
+    Direct
+}

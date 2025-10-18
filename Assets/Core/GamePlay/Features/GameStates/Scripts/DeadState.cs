@@ -3,6 +3,7 @@ using System.Linq;
 using Core.GamePlay.Features.Tools.Scripts;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityHFSM;
 
 public class DeadState : StateBase<string>
@@ -22,7 +23,8 @@ public class DeadState : StateBase<string>
         {
             Debug.Log("DeadState OnEnter");
 
-            joystickRect.Disable();
+            moveSystem.enabled = false;
+
             menuButton.Disable();
 
             await Camera.main.DOOrthoSize(Camera.main.orthographicSize * deadOrtoSizeScaler, deadAnimationTime)

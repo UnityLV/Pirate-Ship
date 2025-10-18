@@ -21,8 +21,8 @@ public class Boss2Stages : BossStages
             shooting.bulletsSeparateAngle *= 1.1f;
             shooting.extraBulletsCount = 4;
             
-            shootingRing.FireRate *= 1.2f;
-            shootingRing.rotationSpeed *=  1.2f;
+            shootingRing.FireRate *= 1.4f;
+            shootingRing.rotationSpeed *=  2f;
         }
 
         if (index == 1)
@@ -31,7 +31,7 @@ public class Boss2Stages : BossStages
             shooting.extraBulletsCount = 6;
             
             shootingRing.FireRate *=  1.5f;
-            shootingRing.rotationSpeed *=  1.5f;
+            shootingRing.rotationSpeed *=  2f;
         }
     }
 }

@@ -13,12 +13,12 @@ public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
 
     private void Update()
     {
-        if (input == null || Linker.player == null)
+        if (moveSystem == null || Linker.player == null)
         {
             return;
         }
 
-        Vector3 direction = input.Direction;
+        Vector2 direction = moveSystem;
 
         float magnitude = direction.magnitude; //normalize magnitude
 

@@ -2586,7 +2586,7 @@ Transform:
   m_GameObject: {fileID: 496410190}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: -3.4, z: 0}
+  m_LocalPosition: {x: 0, y: 10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6785,7 +6785,6 @@ GameObject:
   - component: {fileID: 1305114392}
   - component: {fileID: 1305114393}
   - component: {fileID: 1305114394}
-  - component: {fileID: 1305114396}
   - component: {fileID: 1305114397}
   - component: {fileID: 1305114398}
   - component: {fileID: 1305114399}
@@ -6798,6 +6797,7 @@ GameObject:
   - component: {fileID: 1305114406}
   - component: {fileID: 1305114407}
   - component: {fileID: 1305114408}
+  - component: {fileID: 1305114409}
   m_Layer: 0
   m_Name: Scripts
   m_TagString: Untagged
@@ -6855,8 +6855,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0.0064048767
-      value: 0.06738281
+      time: 0
+      value: 0
       inSlope: 1.8973689
       outSlope: 1.8973689
       tangentMode: 0
@@ -7022,21 +7022,6 @@ MonoBehaviour:
   enemyPrefab: {fileID: 2390880416184559686, guid: a180d242a8c7098489b6b61bc0336ed0, type: 3}
   spawnInterval: 1
   randomFactor: 1
---- !u!114 &1305114396
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1305114378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d504cc4fba375746b5fb77e37a5ddd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Joystick: {fileID: 3881087802645133748}
-  DirectMovement: {fileID: 1305114408}
-  useJoystick: 0
 --- !u!114 &1305114397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7236,7 +7221,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3eab8a79fd614da38781b6202716ac79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirectMovement
-  _currentDelta: {x: 0, y: 0}
   _inputActions:
     m_Name: Input Actions
     m_Type: 0
@@ -7254,7 +7238,18 @@ MonoBehaviour:
       m_Action: Input Actions
       m_Flags: 0
     m_Flags: 0
-  targetPos: {x: 0, y: 0}
+--- !u!114 &1305114409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305114378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c5e7da926084fd4488f1e8f07e70776, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoveSystem
 --- !u!1 &1310519182
 GameObject:
   m_ObjectHideFlags: 0
@@ -10982,7 +10977,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 28
+  orthographic size: 30
   m_Depth: -13.7
   m_CullingMask:
     serializedVersion: 2
@@ -11043,9 +11038,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraShake: {fileID: 1985877673}
-  deadZone: 0.1
+  deadZone: {x: 6, y: 11}
   Offset: {x: 0, y: -4}
-  LerpSpeed: 7
+  LerpSpeed: 5
   moveAheadDistance: 0
   moveAheadBlend: 1
 --- !u!114 &1985877673
@@ -12792,7 +12787,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3881087802645133750}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42844a4fccbd54746b90cade4ff70f73, type: 3}
   m_Name: 

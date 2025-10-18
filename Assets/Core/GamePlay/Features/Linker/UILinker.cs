@@ -27,7 +27,6 @@ public class UILinker : MonoBehaviour
     public static RectTransform inGameMenu;
     public static RectTransform screenFade;
     public static RectTransform guideScreen;
-    public static RectTransform joystickRect;
     public static RectTransform countdownScreen;
     public static ButtonPressFlag menuButton;
     public static PopUp popUp;
@@ -47,7 +46,6 @@ public class UILinker : MonoBehaviour
         inGameMenu = _inGameMenu;
         screenFade = _fadeScreen;
         guideScreen = _guideScreen;
-        joystickRect = _joystick;
         countdownScreen = _countdownScreen;
         menuButton = _menuButton;
         popUp = _popUp;

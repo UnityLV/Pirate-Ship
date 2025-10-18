@@ -20,7 +20,9 @@ public class Linker : MonoBehaviour
 
     public static PlayerShootingSystem playerShootingSystem;
 
-    public static InputSystem input;//for future mouse input
+    public static MoveSystem moveSystem;//for future mouse input
+    public static Joystick joystick;
+    public static FingerDelta fingerDelta;
 
     public static BossSpawner bossSpawner;
     public static BossTimerTracker bossTimer;//calculate when spawn boss
@@ -31,6 +33,7 @@ public class Linker : MonoBehaviour
     public static CoinMagnet coinMagnet;
     public static GoldChestSpawnSystem goldChestSpawn;
     public static CameraShake cameraShake;
+    public static PirateCamera camera;
     
     public static PlayerCanonLevelsSystem playerCanonLevelSystem;//levels of damage
     public static GameStateMachine gamesStateMachine;

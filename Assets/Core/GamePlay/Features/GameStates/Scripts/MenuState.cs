@@ -16,7 +16,7 @@ public class MenuState : StateBase<string>
 
         inGameMenu.Enable();
 
-        joystickRect.Disable();
+        moveSystem.enabled = false;
         moneyText.transform.parent.Disable();
         playerHealthUi.Disable();
         menuButton.GetComponentInChildren<TMP_Text>().text = "Back to Game";
@@ -37,7 +37,7 @@ public class MenuState : StateBase<string>
 
         inGameMenu.Disable();
 
-        joystickRect.Enable();
+        moveSystem.enabled = true;
         moneyText.EnableParent();
         playerHealthUi.Enable();
         menuButton.GetComponentInChildren<TMP_Text>().text = "Menu";
