@@ -14,7 +14,7 @@ public class PlayerRotation : MonoBehaviour
 
     private void Update()
     {
-        if (moveSystem == null || player == null || moveSystem.Input.x == 0)
+        if (moveSystem == null || player == null  || moveSystem.Input.x == 0)
         {
             return;
         }

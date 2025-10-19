@@ -21,11 +21,12 @@ public class GameplayState : StateBase<string>
         bossTimerUi.Enable();
         moneyText.transform.parent.Enable();
         goldChestSpawn.StartSpawning();
+        inputTypeButton.Enable();
+        
         if (gamesStateMachine.enableSpawners)
         {
             EnableSpawners();
         }
-        
     }
 
     public override void OnExit()
@@ -33,7 +34,6 @@ public class GameplayState : StateBase<string>
         Debug.Log("GameplayState OnExit");
         if (bossTimerUi != null) bossTimerUi.Disable();
         goldChestSpawn.StopSpawning();
-
     }
 
     private static void EnableSpawners()

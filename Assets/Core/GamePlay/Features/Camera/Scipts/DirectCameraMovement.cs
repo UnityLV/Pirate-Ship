@@ -9,8 +9,7 @@ public class DirectCameraMovement : MonoBehaviour
     public float LerpSpeed = 5f;
 
 
-    public Vector3 cameraSize = new(Camera.main.orthographicSize * 2 * Camera.main.aspect,
-        Camera.main.orthographicSize * 2, 999);
+    public Vector3 cameraSize;
 
     private bool insideScreenLastTime;
     private Vector3 lerpedAdditionalDelta;
@@ -61,7 +60,7 @@ public class DirectCameraMovement : MonoBehaviour
             Vector2 fromCenterToDestanation = destanationPosition - transform.position;
             Vector2 fromPlayerToDestanation = moveSystem.ToDestanation;
   
-            originalAdditionalDelta = (playerInsideScreen ? fromPlayerToDestanation : fromCenterToDestanation) * (2);
+            originalAdditionalDelta = (playerInsideScreen ? fromPlayerToDestanation : fromCenterToDestanation) * (1);
             additionalDelta = originalAdditionalDelta;
             additionalDeltaT = 0;
         }

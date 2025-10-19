@@ -1,3 +1,4 @@
+using System;
 using Ami.BroAudio;
 using Ami.BroAudio.Runtime;
 using UnityEngine;
@@ -16,14 +17,15 @@ public class SoundFromEvents : MonoBehaviour
     public SoundID gameStarted;
     public SoundID menu;
     public SoundID gameplayBackground;
+    
 
     private void OnEnable()
     {
         BroAudio.LoadAllAssetsAsync(bossArrive);
-        
+
         var bgm = gameplayBackground.Play().AsBGM();
         bgm.SetTransition(Transition.CrossFade, 0.2f);
-        
+
         BossArriving += OnBossArriving;
         BossBattleStarted += OnBossBattleStarted;
         BossKilled += OnBossKilled;

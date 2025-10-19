@@ -19,6 +19,11 @@ public static class AutoPool
         return (pools[prefab] = new ObjectPool(prefab)).Get(position);
     }
 
+    public static void InitPool(this Poolable prefab, Transform parent)
+    {
+        pools[prefab] = new ObjectPool(prefab, parent.gameObject);
+    }
+
 
     public static void Dispose()
     {
@@ -34,14 +39,14 @@ public static class AutoPool
 public class ObjectPool : IDisposable
 {
     public ObjectPool<Poolable> pool;
-    private GameObject poolParent;
 
-    public ObjectPool(Poolable prefab)
+    public ObjectPool(Poolable prefab, GameObject? parentForParent = null)
     {
-        poolParent = new GameObject($"Pool of {prefab.gameObject.name}'s");
+        var parent = new GameObject($"Pool of {prefab.gameObject.name}'s");
+        parent.transform.SetParent(parentForParent?.transform, false);
         pool = new ObjectPool<Poolable>(() =>
         {
-            var result = Object.Instantiate(prefab, new Vector3(999, 999), Quaternion.identity, poolParent.transform);
+            var result = Object.Instantiate(prefab, new Vector3(999, 999), Quaternion.identity, parent.transform);
             result.returnMe += poolable => pool.Release(poolable);
 
             return result;
@@ -60,7 +65,6 @@ public class ObjectPool : IDisposable
     {
         var item = pool.Get();
         item.transform.position = position;
-
         item.gameObject.SetActive(true);
         return item;
     }

@@ -75,6 +75,7 @@ public class SpawnPoints : MonoBehaviour
 
         bossSpawnPoint = perimeterSpawnPoints.OrderByDescending(p => p.y).First(p => p.x >= 0);
         bossSpawnPoint.x = 0;
+        bossSpawnPoint.y += 10;
 
         Linker.nextSpawnPoint = GetNextSpawnPoint;
         Linker.nextFarSpawnPoint = GetNextFarSpawnPoint;
@@ -164,7 +165,7 @@ public class SpawnPoints : MonoBehaviour
         }
 
         Gizmos.color = Color.red;
-        Gizmos.DrawSphere(bossSpawnPoint + Camera.main.transform.position, 0.5f);
+        Gizmos.DrawSphere(bossSpawnPoint, 0.5f);
         
         foreach (Vector3 spawnPoint in perimeterSpawnPoints)
         {

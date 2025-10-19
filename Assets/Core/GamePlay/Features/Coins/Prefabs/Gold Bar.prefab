@@ -48,11 +48,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ff896226924746af855e5a31319937, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  toUiMovePrefab: {fileID: 741319696352674433, guid: 8efab9ca7c16c8b459951cfccfda0fdd, type: 3}
   rb: {fileID: 0}
   coinPickupSound:
     ID: 0
     _sourceAsset: {fileID: 0}
-    <DebugObject>k__BackingField: {fileID: 4747904451209173056, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
+    <DebugObject>k__BackingField: {fileID: 4747904451209173056}
   cost: 0
   magnetLinesStickForce: {x: 0, y: 0, z: 0}
 --- !u!58 &6446257313793011491

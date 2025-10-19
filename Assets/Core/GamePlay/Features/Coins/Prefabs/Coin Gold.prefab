@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ff896226924746af855e5a31319937, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  toUiMovePrefab: {fileID: 741319696352674433, guid: 8efab9ca7c16c8b459951cfccfda0fdd, type: 3}
   rb: {fileID: 8308150426128257055}
   coinPickupSound:
     ID: 805306371

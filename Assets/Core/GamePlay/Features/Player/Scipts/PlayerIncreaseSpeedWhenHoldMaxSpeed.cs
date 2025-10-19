@@ -13,7 +13,7 @@ public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
 
     private void Update()
     {
-        if (moveSystem == null || Linker.player == null)
+        if (moveSystem == null || Linker.player == null )
         {
             return;
         }

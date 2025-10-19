@@ -1,11 +1,14 @@
 ﻿using Ami.BroAudio;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class Coin : MonoBehaviour
 {
+    public Poolable toUiMovePrefab;
     public Rigidbody2D rb;
     public SoundID coinPickupSound;
 
+    [Button]
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject != player.gameObject)
@@ -13,6 +16,7 @@ public class Coin : MonoBehaviour
             return;
         }
 
+        toUiMovePrefab.InstantiateFromPool(transform.position);
         AddUserMoney(cost);
         gameObject.SetActive(false);
         BroAudio.Play(coinPickupSound, transform.position);

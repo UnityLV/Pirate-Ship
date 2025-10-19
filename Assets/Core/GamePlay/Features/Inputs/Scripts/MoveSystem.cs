@@ -9,6 +9,8 @@ public abstract class MoveState : State<MoveType>
     public abstract Vector2 Input { get; protected set; }
     public abstract Vector2 DestanationPosition { get; }
 
+    public abstract void TempDisable(bool disable);
+
     public abstract void OnFixedLogic();
 }
 
@@ -58,10 +60,14 @@ public class JoystickMoveState : MoveState
         }
     }
 
+    public override void TempDisable(bool disable)
+    {
+        joystick.gameObject.SetActive(!disable);
+    }
+
     public override void OnFixedLogic()
     {
         float magnitude = playerMovement.speedCurve.Evaluate(Input.magnitude);
-Debug.Log(Input.magnitude);
         playerRB.linearVelocity = Input.normalized * (playerMovement.FinalSpeed * magnitude);
     }
 
@@ -70,7 +76,6 @@ Debug.Log(Input.magnitude);
         joystick.enabled = false;
         joystick.Disable();
         joysticCamera.enabled = false;
-
     }
 }
 
@@ -93,9 +98,16 @@ public class DirectMoveState : MoveState
         float currentUnitPerPixel = (Camera.main.orthographicSize * 2f) / Screen.height;
 
         targetPosition += screenDelta * (currentUnitPerPixel) * 2;
+
+        targetPosition = bounds.ClosestPoint(targetPosition);
     }
 
     public override Vector2 DestanationPosition => targetPosition;
+
+    public override void TempDisable(bool disable)
+    {
+        fingerDelta.enabled = !disable;
+    }
 
     public override void OnFixedLogic()
     {
@@ -106,17 +118,15 @@ public class DirectMoveState : MoveState
         float magnitude = playerMovement.speedCurve.Evaluate(distanceToTarget);
 
         var playerMovementFinalSpeed = Input.normalized * (playerMovement.FinalSpeed * magnitude);
-   
+
         if (distanceToTarget < 0.3f)
         {
             playerRB.linearVelocity = Vector2.zero;
             return;
         }
-       
+
         playerRB.linearVelocity = playerMovementFinalSpeed;
     }
-    
-  
 
 
     public override void OnExit()
@@ -133,17 +143,29 @@ public class MoveSystem : MonoBehaviour
     public Vector2 Input => ((MoveState)sm.ActiveState).Input;
     public Vector3 DestanationPosition => ((MoveState)sm.ActiveState).DestanationPosition;
     public Vector3 ToDestanation => (Vector2)DestanationPosition - (Vector2)player.position;
+    public MoveType CurrentType => sm.ActiveStateName;
 
     private void Awake()
     {
-        sm = new StateMachine<MoveType, MoveType>();
-        sm.AddState(MoveType.Direct, new DirectMoveState());
+        sm = new StateMachine<MoveType, MoveType>(rememberLastState: true);
         sm.AddState(MoveType.Joystick, new JoystickMoveState());
+        sm.AddState(MoveType.Direct, new DirectMoveState());
 
         sm.AddTriggerTransitionFromAny(MoveType.Joystick, MoveType.Joystick);
         sm.AddTriggerTransitionFromAny(MoveType.Direct, MoveType.Direct);
 
-        sm.Init();
+        sm.OnEnter();
+    }
+
+    private void OnEnable()
+    {
+        ((MoveState)sm.ActiveState).TempDisable(false);
+    }
+
+    private void OnDisable()
+    {
+        ((MoveState)sm.ActiveState).TempDisable(true);
+
     }
 
     private void Update()

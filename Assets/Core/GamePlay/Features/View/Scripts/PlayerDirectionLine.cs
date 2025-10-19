@@ -14,7 +14,7 @@ public class PlayerDirectionLine : MonoBehaviour
             return;
         }
 
-        if (moveSystem.Input == Vector2.zero)
+        if (moveSystem.enabled == false || moveSystem.Input == Vector2.zero)
         {
             endOfLine.Disable();
         }

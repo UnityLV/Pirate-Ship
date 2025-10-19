@@ -17,7 +17,6 @@ public class BossSpawnAndArriveState : StateBase<string>
         Vector3 arrivePosition = CalculateBossArrivePosition(boss);
         float arriveTime = 4;
         //move boss
-        boss.transform.position = arrivePosition + Vector3.up * 10;
         boss.transform.DOMove(arrivePosition, arriveTime)
             .OnKill(() => { fsm.StateCanExit(); })
             .OnComplete(() => { fsm.StateCanExit(); })
@@ -51,6 +50,6 @@ public class BossSpawnAndArriveState : StateBase<string>
         //slide down fill boss height 
         Vector2 topCameraPosition = Camera.main.ViewportToWorldPoint(new Vector3(0.5f, 1, 0));
         float bossHeight = boss.GetComponentInChildren<Renderer>().bounds.size.y;
-        return topCameraPosition + Vector2.down * (bossHeight * 1.5f);
+        return topCameraPosition + Vector2.down * (bossHeight * 0.7f);
     }
 }

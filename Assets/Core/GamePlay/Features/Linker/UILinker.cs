@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[DefaultExecutionOrder(-999)]
 public class UILinker : MonoBehaviour
 {
     [SerializeField] private RectTransform _inGameMenu;
@@ -22,6 +23,7 @@ public class UILinker : MonoBehaviour
     [SerializeField] private Image _screenRed;
     [SerializeField] private Button _settingsButton;
     [SerializeField] private RectTransform _settings;
+    [SerializeField] private Button _inputType;
     
     
     public static RectTransform inGameMenu;
@@ -40,6 +42,7 @@ public class UILinker : MonoBehaviour
     public static Image redScreen;
     public static Button settingsButton;
     public static RectTransform settings;
+    public static Button inputTypeButton;
 
     private void Awake()
     {
@@ -59,5 +62,6 @@ public class UILinker : MonoBehaviour
         redScreen = _screenRed;
         settingsButton = _settingsButton;
         settings = _settings;
+        inputTypeButton = _inputType;
     }
 }

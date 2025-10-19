@@ -8,7 +8,7 @@ public class Poolable : MonoBehaviour
 {
     public event Action<Poolable> returnMe;
     private readonly List<Component> cachedComponents = new(5);
-    public int version;//we need this
+    [HideInInspector] public int version; //we need this
 
     private void OnDisable()
     {
