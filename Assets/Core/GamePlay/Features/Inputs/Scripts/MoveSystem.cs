@@ -22,6 +22,9 @@ public class JoystickMoveState : MoveState
     public override void OnEnter()
     {
         joystick.enabled = true;
+        joysticCamera.enabled = true;
+        directCamera.enabled = false;
+
         joystick.Enable();
     }
 
@@ -33,7 +36,7 @@ public class JoystickMoveState : MoveState
         if (joystickInput == Vector2.zero)
         {
             //slow down with inertia
-            newInput = Vector3.Lerp(Input, Vector3.zero, Time.fixedDeltaTime * 5);
+            newInput = Vector3.Lerp(Input, Vector3.zero, Time.fixedDeltaTime * 0.7f);
         }
         else
         {
@@ -58,7 +61,7 @@ public class JoystickMoveState : MoveState
     public override void OnFixedLogic()
     {
         float magnitude = playerMovement.speedCurve.Evaluate(Input.magnitude);
-
+Debug.Log(Input.magnitude);
         playerRB.linearVelocity = Input.normalized * (playerMovement.FinalSpeed * magnitude);
     }
 
@@ -66,6 +69,8 @@ public class JoystickMoveState : MoveState
     {
         joystick.enabled = false;
         joystick.Disable();
+        joysticCamera.enabled = false;
+
     }
 }
 
@@ -79,6 +84,8 @@ public class DirectMoveState : MoveState
         fingerDelta.enabled = true;
         fingerDelta.deltaChanged += OnDeltaChanged;
         targetPosition = player.position;
+        directCamera.enabled = true;
+        joysticCamera.enabled = false;
     }
 
     private void OnDeltaChanged(Vector2 screenDelta)
@@ -114,6 +121,7 @@ public class DirectMoveState : MoveState
 
     public override void OnExit()
     {
+        directCamera.enabled = false;
         fingerDelta.enabled = false;
         fingerDelta.deltaChanged -= OnDeltaChanged;
     }
@@ -125,7 +133,6 @@ public class MoveSystem : MonoBehaviour
     public Vector2 Input => ((MoveState)sm.ActiveState).Input;
     public Vector3 DestanationPosition => ((MoveState)sm.ActiveState).DestanationPosition;
     public Vector3 ToDestanation => (Vector2)DestanationPosition - (Vector2)player.position;
-    public float inputMagnitude => Input.magnitude;
 
     private void Awake()
     {

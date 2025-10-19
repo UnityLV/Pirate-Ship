@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
-  FireRate: 0.5
+  FireRate: 0.8
   BulletSpeed: 5
   extraBulletsCount: 12
   bulletsSeparateAngle: 30

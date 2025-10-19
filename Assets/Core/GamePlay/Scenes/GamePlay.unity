@@ -10898,6 +10898,7 @@ GameObject:
   - component: {fileID: 1985877672}
   - component: {fileID: 1985877671}
   - component: {fileID: 1985877673}
+  - component: {fileID: 1985877674}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -11018,6 +11019,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa800950ca2d4c14cadb0a8a1d72aeba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+--- !u!114 &1985877674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985877666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d97db2b1a12b4824ace6ea0d407d19cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JoysticCameraMovement
+  cameraShake: {fileID: 0}
+  deadZone: 0.1
+  Offset: {x: 0, y: -4}
+  LerpSpeed: 3
+  moveAheadDistance: 0
+  moveAheadBlend: 1
 --- !u!1 &2055273610 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3824920824273182314, guid: 5a19e4e2e706f834cbca58dee51710fe, type: 3}

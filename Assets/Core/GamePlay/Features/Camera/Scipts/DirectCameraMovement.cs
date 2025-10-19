@@ -5,18 +5,15 @@ using UnityEngine;
 //автоматич переключаться в режам дальнего виденья когда X на границе экррана
 public class DirectCameraMovement : MonoBehaviour
 {
-    public CameraShake cameraShake;
     public float deadEdge;
     public float LerpSpeed = 5f;
-    public float moveAheadDistance = 1;
-    public float moveAheadBlend = 1;
 
-    private Vector3 aheadDirection;
 
     public Vector3 cameraSize = new(Camera.main.orthographicSize * 2 * Camera.main.aspect,
         Camera.main.orthographicSize * 2, 999);
 
     private bool insideScreenLastTime;
+    private Vector3 lerpedAdditionalDelta;
     private Vector3 additionalDelta;
     private Vector3 originalAdditionalDelta;
     private float additionalDeltaT;
@@ -45,43 +42,26 @@ public class DirectCameraMovement : MonoBehaviour
         targetPosition.z = cameraTransform.position.z;
 
 
-        Vector3 aheadPosition = playerRB.linearVelocity;
-        aheadDirection = Vector3.Lerp(aheadDirection, aheadPosition, Time.deltaTime * moveAheadBlend);
-        Vector3 aheadOffcet = aheadDirection * moveAheadDistance;
+        float deltaTime = Time.deltaTime;
 
         // Рассчитываем разницу между позицией игрока и камерой (с учётом Offset)
-        Vector2 delta = (Vector2)((Vector3)destanationPosition - cameraTransform.position);
         var cameraBounds = new Bounds(transform.position, cameraSize - new Vector3(1, 1, 0) * deadEdge);
         bool insideScreen = cameraBounds.Contains(destanationPosition);
         bool playerInsideScreen = cameraBounds.Contains(player.position);
-        Debug.Log(insideScreen);
-        if (insideScreen)
-        {
-            targetPosition.x = cameraTransform.position.x;
-        }
-        else
-        {
-        }
 
         if (insideScreen)
         {
+            targetPosition.x = cameraTransform.position.x;
             targetPosition.y = cameraTransform.position.y;
-        }
-        else
-        {
+
         }
 
         if (insideScreen == false && insideScreenLastTime)
         {
             Vector2 fromCenterToDestanation = destanationPosition - transform.position;
             Vector2 fromPlayerToDestanation = moveSystem.ToDestanation;
-            float minMag = 20;
-            if (fromPlayerToDestanation.magnitude < minMag)
-            {
-                fromPlayerToDestanation = fromPlayerToDestanation.normalized * minMag;
-            }
-
-            originalAdditionalDelta = (playerInsideScreen ? fromPlayerToDestanation : fromCenterToDestanation) * (0.5f);
+  
+            originalAdditionalDelta = (playerInsideScreen ? fromPlayerToDestanation : fromCenterToDestanation) * (2);
             additionalDelta = originalAdditionalDelta;
             additionalDeltaT = 0;
         }
@@ -89,13 +69,13 @@ public class DirectCameraMovement : MonoBehaviour
         {
             if (insideScreen && additionalDeltaT < 1)
             {
-                additionalDelta = Vector3.Lerp(originalAdditionalDelta, Vector3.zero, additionalDeltaT += Time.deltaTime * 2);
+                additionalDelta = Vector3.Lerp(additionalDelta, Vector3.zero, additionalDeltaT += deltaTime * 0.1f);
             }
         }
 
-        targetPosition += additionalDelta;
+        targetPosition += lerpedAdditionalDelta = Vector3.Lerp(lerpedAdditionalDelta, additionalDelta,deltaTime * 5);
         // Interpolate the camera towards the target position
-        Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, Time.deltaTime * LerpSpeed);
+        Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, deltaTime * LerpSpeed);
 
         // Get the camera's half-size to calculate the correct clamping boundaries
         Camera cam = Camera.main;

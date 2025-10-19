@@ -23,6 +23,8 @@ public class Boss2Stages : BossStages
             
             shootingRing.FireRate *= 1.4f;
             shootingRing.rotationSpeed *=  2f;
+            shootingRing.BulletSpeed *= 1.1f;
+
         }
 
         if (index == 1)
@@ -32,6 +34,7 @@ public class Boss2Stages : BossStages
             
             shootingRing.FireRate *=  1.5f;
             shootingRing.rotationSpeed *=  2f;
+            shootingRing.BulletSpeed *= 1.2f;
         }
     }
 }
