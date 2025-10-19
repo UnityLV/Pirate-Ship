@@ -29,7 +29,7 @@ public class CameraShake : MonoBehaviour
     }
 
     // Получить текущий "шейковый" оффсет (можно добавить к финальной позиции камеры)
-    public Vector2 GetShakeOffset()
+    public Vector3 GetShakeOffset()
     {
         return shakeOffset;
     }

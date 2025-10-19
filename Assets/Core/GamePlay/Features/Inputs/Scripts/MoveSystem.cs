@@ -23,10 +23,6 @@ public class JoystickMoveState : MoveState
     {
         joystick.enabled = true;
         joystick.Enable();
-
-        camera.deadZone = new Vector2(6, 10);
-        camera.LerpSpeed = 6;
-        camera.Offset = new Vector2(0, -4f);
     }
 
     public override void OnLogic()
@@ -83,16 +79,13 @@ public class DirectMoveState : MoveState
         fingerDelta.enabled = true;
         fingerDelta.deltaChanged += OnDeltaChanged;
         targetPosition = player.position;
-        camera.deadZone = new Vector2(3, 9);
-        camera.LerpSpeed = 2;
-        camera.Offset = new Vector2(0, 6);
     }
 
     private void OnDeltaChanged(Vector2 screenDelta)
     {
         float currentUnitPerPixel = (Camera.main.orthographicSize * 2f) / Screen.height;
 
-        targetPosition += screenDelta * (currentUnitPerPixel);
+        targetPosition += screenDelta * (currentUnitPerPixel) * 2;
     }
 
     public override Vector2 DestanationPosition => targetPosition;
@@ -102,10 +95,21 @@ public class DirectMoveState : MoveState
         Input = targetPosition - (Vector2)player.position;
 
 
-        float magnitude = playerMovement.speedCurve.Evaluate(Input.magnitude);
+        float distanceToTarget = Input.magnitude;
+        float magnitude = playerMovement.speedCurve.Evaluate(distanceToTarget);
 
-        playerRB.linearVelocity = Input.normalized * (playerMovement.FinalSpeed * magnitude);
+        var playerMovementFinalSpeed = Input.normalized * (playerMovement.FinalSpeed * magnitude);
+   
+        if (distanceToTarget < 0.3f)
+        {
+            playerRB.linearVelocity = Vector2.zero;
+            return;
+        }
+       
+        playerRB.linearVelocity = playerMovementFinalSpeed;
     }
+    
+  
 
 
     public override void OnExit()
@@ -119,8 +123,9 @@ public class MoveSystem : MonoBehaviour
 {
     private StateMachine<MoveType, MoveType> sm;
     public Vector2 Input => ((MoveState)sm.ActiveState).Input;
-    public Vector2 DestanationPosition => ((MoveState)sm.ActiveState).DestanationPosition;
-    public float magnitude => Input.magnitude;
+    public Vector3 DestanationPosition => ((MoveState)sm.ActiveState).DestanationPosition;
+    public Vector3 ToDestanation => (Vector2)DestanationPosition - (Vector2)player.position;
+    public float inputMagnitude => Input.magnitude;
 
     private void Awake()
     {

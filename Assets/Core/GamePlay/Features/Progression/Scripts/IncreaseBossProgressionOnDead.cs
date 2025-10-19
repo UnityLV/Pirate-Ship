@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class IncreaseProgressionOnDead : MonoBehaviour, IDeadCallback
+public class IncreaseBossProgressionOnDead : MonoBehaviour, IDeadCallback
 {
     public void OnDead()
     {

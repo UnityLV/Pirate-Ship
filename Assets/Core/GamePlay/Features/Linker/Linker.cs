@@ -9,6 +9,7 @@ using Object = UnityEngine.Object;
 public class Linker : MonoBehaviour
 {
     public static GameBounds gameBounds;//границы камеры
+    public static Bounds bounds => gameBounds.bounds;
     public static Transform player;
     public static Rigidbody2D playerRB;
 
@@ -33,7 +34,7 @@ public class Linker : MonoBehaviour
     public static CoinMagnet coinMagnet;
     public static GoldChestSpawnSystem goldChestSpawn;
     public static CameraShake cameraShake;
-    public static PirateCamera camera;
+    public static DirectCameraMovement directCamera;
     
     public static PlayerCanonLevelsSystem playerCanonLevelSystem;//levels of damage
     public static GameStateMachine gamesStateMachine;
