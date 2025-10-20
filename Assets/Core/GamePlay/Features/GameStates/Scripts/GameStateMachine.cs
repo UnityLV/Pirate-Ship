@@ -1,8 +1,9 @@
-
 using UnityEngine;
 using UnityHFSM;
 
-    // монетки двигаются в экран
+
+//анимация смерти босса
+//появление босса после анимации смерти другого босса
 //Босс 3 финальный
 //финализация стиля UI расставить красиов всё
 //монетки исчезают
@@ -15,21 +16,24 @@ public class GameStateMachine : MonoBehaviour
 
     public bool enable;
     public bool enableSpawners;
+
     private void OnEnable()
     {
         if (enable == false) return;
         battle = new StateMachine(rememberLastState: true);
-        
+
         battle.AddState(nameof(GameplayState), new GameplayState());
         battle.AddState(nameof(EnemyClearingBeforeBossState), new EnemyClearingBeforeBossState(battle));
         battle.AddState(nameof(BossSpawnAndArriveState), new BossSpawnAndArriveState());
         battle.AddState(nameof(BossBattleState), new BossBattleState());
         battle.AddState(nameof(WinBossBattleState), new WinBossBattleState());
 
-        battle.AddTransition(nameof(GameplayState), nameof(EnemyClearingBeforeBossState),_ => bossTimer.elapsed);
-        battle.AddTransition(nameof(EnemyClearingBeforeBossState), nameof(BossSpawnAndArriveState), _ => enemyCollection.Count == 0);
+        battle.AddTransition(nameof(GameplayState), nameof(EnemyClearingBeforeBossState), _ => bossTimer.elapsed);
+        battle.AddTransition(nameof(EnemyClearingBeforeBossState), nameof(BossSpawnAndArriveState),
+            _ => enemyCollection.Count == 0);
         battle.AddTransition(nameof(BossSpawnAndArriveState), nameof(BossBattleState));
-        battle.AddTransition(nameof(BossBattleState), nameof(WinBossBattleState), _ => Boss.Current == null && playerHelath.Alive);
+        battle.AddTransition(nameof(BossBattleState), nameof(WinBossBattleState),
+            _ => Boss.Current == null && playerHelath.Alive);
         battle.AddTransition(nameof(WinBossBattleState), nameof(GameplayState));
 
         game = new StateMachine();
@@ -39,7 +43,7 @@ public class GameStateMachine : MonoBehaviour
         {
             game.AddState(nameof(EnterGameGuideState), new EnterGameGuideState());
         }
-        
+
         game.AddState(nameof(battle), battle);
         game.AddState(nameof(MenuState), new MenuState());
         game.AddState(nameof(CountDownBattleState), new CountDownBattleState());
@@ -48,12 +52,14 @@ public class GameStateMachine : MonoBehaviour
 
         game.AddTransition(nameof(InitState), nameof(battle));
         game.AddTransition(nameof(InitState), nameof(EnterGameGuideState));
-        game.AddTransition(nameof(EnterGameGuideState), nameof(battle), t => DragAndDropListener.IsTouchEnded() || EnterGameGuideState.Showed);
-        game.AddTransition(nameof(battle), nameof(MenuState), t => menuButton.IsPressed && battle.HasPendingTransition == false);
+        game.AddTransition(nameof(EnterGameGuideState), nameof(battle),
+            t => DragAndDropListener.IsTouchEnded() || EnterGameGuideState.Showed);
+        game.AddTransition(nameof(battle), nameof(MenuState),
+            t => menuButton.IsPressed && battle.HasPendingTransition == false);
 
         game.AddTransition(nameof(MenuState), nameof(CountDownBattleState), t => menuButton.IsPressed);
         game.AddTransition(nameof(CountDownBattleState), nameof(battle));
-        game.AddTransition(nameof(battle),nameof(DeadState),_ => playerHelath.currentHealth <= 0);
+        game.AddTransition(nameof(battle), nameof(DeadState), _ => playerHelath.currentHealth <= 0);
         game.AddTransition(nameof(DeadState), nameof(DeadScreenState));
 
         game.OnEnter();

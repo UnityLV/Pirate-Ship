@@ -4,7 +4,6 @@ using UnityHFSM;
 
 public class BossBattleState : StateBase<string>
 {
-   
     public BossBattleState() : base(false)
     {
     }
@@ -17,20 +16,11 @@ public class BossBattleState : StateBase<string>
 
         boss.EnableAllComponents();
 
-        if (boss.TryGetComponent(out Health health))
-        {
-            health.healthSlider = bossHelathSlider;
+        boss.LinkBossHealthToBossProgressSlider();
 
-            bossHelathSlider.value = bossHelathSlider.maxValue;
-            bossHelathSlider.Enable();
-
-            bossStatesSlider.TryEnableMarks(boss);
-        }
-        
         Event.BossBattleStarted?.Invoke(bossSpawner.LastSpawnedBossId);
     }
 
-  
 
     public override void OnExit()
     {

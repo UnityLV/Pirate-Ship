@@ -139,7 +139,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 1
+  m_Radius: 0.34
 --- !u!114 &2495659188588842706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,13 +185,20 @@ MonoBehaviour:
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 0.3
   BulletSpeed: 10
-  extraBulletsCount: 2
-  bulletsSeparateAngle: 20
-  bulletsOffcetAngle: 0
+  shoots: 0
+  ballsInOneShoot: 0
+  ringRadius: 0
+  bulletsSeparate: 20
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 0
   spawnOffset: 0.3
-  ignoreVisibility: 0
   rotationSpeed: 0
+  type: 0
   secondsBeforeAttackAnimationTrigger: 0.2
+  ignoreVisibility: 0
+  startWithDelay: 1
+  ignorePlayerTargeting: 0
+  value: 0
   animationTrigger:
     m_PersistentCalls:
       m_Calls:

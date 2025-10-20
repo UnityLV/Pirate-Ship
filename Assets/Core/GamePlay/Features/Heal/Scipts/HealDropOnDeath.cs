@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HealDropOnDeath : MonoBehaviour ,IDeadCallback
+public class HealDropOnDeath : MonoBehaviour ,IDeadCallbackReceiver
 {
     public Heal prefab;
     

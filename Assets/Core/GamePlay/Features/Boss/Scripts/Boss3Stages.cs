@@ -1,4 +1,4 @@
-
+using System;
 
 /// <summary>
 /// first stage shoot rings of projectile, shoot umbrella lines - create ring projectile shooting
@@ -6,16 +6,19 @@
 /// third stage start moving to player
 /// after dead, rise from dead and new secret stage with very hight speed, shoot rings by spread
 /// </summary>
-
 public class Boss3Stages : BossStages
 {
     public Shooting umbrella;
     public Shooting ring;
     public Shooting wave;
     public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
+
     protected override void EnterStage(int index)
     {
-        wave.BulletSpeed *= 1.5f;
+        wave.BulletSpeed *= 1.2f;
+        umbrella.BulletSpeed *= 1.2f;
+        ring.BulletSpeed *= 1.5f;
+
         wave.Shoot();
         switch (index)
         {
@@ -23,16 +26,15 @@ public class Boss3Stages : BossStages
                 umbrella.FireRate *= 1.3f;
                 ring.ringRadius *= 1.2f;
                 ring.ballsInOneShoot += 4;
-                gameObject.AddComponent<EnemyMovement>().speed = 3;
+                gameObject.AddComponent<EnemyMovement>().speed = 1;
 
                 break;
-            
+
             case 1:
                 umbrella.FireRate *= 1.3f;
                 ring.ringRadius *= 1.2f;
                 ring.ballsInOneShoot += 4;
-
-                gameObject.GetComponent<EnemyMovement>().speed = 7;
+                gameObject.GetComponent<EnemyMovement>().speed = 3;
                 break;
         }
     }

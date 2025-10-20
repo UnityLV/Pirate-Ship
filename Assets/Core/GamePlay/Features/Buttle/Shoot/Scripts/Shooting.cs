@@ -24,7 +24,6 @@ public class Shooting : MonoBehaviour
     public float shootsOffcetAngle = 0;
     public float shootsSeparateAngle = 0;
     public float spawnOffset = 0.2f;
-    private float fireCooldown = 1;
 
     public float rotationSpeed = 0;
     public ShootingType type;
@@ -39,6 +38,7 @@ public class Shooting : MonoBehaviour
     public UnityEvent onShoot;
     public static float Value;
     private VisibleCheck visibleCheck;
+    private float fireCooldown = 1;
 
     private void Awake()
     {

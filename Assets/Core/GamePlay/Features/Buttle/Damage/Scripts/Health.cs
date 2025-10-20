@@ -73,7 +73,7 @@ public class Health : MonoBehaviour
 
     private void Die()
     {
-        foreach (var callback in GetComponents<IDeadCallback>())
+        foreach (var callback in GetComponents<IDeadCallbackReceiver>())
         {
             callback.OnDead();
         }
@@ -103,7 +103,7 @@ public class Health : MonoBehaviour
     }
 }
 
-public interface IDeadCallback
+public interface IDeadCallbackReceiver
 {
     void OnDead();
 }

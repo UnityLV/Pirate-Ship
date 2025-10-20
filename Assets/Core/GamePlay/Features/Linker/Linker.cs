@@ -36,6 +36,7 @@ public class Linker : MonoBehaviour
     public static CameraShake cameraShake;
     public static DirectCameraMovement directCamera;
     public static JoysticCameraMovement joysticCamera;
+    public static Vector3 cameraMoveDelta;
     
     public static PlayerCanonLevelsSystem playerCanonLevelSystem;//levels of damage
     public static GameStateMachine gamesStateMachine;

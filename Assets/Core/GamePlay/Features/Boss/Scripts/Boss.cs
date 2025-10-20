@@ -14,6 +14,9 @@ public class Boss : MonoBehaviour
 
     private void OnDestroy()
     {
-        Current = null;
+        if (Current == this)
+        {
+            Current = null;
+        }
     }
 }

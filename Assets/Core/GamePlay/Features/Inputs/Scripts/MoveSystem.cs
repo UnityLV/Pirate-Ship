@@ -97,7 +97,7 @@ public class DirectMoveState : MoveState
     {
         float currentUnitPerPixel = (Camera.main.orthographicSize * 2f) / Screen.height;
 
-        targetPosition += screenDelta * (currentUnitPerPixel) * 2;
+        targetPosition += screenDelta * (currentUnitPerPixel) * 1;
 
         targetPosition = bounds.ClosestPoint(targetPosition);
     }

@@ -10,6 +10,11 @@ public class CoinMoveToUi : MonoBehaviour
     private Vector3 direction;
     private float speed => 3950;
 
+    private void Awake()
+    {
+        Event.EnteringMenu += DisableMy;
+    }
+
     private async void OnEnable()
     {
         await UniTask.NextFrame(destroyCancellationToken);//не знаю почему, но в первом кадре инвалиндные данные о позиции
@@ -18,10 +23,16 @@ public class CoinMoveToUi : MonoBehaviour
 
     private void Update()
     {
-        transform.localPosition += direction.normalized * (Time.deltaTime * speed);
+
+        transform.localPosition += (direction.normalized * (Time.deltaTime * speed));
         if ((transform.position - moneyText.transform.position).sqrMagnitude < speed / 20)
         {
-            this.Disable();
+            DisableMy();
         }
+    }
+
+    private void DisableMy()
+    {
+        this.Disable();
     }
 }

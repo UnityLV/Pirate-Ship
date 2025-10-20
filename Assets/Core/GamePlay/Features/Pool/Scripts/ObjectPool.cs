@@ -40,14 +40,19 @@ public class ObjectPool : IDisposable
 {
     public ObjectPool<Poolable> pool;
 
-    public ObjectPool(Poolable prefab, GameObject? parentForParent = null)
+    public ObjectPool(Poolable prefab, GameObject parentForParent = null)
     {
         var parent = new GameObject($"Pool of {prefab.gameObject.name}'s");
         parent.transform.SetParent(parentForParent?.transform, false);
         pool = new ObjectPool<Poolable>(() =>
         {
-            var result = Object.Instantiate(prefab, new Vector3(999, 999), Quaternion.identity, parent.transform);
+            Poolable result = Object.Instantiate(prefab, new Vector3(999, 999), Quaternion.identity, parent.transform);
             result.returnMe += poolable => pool.Release(poolable);
+
+            if (result == null)
+            {
+                throw new NullReferenceException("В ПРОЦЕССЕ ОСОЗНАНИЯ КАК ЭТО ВОЗМОЖНО");
+            }
 
             return result;
         }, actionOnDestroy: p =>
@@ -63,7 +68,11 @@ public class ObjectPool : IDisposable
 
     public Poolable Get(Vector3 position)
     {
-        var item = pool.Get();
+        Poolable item = pool.Get();
+        if (item == null)
+        {
+            throw new NullReferenceException("В ПРОЦЕССЕ ОСОЗНАНИЯ КАК ЭТО ВОЗМОЖНО");
+        }
         item.transform.position = position;
         item.gameObject.SetActive(true);
         return item;

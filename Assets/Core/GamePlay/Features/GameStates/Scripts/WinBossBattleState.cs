@@ -13,8 +13,6 @@ public class WinBossBattleState : StateBase<string>
         Event.BossKilled?.Invoke(bossSpawner.LastSpawnedBossId);
     }
 
-  
-
     public override void OnExit()
     {
         Debug.Log("WinBossBattleState OnExit");

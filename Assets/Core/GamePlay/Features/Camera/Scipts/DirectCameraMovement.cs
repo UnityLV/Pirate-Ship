@@ -84,9 +84,11 @@ public class DirectCameraMovement : MonoBehaviour
         lerpedPosition.x = Mathf.Clamp(lerpedPosition.x, gameBounds.minX + camWidth, gameBounds.maxX - camWidth);
         lerpedPosition.y = Mathf.Clamp(lerpedPosition.y, gameBounds.minY + camHeight, gameBounds.maxY - camHeight);
 
+        cameraMoveDelta = lerpedPosition - cameraTransform.position;
         // Apply the final position to the camera
         cameraTransform.position = lerpedPosition + (Vector3)cameraShake.GetShakeOffset();
         insideScreenLastTime = insideScreen;
+
     }
 
     private void OnDrawGizmos()

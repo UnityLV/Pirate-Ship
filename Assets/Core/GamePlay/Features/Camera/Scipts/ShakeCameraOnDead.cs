@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShakeCameraOnDead : MonoBehaviour, IDeadCallback
+public class ShakeCameraOnDead : MonoBehaviour, IDeadCallbackReceiver
 {
     public void OnDead()
     {
