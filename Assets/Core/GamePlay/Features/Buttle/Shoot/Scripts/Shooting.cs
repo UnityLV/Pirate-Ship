@@ -1,28 +1,44 @@
 ﻿using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
+
+public enum ShootingType
+{
+    Round,
+    Wall,
+    Ring
+}
 
 public class Shooting : MonoBehaviour
 {
     public Poolable bulletPrefab;
     public float FireRate;
     public float BulletSpeed;
-    public int extraBulletsCount;
-    public float bulletsSeparateAngle = 20;
-    public float bulletsOffcetAngle = 0;
+    public int shoots;
+    public int ballsInOneShoot;
+    public float ringRadius;
+    public float bulletsSeparate = 20;
+    public float shootsOffcetAngle = 0;
+    public float shootsSeparateAngle = 0;
     public float spawnOffset = 0.2f;
     private float fireCooldown = 1;
-    private VisibleCheck visibleCheck;
+
+    public float rotationSpeed = 0;
+    public ShootingType type;
+    public float secondsBeforeAttackAnimationTrigger;
+
+    private bool animationTriggered;
     public bool ignoreVisibility;
     public bool startWithDelay = true;
-    public float rotationSpeed = 0;
-    public bool wall;
-    public float secondsBeforeAttackAnimationTrigger;
+    public bool ignorePlayerTargeting;
+    [Range(0, 5)] public float value;
     public UnityEvent animationTrigger;
     public UnityEvent onShoot;
-    private bool animationTriggered;
+    public static float Value;
+    private VisibleCheck visibleCheck;
 
     private void Awake()
     {
@@ -32,6 +48,7 @@ public class Shooting : MonoBehaviour
 
     private void Update()
     {
+        Value = value;
         if (player == null || bulletPrefab == null)
         {
             return;
@@ -65,11 +82,12 @@ public class Shooting : MonoBehaviour
 
         if (rotationSpeed != 0)
         {
-            bulletsOffcetAngle += rotationSpeed * Time.deltaTime;
+            shootsOffcetAngle += rotationSpeed * Time.deltaTime;
         }
     }
 
-    private void Shoot()
+    [Button]
+    public void Shoot()
     {
         Vector2 playerPosition = player.position;
 
@@ -80,43 +98,108 @@ public class Shooting : MonoBehaviour
 
         Vector2 enemyPosition = transform.position;
         Vector2 toPlayerDirection = playerPosition - enemyPosition;
-        ShootWithAngle(transform.position, toPlayerDirection, bulletsOffcetAngle);
-        if (wall)
+        if (ignorePlayerTargeting)
         {
-            float nextAngle = bulletsSeparateAngle;
+            toPlayerDirection = Vector2.down;
+        }
 
-            for (int i = 0; i < extraBulletsCount; i++)
+        Vector2 toPlayerDirectionN = toPlayerDirection.normalized;
+
+
+        switch (type)
+        {
+            case ShootingType.Round:
             {
-                Vector3 offcet = Vector3.Cross(Vector3.forward, toPlayerDirection.normalized);
+                ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle);
+                float nextAngle = shootsSeparateAngle;
 
-                if (i % 2 == 0)
+                for (int i = 0; i < ballsInOneShoot; i++)
                 {
-                    ShootWithAngle(transform.position + (offcet * nextAngle), toPlayerDirection, bulletsOffcetAngle);
-                }
-                else
-                {
-                    ShootWithAngle(transform.position - (offcet * nextAngle), toPlayerDirection, bulletsOffcetAngle);
-                    nextAngle += bulletsSeparateAngle;
+                    if (i % 2 == 0)
+                    {
+                        ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle + nextAngle);
+                    }
+                    else
+                    {
+                        ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle - nextAngle);
+                        nextAngle += shootsSeparateAngle;
+                    }
                 }
             }
-        }
-        else
-        {
-            float nextAngle = bulletsSeparateAngle;
-
-            for (int i = 0; i < extraBulletsCount; i++)
+                break;
+            case ShootingType.Wall:
             {
-                if (i % 2 == 0)
+                float offsetAngle = 0;
+                float angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
+                angle += (shootsOffcetAngle) * Mathf.Deg2Rad;
+                toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
+
+                for (int j = 0; j < shoots; j++)
                 {
-                    ShootWithAngle(transform.position, toPlayerDirection, bulletsOffcetAngle + nextAngle);
-                }
-                else
-                {
-                    ShootWithAngle(transform.position, toPlayerDirection, bulletsOffcetAngle - nextAngle);
-                    nextAngle += bulletsSeparateAngle;
+                    ShootWithAngle(transform.position, toPlayerDirectionN, 0);
+                    float wallBallDistance = bulletsSeparate;
+                    Vector3 offcet = Vector3.Cross(Vector3.forward, toPlayerDirectionN);
+                    for (int i = 0; i < ballsInOneShoot - 1; i++)
+                    {
+                        if (i % 2 == 0)
+                        {
+                            ShootWithAngle(transform.position + (offcet * wallBallDistance), toPlayerDirectionN, 0);
+                        }
+                        else
+                        {
+                            ShootWithAngle(transform.position - (offcet * wallBallDistance), toPlayerDirectionN, 0);
+                            wallBallDistance += bulletsSeparate;
+                        }
+                    }
+
+
+                    angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
+                    angle += (shootsSeparateAngle) * Mathf.Deg2Rad;
+                    toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
                 }
             }
+                break;
+            case ShootingType.Ring:
+
+                float nextAngle2 = 0;
+
+
+                for (int i = 0; i < shoots; i++)
+                {
+                    float angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
+                    if (i > 0)
+                    {
+                        angle += (shootsSeparateAngle) * Mathf.Deg2Rad;
+                    }
+
+                    if (i == 0)
+                    {
+                        angle += shootsOffcetAngle * Mathf.Deg2Rad;
+                    }
+                    toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
+
+                    //create ring form from projectine in same direction
+                    Vector3 centerOfRing = toPlayerDirectionN * ringRadius;
+                    Vector2 offset = transform.position - centerOfRing;
+                    float startAngle = Mathf.Atan2(offset.y, offset.x);
+                    float angleStep = (2 * Mathf.PI) / ballsInOneShoot;
+
+                    for (int j = 0; j < ballsInOneShoot; j++)
+                    {
+                        float thisAngle = (angleStep * (j + 1)) + startAngle;
+
+                        float x = centerOfRing.x + Mathf.Cos(thisAngle) * ringRadius;
+                        float y = centerOfRing.y + Mathf.Sin(thisAngle) * ringRadius;
+
+                        ShootWithAngle(transform.position - (new Vector3(x, y)), toPlayerDirectionN, 0);
+                    }
+                }
+
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
         }
+
 
         onShoot.Invoke();
     }

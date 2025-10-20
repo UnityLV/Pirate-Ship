@@ -18,8 +18,8 @@ public class Boss2Stages : BossStages
     {
         if (index == 0)
         {
-            shooting.bulletsSeparateAngle *= 1.1f;
-            shooting.extraBulletsCount = 4;
+            shooting.bulletsSeparate *= 1.1f;
+            shooting.shoots = 4;
             
             shootingRing.FireRate *= 1.4f;
             shootingRing.rotationSpeed *=  2f;
@@ -29,8 +29,8 @@ public class Boss2Stages : BossStages
 
         if (index == 1)
         {
-            shooting.bulletsSeparateAngle *= 1.1f;
-            shooting.extraBulletsCount = 6;
+            shooting.bulletsSeparate *= 1.1f;
+            shooting.shoots = 6;
             
             shootingRing.FireRate *=  1.5f;
             shootingRing.rotationSpeed *=  2f;

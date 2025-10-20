@@ -15,15 +15,15 @@
         if (index == 0)
         {
             shooting.FireRate = 2;
-            shooting.extraBulletsCount = 7;
-            shooting.bulletsSeparateAngle = 45;
+            shooting.shoots = 7;
+            shooting.bulletsSeparate = 45;
         }
 
         if (index == 1)
         {
             shooting.FireRate = 3;
-            shooting.extraBulletsCount = 7;
-            shooting.bulletsSeparateAngle = 45;
+            shooting.shoots = 7;
+            shooting.bulletsSeparate = 45;
             shooting.rotationSpeed = 45;
         }
        

@@ -194,6 +194,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1995686}
   m_CullTransparentMesh: 1
+--- !u!1 &4195320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4195321}
+  - component: {fileID: 4195322}
+  m_Layer: 13
+  m_Name: BulletBorder_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4195321
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4195320}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1985877669}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!68 &4195322
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4195320}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: 24.52805, y: 46.948574}
+  - {x: 24.337053, y: -62.907845}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!1 &6905362
 GameObject:
   m_ObjectHideFlags: 0
@@ -539,11 +614,8 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: 35.65808, y: 47.468582}
-  - {x: -33.904312, y: 46.554756}
-  - {x: -37.000137, y: -50.339832}
-  - {x: 36.295116, y: -53.131874}
-  - {x: 38.252975, y: 53.38008}
+  - {x: -23.053068, y: 48.248608}
+  - {x: -22.724043, y: -58.227737}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
@@ -2738,7 +2810,7 @@ Transform:
   m_GameObject: {fileID: 496410190}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -10, z: 0}
+  m_LocalPosition: {x: 0.12, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2793,7 +2865,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 496410190}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -2821,7 +2893,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.81
+  m_Radius: 0.7
 --- !u!114 &496410196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6880,9 +6952,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinsDebug
   coinDropOnDeath: {fileID: 1292952997}
-  spawnInterval: 1
-  distance: 2
-  edge: 1
+  spawnInterval: 0.28
+  distance: 19.1
+  edge: 0
 --- !u!1 &1301218665
 GameObject:
   m_ObjectHideFlags: 0
@@ -9228,63 +9300,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!1001 &1513677189
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4747904451209173056, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_Name
-      value: Coin Silver
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -10
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.21747656
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247398064121998940, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 72d662b97d2dd534a9bdfd28fd8c48e6, type: 3}
 --- !u!1 &1526591223
 GameObject:
   m_ObjectHideFlags: 0
@@ -11219,6 +11234,7 @@ Transform:
   m_Children:
   - {fileID: 310238634}
   - {fileID: 75850865}
+  - {fileID: 4195321}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1985877671
@@ -12422,7 +12438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthSlider: {fileID: 0}
   simpleHealthSlizer: {fileID: 0}
-  maxHealth: 2000
+  maxHealth: 300
   currentHealth: 0
 --- !u!114 &1422647856219637555
 MonoBehaviour:
@@ -12450,16 +12466,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 1
-  BulletSpeed: 8
-  extraBulletsCount: 2
-  bulletsSeparateAngle: 1
-  bulletsOffcetAngle: 0
-  spawnOffset: 0.2
-  ignoreVisibility: 1
-  startWithDelay: 1
-  rotationSpeed: 0
-  wall: 1
+  BulletSpeed: 9
+  shoots: 1
+  ballsInOneShoot: 20
+  ringRadius: 0
+  bulletsSeparate: 0
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 30
+  spawnOffset: 1
+  rotationSpeed: 11
+  type: 0
   secondsBeforeAttackAnimationTrigger: 0
+  ignoreVisibility: 1
+  startWithDelay: 0
+  ignorePlayerTargeting: 1
+  value: 0.24
   animationTrigger:
     m_PersistentCalls:
       m_Calls: []
@@ -13414,13 +13435,16 @@ GameObject:
   - component: {fileID: 1422647856219637555}
   - component: {fileID: 2961481090756282365}
   - component: {fileID: 224055449277768707}
+  - component: {fileID: 8885979583634156003}
+  - component: {fileID: 8885979583634156004}
+  - component: {fileID: 8885979583634156005}
   m_Layer: 7
   m_Name: Boss 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5769128507304816903 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7550853040720571599, guid: 0ef3ef82819187a4dbd24c80ede2ab56, type: 3}
@@ -13494,7 +13518,7 @@ Transform:
   m_GameObject: {fileID: 4597084149167935324}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.8128, y: 5.96243, z: 0}
+  m_LocalPosition: {x: 0, y: 18.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13609,6 +13633,92 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damageAmount: 1
   applyPlayerDamageIncrement: 0
+--- !u!114 &8885979583634156003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4597084149167935324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0c16d55e4bb42b399f24311245571ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss3Stages
+  health: {fileID: 1017516220492294879}
+  umbrella: {fileID: 1441951559570975345}
+  ring: {fileID: 8885979583634156004}
+  wave: {fileID: 8885979583634156005}
+--- !u!114 &8885979583634156004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4597084149167935324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shooting
+  bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  FireRate: 0.9
+  BulletSpeed: 13
+  shoots: 1
+  ballsInOneShoot: 9
+  ringRadius: 2.5
+  bulletsSeparate: 0
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 0
+  spawnOffset: 0.2
+  rotationSpeed: 0
+  type: 2
+  secondsBeforeAttackAnimationTrigger: 0
+  ignoreVisibility: 1
+  startWithDelay: 0
+  ignorePlayerTargeting: 0
+  value: 0
+  animationTrigger:
+    m_PersistentCalls:
+      m_Calls: []
+  onShoot:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8885979583634156005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4597084149167935324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shooting
+  bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  FireRate: 0
+  BulletSpeed: 5
+  shoots: 1
+  ballsInOneShoot: 20
+  ringRadius: 0
+  bulletsSeparate: 1
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 18
+  spawnOffset: 3
+  rotationSpeed: 0
+  type: 1
+  secondsBeforeAttackAnimationTrigger: 0
+  ignoreVisibility: 1
+  startWithDelay: 1
+  ignorePlayerTargeting: 0
+  value: 0
+  animationTrigger:
+    m_PersistentCalls:
+      m_Calls: []
+  onShoot:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -13625,4 +13735,3 @@ SceneRoots:
   - {fileID: 1346129726}
   - {fileID: 1002251707}
   - {fileID: 8278670247055949291}
-  - {fileID: 1513677189}
