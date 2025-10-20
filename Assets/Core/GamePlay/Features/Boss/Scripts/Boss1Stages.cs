@@ -16,14 +16,14 @@
         {
             shooting.FireRate = 2;
             shooting.shoots = 7;
-            shooting.bulletsSeparate = 45;
+            shooting.shootsSeparateAngle = 45;
         }
 
         if (index == 1)
         {
             shooting.FireRate = 3;
             shooting.shoots = 7;
-            shooting.bulletsSeparate = 45;
+            shooting.shootsSeparateAngle = 45;
             shooting.rotationSpeed = 45;
         }
        

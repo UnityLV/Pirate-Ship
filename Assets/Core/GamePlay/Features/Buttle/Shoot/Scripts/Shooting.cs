@@ -113,7 +113,7 @@ public class Shooting : MonoBehaviour
                 ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle);
                 float nextAngle = shootsSeparateAngle;
 
-                for (int i = 0; i < ballsInOneShoot; i++)
+                for (int i = 0; i < shoots; i++)
                 {
                     if (i % 2 == 0)
                     {

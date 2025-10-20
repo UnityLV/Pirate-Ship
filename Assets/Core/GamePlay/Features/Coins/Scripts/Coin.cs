@@ -11,6 +11,11 @@ public class Coin : MonoBehaviour
     [Button]
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other == null)//from button
+        {
+            other = player.GetComponent<Collider2D>();
+        }
+        
         if (other.gameObject != player.gameObject)
         {
             return;

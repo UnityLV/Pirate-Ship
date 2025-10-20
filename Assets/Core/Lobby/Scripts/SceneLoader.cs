@@ -67,7 +67,7 @@ public class SceneLoader : MonoBehaviour
         // 3. Unload the current Lobby scene
         // It's important to do this after the transition scene is loaded
         yield return SceneManager.UnloadSceneAsync(fromScene);
-
+        yield return new WaitForSecondsRealtime(0.1f);
         // 4. Start loading the Gameplay scene asynchronously
         // The "additive" mode allows it to load in the background
         AsyncOperation sceneLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);

@@ -59,8 +59,9 @@ public class DirectCameraMovement : MonoBehaviour
         {
             Vector2 fromCenterToDestanation = destanationPosition - transform.position;
             Vector2 fromPlayerToDestanation = moveSystem.ToDestanation;
-  
-            originalAdditionalDelta = (playerInsideScreen ? fromPlayerToDestanation : fromCenterToDestanation) * (0.5f);
+
+            float jumpScale = 2;
+            originalAdditionalDelta = (playerInsideScreen ? fromPlayerToDestanation : fromCenterToDestanation) * (jumpScale);
             additionalDelta = originalAdditionalDelta;
             additionalDeltaT = 0;
         }

@@ -39,7 +39,7 @@ public class CoinDropSource : MonoBehaviour
     private async void SetKinematic(Rigidbody2D rb)
     {
         rb.bodyType = RigidbodyType2D.Dynamic;
-        await UniTask.WaitForSeconds(2f, cancellationToken: destroyCancellationToken);
+        await UniTask.WaitForSeconds(2f, cancellationToken: destroyCancellationToken).SuppressCancellationThrow();
         rb.bodyType = RigidbodyType2D.Kinematic;
     }
 }

@@ -165,13 +165,20 @@ MonoBehaviour:
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 1.5
   BulletSpeed: 10
-  extraBulletsCount: 3
-  bulletsSeparateAngle: 90
-  bulletsOffcetAngle: 0
+  shoots: 4
+  ballsInOneShoot: 1
+  ringRadius: 0
+  bulletsSeparate: 0
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 90
   spawnOffset: 0.2
-  ignoreVisibility: 1
   rotationSpeed: 0
+  type: 0
   secondsBeforeAttackAnimationTrigger: 0
+  ignoreVisibility: 1
+  startWithDelay: 0
+  ignorePlayerTargeting: 0
+  value: 0
   animationTrigger:
     m_PersistentCalls:
       m_Calls: []
@@ -202,6 +209,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b8bc38a3a35499eb5a263213cc0afc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speed: 0
 --- !u!114 &2699897510549444670
 MonoBehaviour:
   m_ObjectHideFlags: 0
