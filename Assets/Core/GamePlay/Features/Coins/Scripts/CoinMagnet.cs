@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
@@ -27,9 +28,10 @@ public class CoinMagnet : MonoBehaviour
         for (int i = attractedCoins.Count - 1; i >= 0; i--)
         {
             Coin coin = attractedCoins[i];
-            if (coin == null)
+            if (coin == null || coin.gameObject.activeSelf == false)
             {
-                attractedCoins.RemoveAt(i);
+                attractedCoins[i] = attractedCoins.Last();
+                attractedCoins.RemoveAt(attractedCoins.Count - 1);
                 continue;
             }
 
@@ -83,7 +85,8 @@ public class CoinMagnet : MonoBehaviour
             coin.magnetLinesStickForce = newMagnetData;
             if (coin.rb.bodyType == RigidbodyType2D.Kinematic)
             {
-                coin.rb.MovePosition(coin.rb.position + (direction.normalized * force * Time.fixedDeltaTime * distanceScale) +
+                coin.rb.MovePosition(coin.rb.position +
+                                     (direction.normalized * force * Time.fixedDeltaTime * distanceScale) +
                                      newMagnetData);
             }
             else
@@ -157,15 +160,6 @@ public class CoinMagnet : MonoBehaviour
         if (coin != null)
         {
             attractedCoins.Add(coin);
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        Coin coin = collision.GetComponent<Coin>();
-        if (coin != null)
-        {
-            attractedCoins.Remove(coin);
         }
     }
 }

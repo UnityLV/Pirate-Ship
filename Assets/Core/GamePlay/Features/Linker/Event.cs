@@ -12,6 +12,7 @@ public static class Event
     
     public static Action<int> PlayerDamageTaken; // amount
     public static Action EnemyKilled;
+    public static Action PlayerDead;
 
     public static Action UserDataUpdated;
     public static Action UserMoneyUpdated;

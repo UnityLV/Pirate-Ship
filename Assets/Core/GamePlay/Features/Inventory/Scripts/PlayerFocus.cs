@@ -17,6 +17,7 @@ public class PlayerFocus : MonoBehaviour
     [Button]
     public void Focus(bool on)
     {
+        float zoomTime = 0.4f;
         if (on)
         {
             defaultCameraPosition = Camera.main.transform.position;
@@ -27,13 +28,13 @@ public class PlayerFocus : MonoBehaviour
             Vector3 desiredCameraPosition = CalculateCameraPosition(orthoSize);
             
             // Применяем оба изменения одновременно
-            Camera.main.DOOrthoSize(orthoSize, 0.2f);
-            Camera.main.transform.DOMove(desiredCameraPosition, 0.2f);
+            Camera.main.DOOrthoSize(orthoSize, zoomTime);
+            Camera.main.transform.DOMove(desiredCameraPosition, zoomTime);
         }
         else
         {
-            Camera.main.DOOrthoSize(defaultOrthoSize, 0.2f);
-            Camera.main.transform.DOMove(defaultCameraPosition, 0.2f);
+            Camera.main.DOOrthoSize(defaultOrthoSize, zoomTime);
+            Camera.main.transform.DOMove(defaultCameraPosition, zoomTime);
         }
     }
 

@@ -1,16 +1,20 @@
+using System;
+using Core.GamePlay.Features.Tools.Scripts;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class Heal : MonoBehaviour
+/// <summary>
+/// spawn heart that will move to empty heart spot in UI, and on reach empty heart element in UI it heals player and disabled it self
+/// </summary>
+public class Heal : InstantiatePoolableOnTrigger
 {
-    private void OnTriggerEnter2D(Collider2D other)
+    protected override void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject != player.gameObject)
+        if (healAnimation.CanUsefullyHeal() == false)
         {
-            return;
+            //return;
         }
-        
-        playerHelath.Heal(1);
-        Destroy(gameObject);
-    }
 
+        base.OnTriggerEnter2D(other);
+    }
 }

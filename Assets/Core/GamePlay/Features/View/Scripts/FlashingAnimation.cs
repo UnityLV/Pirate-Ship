@@ -10,16 +10,28 @@ public class FlashingAnimation : MonoBehaviour
     public int flashCount = 3;
     public Sprite flashingSprite;
     public SpriteRenderer renderer;
+    private bool isAnimating;
 
     private void OnValidate()
     {
         animationTime = flashTime * flashCount;
     }
-    
+
+    private void OnDisable()
+    {
+        isAnimating = false;
+    }
+
 
     [Button]
     public async void Flash()
     {
+        if (isAnimating)
+        {
+            return;
+        }
+
+        isAnimating = true;
         try
         {
             Sprite originalSprite = renderer.sprite;
@@ -34,6 +46,10 @@ public class FlashingAnimation : MonoBehaviour
         catch (OperationCanceledException e)
         {
             // ignore
+        }
+        finally
+        {
+            isAnimating = false;
         }
     }
 }

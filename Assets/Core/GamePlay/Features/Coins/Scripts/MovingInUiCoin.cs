@@ -5,7 +5,7 @@ using UnityEngine;
 
 
 //move to ui element with money and disable
-public class CoinMoveToUi : MonoBehaviour
+public class MovingInUiCoin : MonoBehaviour
 {
     private Vector3 direction;
     private float speed => 3950;
@@ -17,7 +17,7 @@ public class CoinMoveToUi : MonoBehaviour
 
     private async void OnEnable()
     {
-        await UniTask.NextFrame(destroyCancellationToken);//не знаю почему, но в первом кадре инвалиндные данные о позиции
+        await UniTask.NextFrame(destroyCancellationToken).SuppressCancellationThrow();//не знаю почему, но в первом кадре инвалиндные данные о позиции
         direction = moneyText.transform.parent.localPosition - transform.localPosition;
     }
 

@@ -9,9 +9,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2680170420430290846}
-  - component: {fileID: 3638762613074626396}
   - component: {fileID: 7265636444783466386}
   - component: {fileID: 4007956272638500022}
+  - component: {fileID: 1471523575918956534}
+  - component: {fileID: 6417022686691345374}
+  - component: {fileID: 7849199974155652203}
   m_Layer: 11
   m_Name: Heal
   m_TagString: Untagged
@@ -34,18 +36,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3638762613074626396
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2445610155225493730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab2e55345dcedb24ea82f44315bc8665, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Heal
 --- !u!58 &7265636444783466386
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -140,3 +130,167 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1471523575918956534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2445610155225493730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa9aaa1de02545baaf5ae1d01fef81a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaleAnimation
+  scaleCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.010177895
+      value: 2.0003312
+      inSlope: 0.004482444
+      outSlope: 0.004482444
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.20979778
+      value: 2.001226
+      inSlope: 0.036021333
+      outSlope: 0.036021333
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.28654248
+      value: 2.0064108
+      inSlope: -0.02920565
+      outSlope: -0.02920565
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.32606834
+      value: 2.0014317
+      inSlope: -0.07282368
+      outSlope: -0.07282368
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.4034496
+      value: 1.9999092
+      inSlope: -0.081883214
+      outSlope: -0.081883214
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.43479764
+      value: 1.9953922
+      inSlope: 0.3123096
+      outSlope: 0.3123096
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5052583
+      value: 2.049556
+      inSlope: 0.052553296
+      outSlope: 0.052553296
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.59892267
+      value: 1.9874
+      inSlope: -0.19869134
+      outSlope: -0.19869134
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.65018946
+      value: 2.0010483
+      inSlope: 0.13052297
+      outSlope: 0.13052297
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.7518311
+      value: 2.0005224
+      inSlope: 0.05938642
+      outSlope: 0.05938642
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.8186359
+      value: 2.0088027
+      inSlope: 0.014052395
+      outSlope: 0.014052395
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.90100795
+      value: 2.000908
+      inSlope: -0.05056276
+      outSlope: -0.05056276
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.0101779
+      value: 2.0003312
+      inSlope: -0.005282908
+      outSlope: -0.005282908
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &6417022686691345374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2445610155225493730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Poolable
+--- !u!114 &7849199974155652203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2445610155225493730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab2e55345dcedb24ea82f44315bc8665, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Heal
+  toSpawn: {fileID: 4594766374092997371, guid: beaec8a183defd149a096fc1e8494d43, type: 3}
+  layer:
+    serializedVersion: 2
+    m_Bits: 64
+  disableOnTrigger: 1

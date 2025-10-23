@@ -31,6 +31,8 @@ public class Linker : MonoBehaviour
     public static ItemsInventory itemsInventory;//all items DB
     public static UserData userData;
     public static PlayerHealth playerHelath;
+    public static PlayerHealAnimation healAnimation;
+
     public static CoinMagnet coinMagnet;
     public static GoldChestSpawnSystem goldChestSpawn;
     public static CameraShake cameraShake;

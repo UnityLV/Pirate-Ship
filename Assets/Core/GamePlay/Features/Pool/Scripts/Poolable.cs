@@ -7,13 +7,11 @@ using UnityEngine;
 public class Poolable : MonoBehaviour
 {
     public event Action<Poolable> returnMe;
-    private readonly List<Component> cachedComponents = new(5);
-    [HideInInspector] public int version; //we need this
+    private readonly List<Component> cachedComponents = new();
 
     private void OnDisable()
     {
         returnMe?.Invoke(this);
-        version++;
     }
 
     public void ReturnToPool()

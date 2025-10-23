@@ -28,22 +28,22 @@ public class BallMovement : MonoBehaviour
 
         this.offsetY = offsetY;
         rb.position = from;
-        interationToDisable = 0;
+        updatesToDisable = 0;
     }
 
-    private int interationToDisable = 0;
+    private int updatesToDisable = 0;
 
     void FixedUpdate()
     {
-        interationToDisable--;
-        if (interationToDisable == 1)
+        updatesToDisable--;
+        if (updatesToDisable == 1)
         {
             this.Disable();
             return;
         }
 
         travelled += moveSpeed * Time.deltaTime;
-        float t = Mathf.Clamp01(travelled / totalLength);
+        float t = (travelled / totalLength);
 
         Vector2 bezierPos = GetBezier(t);
         Vector2 tangent = GetBezierTangent(t).normalized;
@@ -60,9 +60,9 @@ public class BallMovement : MonoBehaviour
                 rb.rotation = angle;
             }
         }
-        else
+        else 
         {
-            interationToDisable = 2;
+            updatesToDisable = 2;
         }
     }
 

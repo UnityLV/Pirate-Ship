@@ -1,6 +1,7 @@
 ﻿using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 
@@ -14,11 +15,11 @@ public class Health : MonoBehaviour
     public bool Alive => currentHealth > 0;
     public bool Full => currentHealth ==maxHealth;
     public event Action<int> HealthChanged;//int = delta
-
+    public UnityEvent onTakeDamage;
     private void OnEnable()
     {
         currentHealth = maxHealth;
-        Notify(0);
+        Notify(maxHealth);
     }
 
     public void Heal(int heal)
@@ -59,6 +60,10 @@ public class Health : MonoBehaviour
     private void Notify(int delta)
     {
         HealthChanged?.Invoke(delta);
+        if (delta < 0)
+        {
+            onTakeDamage.Invoke();
+        }
         if (ReferenceEquals(healthSlider, null) == false)
         {
             healthSlider.maxValue = maxHealth;
@@ -71,7 +76,7 @@ public class Health : MonoBehaviour
         }
     }
 
-    private void Die()
+    protected virtual void Die()
     {
         foreach (var callback in GetComponents<IDeadCallbackReceiver>())
         {

@@ -31,15 +31,8 @@ public class CoinDropSource : MonoBehaviour
             coin.cost = maxCost.cost;
             leftToDrop -= maxCost.cost;
 
-            SetKinematic(coin.rb);
             coin.rb.AddForce(Random.insideUnitCircle * 9, ForceMode2D.Impulse);
         }
     }
 
-    private async void SetKinematic(Rigidbody2D rb)
-    {
-        rb.bodyType = RigidbodyType2D.Dynamic;
-        await UniTask.WaitForSeconds(2f, cancellationToken: destroyCancellationToken).SuppressCancellationThrow();
-        rb.bodyType = RigidbodyType2D.Kinematic;
-    }
 }

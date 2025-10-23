@@ -9,13 +9,15 @@ public class Boss2Stages : BossStages
 {
     public Shooting shooting;
     public Shooting shootingRing;
-
+    public Boss2RingSates ringSates;
     public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
     
 
     [Button]
     protected override void EnterStage(int index)
     {
+        ringSates.needToCloseRing = true;
+        
         if (index == 0)
         {
             shooting.bulletsSeparate *= 1.1f;

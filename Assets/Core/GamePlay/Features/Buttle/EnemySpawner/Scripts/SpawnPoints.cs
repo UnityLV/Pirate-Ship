@@ -17,6 +17,7 @@ public class SpawnPoints : MonoBehaviour
 
     public Vector3 bossSpawnPoint;
     private float farPositionScale = 2;
+
     public Vector3 GetNextSpawnPoint()
     {
         if (perimeterSpawnPoints.Count == 0)
@@ -51,7 +52,8 @@ public class SpawnPoints : MonoBehaviour
         do
         {
             lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0, 5)) % perimeterSpawnPoints.Count;
-            position = perimeterSpawnPoints[lastUsedIndex] * farPositionScale + (Vector3)(Vector2)Camera.main.transform.position;
+            position = perimeterSpawnPoints[lastUsedIndex] * farPositionScale +
+                       (Vector3)(Vector2)Camera.main.transform.position;
         } while (bounds.Contains(position) == false);
 
         return position;
@@ -143,12 +145,12 @@ public class SpawnPoints : MonoBehaviour
         {
             float x = min.x + i * widthStep;
             perimeterSpawnPoints.Add(new Vector3(x, max.y, z)); // Top side
-            perimeterSpawnPoints.Add(new Vector3(x, min.y, z)); // Bottom side
+            //perimeterSpawnPoints.Add(new Vector3(x, min.y, z)); // Bottom side
         }
 
         // Add points for the left and right sides (excluding corners to avoid duplicates).
         // Добавляем точки для левой и правой сторон (исключая углы, чтобы избежать дубликатов).
-        for (int i = 0; i < pointsPerSide; i++)
+        for (int i = pointsPerSide / 3; i < pointsPerSide; i++)
         {
             float y = min.y + i * heightStep;
             perimeterSpawnPoints.Add(new Vector3(min.x, y, z)); // Left side
@@ -166,7 +168,7 @@ public class SpawnPoints : MonoBehaviour
 
         Gizmos.color = Color.red;
         Gizmos.DrawSphere(bossSpawnPoint, 0.5f);
-        
+
         foreach (Vector3 spawnPoint in perimeterSpawnPoints)
         {
             Gizmos.color = Color.blue;

@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,6 +29,13 @@ public class PlayerHealthUi : MonoBehaviour
     private void SetHealth(int delta)
     {
         int newHealth = playerHelath.currentHealth;
+        int maxHealth = playerHelath.maxHealth;
+
+        for (int i = maxHealth; i < healths.Length; i++)
+        {
+            healths[i].Disable();
+        }
+
         newHealth = Math.Min(healths.Length, newHealth);
         for (int i = 0; i < newHealth; i++)
         {

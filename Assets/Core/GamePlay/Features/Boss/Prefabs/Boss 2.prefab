@@ -127,6 +127,9 @@ MonoBehaviour:
   simpleHealthSlizer: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
+  onTakeDamage:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &7423380881431599584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,15 +173,20 @@ MonoBehaviour:
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 1
   BulletSpeed: 8
-  extraBulletsCount: 2
-  bulletsSeparateAngle: 1
-  bulletsOffcetAngle: 0
+  shoots: 1
+  ballsInOneShoot: 5
+  ringRadius: 0
+  bulletsSeparate: 1
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 0
   spawnOffset: 0.2
-  ignoreVisibility: 1
-  startWithDelay: 1
   rotationSpeed: 0
-  wall: 1
+  type: 1
   secondsBeforeAttackAnimationTrigger: 0
+  ignoreVisibility: 1
+  startWithDelay: 0
+  ignorePlayerTargeting: 0
+  value: 0
   animationTrigger:
     m_PersistentCalls:
       m_Calls: []
@@ -209,6 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b8bc38a3a35499eb5a263213cc0afc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speed: 0
 --- !u!114 &3087906496872805637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,6 +295,7 @@ MonoBehaviour:
   rings: {fileID: 3087906496872805637}
   shooting: {fileID: 600849573741025907}
   ringShooting: {fileID: 7133589383250790859}
+  needToCloseRing: 0
 --- !u!114 &3840789355410733055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325,6 +335,7 @@ MonoBehaviour:
   health: {fileID: 1318010228338268893}
   shooting: {fileID: 600849573741025907}
   shootingRing: {fileID: 7133589383250790859}
+  ringSates: {fileID: 0}
 --- !u!114 &7133589383250790859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,15 +351,20 @@ MonoBehaviour:
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 0.8
   BulletSpeed: 5
-  extraBulletsCount: 12
-  bulletsSeparateAngle: 30
-  bulletsOffcetAngle: 0
+  shoots: 13
+  ballsInOneShoot: 1
+  ringRadius: 0
+  bulletsSeparate: 20
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 27.692308
   spawnOffset: 0.2
-  ignoreVisibility: 1
-  startWithDelay: 1
   rotationSpeed: 22.5
-  wall: 0
+  type: 0
   secondsBeforeAttackAnimationTrigger: 0
+  ignoreVisibility: 1
+  startWithDelay: 0
+  ignorePlayerTargeting: 0
+  value: 0
   animationTrigger:
     m_PersistentCalls:
       m_Calls: []

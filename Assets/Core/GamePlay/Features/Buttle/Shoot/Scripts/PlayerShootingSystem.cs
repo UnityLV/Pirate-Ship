@@ -105,7 +105,7 @@ public class PlayerShootingSystem : MonoBehaviour
 
         if (velocity != Vector2.zero)
         {
-            nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, velocity * 0.95f, playerPosition,
+            nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, velocity, playerPosition,
                 PlayerBallsSpawner.BulletSpeed);
         }
 

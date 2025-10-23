@@ -19,3 +19,15 @@ public class AnimateAndDestroyOnDead : MonoBehaviour, IDeadCallbackReceiver
         Instantiate(toInstantiate, transform.position, Quaternion.identity);
     }
 }
+
+
+public class AnimateTakeDamage : MonoBehaviour
+{
+    public SpriteRenderer spriteRenderer;
+    
+    public void Animate()
+    {
+        
+        
+    }
+}
