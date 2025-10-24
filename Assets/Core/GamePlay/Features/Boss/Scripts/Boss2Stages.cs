@@ -9,13 +9,20 @@ public class Boss2Stages : BossStages
 {
     public Shooting shooting;
     public Shooting shootingRing;
+    public Shooting ringOfFire;
     public Boss2RingSates ringSates;
     public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
-    
+    protected override void OnDisable()
+    {
+        ringOfFire.Shoot();
+        base.OnDisable();
+    }
+
 
     [Button]
     protected override void EnterStage(int index)
     {
+        ringOfFire.Shoot();
         ringSates.needToCloseRing = true;
         
         if (index == 0)

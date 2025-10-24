@@ -8,6 +8,7 @@ using Object = UnityEngine.Object;
 public static class AutoPool
 {
     private static Dictionary<Poolable, ObjectPool> pools = new();
+    private static Transform defaultPoolParent;
 
     public static Poolable InstantiateFromPool(this Poolable prefab, Vector3 position)
     {
@@ -16,12 +17,17 @@ public static class AutoPool
             return pool.Get(position);
         }
 
-        return (pools[prefab] = new ObjectPool(prefab)).Get(position);
+        return (pools[prefab] = new ObjectPool(prefab, defaultPoolParent.gameObject)).Get(position);
     }
 
     public static void InitPool(this Poolable prefab, Transform parent)
     {
         pools[prefab] = new ObjectPool(prefab, parent.gameObject);
+    }
+
+    public static void SetDefaultPoolParen(Transform parent)
+    {
+        defaultPoolParent = parent;
     }
 
 
@@ -73,6 +79,7 @@ public class ObjectPool : IDisposable
         {
             throw new NullReferenceException("В ПРОЦЕССЕ ОСОЗНАНИЯ КАК ЭТО ВОЗМОЖНО");
         }
+
         item.transform.position = position;
         item.gameObject.SetActive(true);
         return item;

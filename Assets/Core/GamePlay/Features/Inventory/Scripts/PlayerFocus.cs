@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -9,14 +10,26 @@ public class PlayerFocus : MonoBehaviour
     private float defaultOrthoSize;
     private Vector3 defaultCameraPosition;
 
+    private Tween sizeTween;
+    private Tween positionTween;
     private void Awake()
     {
         defaultOrthoSize = Camera.main.orthographicSize;
     }
 
+    private void OnDisable()
+    {
+        sizeTween.Kill();
+        positionTween.Kill();
+    }
+
     [Button]
     public void Focus(bool on)
     {
+        if (Camera.main == null)
+        {
+            return;
+        }
         float zoomTime = 0.4f;
         if (on)
         {
@@ -28,13 +41,13 @@ public class PlayerFocus : MonoBehaviour
             Vector3 desiredCameraPosition = CalculateCameraPosition(orthoSize);
             
             // Применяем оба изменения одновременно
-            Camera.main.DOOrthoSize(orthoSize, zoomTime);
-            Camera.main.transform.DOMove(desiredCameraPosition, zoomTime);
+            sizeTween=  Camera.main.DOOrthoSize(orthoSize, zoomTime);
+            positionTween = Camera.main.transform.DOMove(desiredCameraPosition, zoomTime);
         }
         else
         {
-            Camera.main.DOOrthoSize(defaultOrthoSize, zoomTime);
-            Camera.main.transform.DOMove(defaultCameraPosition, zoomTime);
+            sizeTween = Camera.main.DOOrthoSize(defaultOrthoSize, zoomTime);
+            positionTween = Camera.main.transform.DOMove(defaultCameraPosition, zoomTime);
         }
     }
 

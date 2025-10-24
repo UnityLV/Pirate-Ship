@@ -6,7 +6,12 @@ public class EnemySpawner : MonoBehaviour
     public Poolable enemyPrefab;
     public float spawnInterval = 5f;
     public float randomFactor = 1f;
+    
+    public int instanceIdToCap;
+    public int maxAliveAtSameTime = 10;
+    
     private float timer;
+    public bool canSpawnFromDifficulty;
 
     private void Start()
     {
@@ -15,6 +20,10 @@ public class EnemySpawner : MonoBehaviour
 
     private void Update()
     {
+        if (canSpawnFromDifficulty == false)
+        {
+            return;
+        }
         timer += Time.deltaTime;
         if (timer >= spawnInterval)
         {
@@ -23,10 +32,9 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-
     private void SpawnEnemy()
     {
-        if (enemyCollection.Count > 10)
+        if (enemyCollection.Count > 10 && AliveInstanceCounter.Count(instanceIdToCap) < maxAliveAtSameTime)
         {
             return;
         }

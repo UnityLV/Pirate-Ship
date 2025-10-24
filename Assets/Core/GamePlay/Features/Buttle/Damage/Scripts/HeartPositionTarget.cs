@@ -4,9 +4,10 @@ using UnityEngine.UI;
 using ZLinq;
 
 [DefaultExecutionOrder(1)] //affter health set
-public class PlayerHealAnimation : MonoBehaviour
+public class HeartPositionTarget : MonoBehaviour
 {
-    //count heart that in animation state as players, to do not consume more health that user can have at the end of atimation
+    //count heart that in animation state as players,
+    //to do not consume more health that user can have at the end of atimation
     public bool CanUsefullyHeal()
     {
         return (MovingInUiHeart.active.Count + playerHelath.currentHealth) < playerHelath.maxHealth;

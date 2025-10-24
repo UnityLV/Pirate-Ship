@@ -1,9 +1,16 @@
 using System;
+using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
 public class EnemyBall : MonoBehaviour
 {
     public Rigidbody2D rb;
+
+
+    private void OnBecameInvisible()
+    {
+        this.Disable();
+    }
 
 }
 

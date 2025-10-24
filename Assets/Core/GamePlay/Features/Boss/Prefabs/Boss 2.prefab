@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: -6969192934801796095}
   - component: {fileID: 3349487992293513745}
   - component: {fileID: 7133589383250790859}
+  - component: {fileID: 7124952128033263783}
   m_Layer: 7
   m_Name: Boss 2
   m_TagString: Untagged
@@ -335,7 +336,8 @@ MonoBehaviour:
   health: {fileID: 1318010228338268893}
   shooting: {fileID: 600849573741025907}
   shootingRing: {fileID: 7133589383250790859}
-  ringSates: {fileID: 0}
+  ringOfFire: {fileID: 7124952128033263783}
+  ringSates: {fileID: 8837266070654582293}
 --- !u!114 &7133589383250790859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,6 +365,41 @@ MonoBehaviour:
   secondsBeforeAttackAnimationTrigger: 0
   ignoreVisibility: 1
   startWithDelay: 0
+  ignorePlayerTargeting: 0
+  value: 0
+  animationTrigger:
+    m_PersistentCalls:
+      m_Calls: []
+  onShoot:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &7124952128033263783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2564920247483170654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a129592f414aa7b17ebd6de5fc9df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shooting
+  bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
+  FireRate: 0
+  BulletSpeed: 10
+  shoots: 36
+  ballsInOneShoot: 0
+  ringRadius: 0
+  bulletsSeparate: 0
+  shootsOffcetAngle: 0
+  shootsSeparateAngle: 10
+  spawnOffset: 0.2
+  rotationSpeed: 0
+  type: 0
+  secondsBeforeAttackAnimationTrigger: 0
+  ignoreVisibility: 0
+  startWithDelay: 1
   ignorePlayerTargeting: 0
   value: 0
   animationTrigger:

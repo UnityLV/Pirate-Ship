@@ -130,8 +130,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.0625
+  m_Offset: {x: -0.7, y: 0}
+  m_Radius: 0.8
 --- !u!114 &4882196970698577721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,7 +172,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Poolable
-  version: 0
 --- !u!114 &-6754452434341637208
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 public class PlayerHealthUi : MonoBehaviour
 {
+    public Poolable onHeartRestored;
+    public Poolable onHeartDamaged;
+    
     public Sprite healthSprite;
     public Sprite noHelathSprite;
 
@@ -39,6 +42,10 @@ public class PlayerHealthUi : MonoBehaviour
         newHealth = Math.Min(healths.Length, newHealth);
         for (int i = 0; i < newHealth; i++)
         {
+            if (healths[i].sprite != healthSprite)
+            {
+                onHeartRestored.InstantiateFromPool(healths[i].transform.position);
+            }
             healths[i].sprite = healthSprite;
         }
 
@@ -50,6 +57,10 @@ public class PlayerHealthUi : MonoBehaviour
             }
             else
             {
+                if (healths[i].sprite != noHelathSprite)
+                {
+                    onHeartDamaged.InstantiateFromPool(healths[i].transform.position);
+                }
                 healths[i].sprite = noHelathSprite;
             }
         }

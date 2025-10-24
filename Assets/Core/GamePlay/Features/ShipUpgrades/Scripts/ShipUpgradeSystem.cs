@@ -40,8 +40,8 @@ internal class MagnetUpgradeApplier : IUpgradeApplier
     {
         //set magnet level
         Debug.Log($"Magnet level set to {level}");
-        coinMagnet.Radius = 15 + ((level - 1) * 1);
-        coinMagnet.force = 6 + ((level - 1) * 2);
+        coinMagnet.Radius = 5 + ((level - 1) * 2);
+        coinMagnet.force = 0 + ((level - 1) * 3);
     }
 }
 
@@ -61,7 +61,7 @@ internal class SpeedUpgradeApplier : IUpgradeApplier
     {
         //set speed level
         Debug.Log($"Speed level set to {level}");
-        playerMovement.ExtraSpeed = (level - 1) * 1f;
+        playerMovement.ExtraSpeed =  (level - 1) * 3f;
     }
 }
 

@@ -4,18 +4,23 @@ public class Boss3_1Stages : BossStages
     public Shooting ring;
     public Shooting wave;
     public override float[] healthLeftPercentStages { get; } = new[] { 0.1f };
+
+    protected override void OnDisable()
+    {
+        wave.Shoot();
+        base.OnDisable();
+    }
     
     private void Awake()
     {
         wave.BulletSpeed *= 1.2f;
         umbrella.BulletSpeed *= 1.2f;
         ring.BulletSpeed *= 1.5f;
-        
+
         wave.BulletSpeed *= 1.2f;
         umbrella.BulletSpeed *= 1.2f;
         ring.BulletSpeed *= 1.5f;
-        
-        
+
 
         umbrella.FireRate *= 1.3f;
         ring.ringRadius *= 1.2f;

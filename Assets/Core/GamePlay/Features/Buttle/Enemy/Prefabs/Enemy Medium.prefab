@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 5780175210170476547}
   - component: {fileID: -5130982541105503944}
   - component: {fileID: -1895023573670770951}
+  - component: {fileID: -1162795425840472141}
   m_Layer: 7
   m_Name: Enemy Medium
   m_TagString: Untagged
@@ -141,7 +142,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 1.13
+  m_Radius: 1.3
 --- !u!114 &2495659188588842706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,7 +286,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealDropOnDeath
   prefab: {fileID: 6417022686691345374, guid: 8114ae25b0c84384297852d655f1feef, type: 3}
-  chance: 1
+  chance: 0.1
 --- !u!114 &-2849749839563992332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -373,6 +374,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiatePoolableOnDeath
   toSpawn: {fileID: -4597103177445629340, guid: 5855c21c89cf4414d9f384291e54762f, type: 3}
+--- !u!114 &-1162795425840472141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe9926fb7da443aaeca823021d8c100, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AliveInstanceCounter
+  Id: 2
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

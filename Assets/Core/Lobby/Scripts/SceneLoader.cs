@@ -104,7 +104,6 @@ public class SceneLoader : MonoBehaviour
 
         // 10. Wait for 1 second to allow any transition animations to finish
         yield return new WaitForSecondsRealtime(1f);
-
         // 11. Finally, unload the Transition scene
         yield return SceneManager.UnloadSceneAsync(TransitionSceneName);
 

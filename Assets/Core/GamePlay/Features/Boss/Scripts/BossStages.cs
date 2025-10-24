@@ -17,7 +17,7 @@ public abstract class BossStages : MonoBehaviour
         health.HealthChanged += OnHealthChanged;
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         health.HealthChanged -= OnHealthChanged;
     }

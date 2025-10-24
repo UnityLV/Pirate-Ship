@@ -28,14 +28,38 @@ public class SpawnPoints : MonoBehaviour
 
         Bounds bounds = gameBounds;
         Vector3 position;
-
+        int apptemts = 0;
         do
         {
             lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0, 5)) % perimeterSpawnPoints.Count;
             position = perimeterSpawnPoints[lastUsedIndex] + (Vector3)(Vector2)Camera.main.transform.position;
-        } while (bounds.Contains(position) == false);
+            apptemts++;
+            if (apptemts > 100)
+            {
+                position = Vector3.zero;
+                break;
+            }
+        } while (bounds.Contains(position) == false || PointOnWater(position) == false);
 
         return position;
+    }
+
+    private RaycastHit2D[] hits = new RaycastHit2D [50];
+
+    private bool PointOnWater(Vector3 position)
+    {
+        Vector3 toPlayerV = (player.position - position);
+        ContactFilter2D filter = ContactFilter2D.noFilter;
+        filter.SetLayerMask(LayerMask.GetMask("MoveObstacle"));
+        
+        var toPlayer = Physics2D.Raycast(
+            position,
+            toPlayerV,
+            filter,
+            hits,
+            toPlayerV.magnitude);
+
+        return toPlayer % 2 == 0;
     }
 
     public Vector3 GetNextFarSpawnPoint()

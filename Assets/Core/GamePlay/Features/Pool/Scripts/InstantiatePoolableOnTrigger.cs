@@ -1,12 +1,14 @@
 using Core.GamePlay.Features.Tools.Scripts;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class InstantiatePoolableOnTrigger : MonoBehaviour
 {
     public Poolable toSpawn;
     public LayerMask layer = -1;
     public bool disableOnTrigger = true;
+    public UnityEvent onActivated;
     [Button]
     protected virtual void OnTriggerEnter2D(Collider2D other)
     {
@@ -25,6 +27,7 @@ public class InstantiatePoolableOnTrigger : MonoBehaviour
         {
             this.Disable();
         }
+        onActivated.Invoke();
     }
 
     private bool MaskAhasB(LayerMask a, int b)

@@ -10,9 +10,10 @@ using UnityHFSM;
 //снаряды что показыват линию по которой очень быстро полетят, как у императрицы света в террарии
 //бусты что как в выживи от зомби 3д корабль компаньон что следует затобой и тоже стрелчет в энеми
 //расслабляющаяя музыку
+//фикс что музыка после битвы с боссом не пропадает
 //лазеры как у мун лорда
 //сделать мир больше, локации, зоны где много мобов, зоны где дропаются золото
-
+//добавить новых энеми что Глеб писал
 
 public class GameStateMachine : MonoBehaviour
 {
@@ -64,7 +65,8 @@ public class GameStateMachine : MonoBehaviour
 
         game.AddTransition(nameof(MenuState), nameof(CountDownBattleState), t => menuButton.IsPressed);
         game.AddTransition(nameof(CountDownBattleState), nameof(battle));
-        game.AddTransition(nameof(battle), nameof(DeadState), _ => playerHelath.currentHealth <= 0);
+        game.AddTransition(nameof(battle), nameof(DeadState),
+            _ => playerHelath.currentHealth <= 0 && Time.timeScale > 0);
         game.AddTransition(nameof(DeadState), nameof(DeadScreenState));
 
         game.OnEnter();

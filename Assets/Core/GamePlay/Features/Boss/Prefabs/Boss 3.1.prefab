@@ -438,6 +438,9 @@ MonoBehaviour:
   simpleHealthSlizer: {fileID: 0}
   maxHealth: 500
   currentHealth: 0
+  onTakeDamage:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &2421402588259504298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -504,8 +507,8 @@ MonoBehaviour:
   bulletPrefab: {fileID: 913670812367281883, guid: b61c36843bf82634e87740a827366da9, type: 3}
   FireRate: 1
   BulletSpeed: 8
-  shoots: 1
-  ballsInOneShoot: 20
+  shoots: 20
+  ballsInOneShoot: 1
   ringRadius: 0
   bulletsSeparate: 0
   shootsOffcetAngle: 0
@@ -543,7 +546,7 @@ MonoBehaviour:
   ballsInOneShoot: 9
   ringRadius: 2.5
   bulletsSeparate: 0
-  shootsOffcetAngle: 10
+  shootsOffcetAngle: 0
   shootsSeparateAngle: 0
   spawnOffset: 0.2
   rotationSpeed: 0

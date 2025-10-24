@@ -31,7 +31,7 @@ public class Linker : MonoBehaviour
     public static ItemsInventory itemsInventory;//all items DB
     public static UserData userData;
     public static PlayerHealth playerHelath;
-    public static PlayerHealAnimation healAnimation;
+    public static HeartPositionTarget healAnimation;
 
     public static CoinMagnet coinMagnet;
     public static GoldChestSpawnSystem goldChestSpawn;
@@ -52,6 +52,7 @@ public class Linker : MonoBehaviour
 
     private void Awake()
     {
+        AutoPool.Dispose();
         itemsInventory = ItemsInventory;
         userData = UserData;
         InitFields();

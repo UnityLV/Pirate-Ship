@@ -10,9 +10,10 @@ public class Heal : InstantiatePoolableOnTrigger
 {
     protected override void OnTriggerEnter2D(Collider2D other)
     {
+        //health at max amount already
         if (healAnimation.CanUsefullyHeal() == false)
         {
-            //return;
+            return;
         }
 
         base.OnTriggerEnter2D(other);
