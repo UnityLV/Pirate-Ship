@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using Ami.BroAudio.Runtime;
 using System.Collections;
+using System.Threading;
+using System.Threading.Tasks;
 
 #if PACKAGE_ADDRESSABLES
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -97,35 +99,55 @@ namespace Ami.BroAudio
         {
             return SoundManager.Instance.GetAudioClip(id, chainedModeStage);
         }
-        
+
         /// <inheritdoc cref="BroAudio.HasAnyPlayingInstances(SoundID)"/>
         public static bool HasAnyPlayingInstances(this SoundID id)
         {
             return SoundManager.Instance.HasAnyPlayingInstances(id);
         }
 
+        public static async void OnStopPlaying(this SoundID id, Action action, CancellationToken token)
+        {
+            try
+            {
+                while (HasAnyPlayingInstances(id))
+                {
+                    await Task.Delay(100, token);
+                }
+
+                action?.Invoke();
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
+
         /// <inheritdoc cref="BroAudio.Play(SoundID, IPlayableValidator)"/>
-        public static IAudioPlayer Play(this SoundID id, IPlayableValidator playableValidator = null) 
+        public static IAudioPlayer Play(this SoundID id, IPlayableValidator playableValidator = null)
             => BroAudio.Play(id, playableValidator);
 
         /// <inheritdoc cref="BroAudio.Play(SoundID, float, IPlayableValidator)"/>
-        public static IAudioPlayer Play(this SoundID id, float fadeIn, IPlayableValidator playableValidator = null) 
+        public static IAudioPlayer Play(this SoundID id, float fadeIn, IPlayableValidator playableValidator = null)
             => BroAudio.Play(id, fadeIn, playableValidator);
 
         /// <inheritdoc cref="BroAudio.Play(SoundID, Vector3, IPlayableValidator)"/>
-        public static IAudioPlayer Play(this SoundID id, Vector3 position, IPlayableValidator playableValidator = null) 
+        public static IAudioPlayer Play(this SoundID id, Vector3 position, IPlayableValidator playableValidator = null)
             => BroAudio.Play(id, position, playableValidator);
 
         /// <inheritdoc cref="BroAudio.Play(SoundID, Vector3, float, IPlayableValidator)"/>
-        public static IAudioPlayer Play(this SoundID id, Vector3 position, float fadeIn, IPlayableValidator playableValidator = null) 
+        public static IAudioPlayer Play(this SoundID id, Vector3 position, float fadeIn,
+            IPlayableValidator playableValidator = null)
             => BroAudio.Play(id, position, fadeIn, playableValidator);
 
         /// <inheritdoc cref="BroAudio.Play(SoundID, Transform, IPlayableValidator)"/>
-        public static IAudioPlayer Play(this SoundID id, Transform followTarget, IPlayableValidator playableValidator = null) 
+        public static IAudioPlayer Play(this SoundID id, Transform followTarget,
+            IPlayableValidator playableValidator = null)
             => BroAudio.Play(id, followTarget, playableValidator);
 
         /// <inheritdoc cref="BroAudio.Play(SoundID, Transform, float, IPlayableValidator)"/>
-        public static IAudioPlayer Play(this SoundID id, Transform followTarget, float fadeIn, IPlayableValidator playableValidator = null) 
+        public static IAudioPlayer Play(this SoundID id, Transform followTarget, float fadeIn,
+            IPlayableValidator playableValidator = null)
             => BroAudio.Play(id, followTarget, fadeIn, playableValidator);
 
 #if PACKAGE_ADDRESSABLES

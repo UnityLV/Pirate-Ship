@@ -12,7 +12,7 @@ public class AliveInstanceCounter : MonoBehaviour
 
     private void OnDisable()
     {
-        counter[Id]++;
+        counter[Id]--;
     }
 
     public static int Count(int id)

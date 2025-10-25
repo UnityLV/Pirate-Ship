@@ -25,6 +25,21 @@ public static class AutoPool
         pools[prefab] = new ObjectPool(prefab, parent.gameObject);
     }
 
+    public static void Preheat(this Poolable prefab, int count)
+    {
+        Poolable[] toReturn = new Poolable[count];
+
+        for (int i = 0; i < toReturn.Length; i++)
+        {
+            toReturn[i] = prefab.InstantiateFromPool(Vector3.zero);
+        }
+
+        for (int i = 0; i < toReturn.Length; i++)
+        {
+            toReturn[i].ReturnToPool();
+        }
+    }
+
     public static void SetDefaultPoolParen(Transform parent)
     {
         defaultPoolParent = parent;

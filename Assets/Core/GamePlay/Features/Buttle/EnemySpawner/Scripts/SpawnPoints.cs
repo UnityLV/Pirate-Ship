@@ -11,10 +11,12 @@ public class SpawnPoints : MonoBehaviour
     public float spawnFromCenterDistance = 1.5f;
     public int spawnPointsCount = 10;
 
+    public LayerMask enemyObstacleMask;
     // A list to store the generated spawn points.
     private List<Vector3> perimeterSpawnPoints = new List<Vector3>();
     private int lastUsedIndex = -1;
 
+    [Obsolete]
     public Vector3 bossSpawnPoint;
     private float farPositionScale = 2;
 
@@ -31,7 +33,7 @@ public class SpawnPoints : MonoBehaviour
         int apptemts = 0;
         do
         {
-            lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0, 5)) % perimeterSpawnPoints.Count;
+            lastUsedIndex = (lastUsedIndex + 1) % perimeterSpawnPoints.Count;
             position = perimeterSpawnPoints[lastUsedIndex] + (Vector3)(Vector2)Camera.main.transform.position;
             apptemts++;
             if (apptemts > 100)
@@ -43,24 +45,12 @@ public class SpawnPoints : MonoBehaviour
 
         return position;
     }
-
-    private RaycastHit2D[] hits = new RaycastHit2D [50];
-
+    
     private bool PointOnWater(Vector3 position)
     {
-        Vector3 toPlayerV = (player.position - position);
-        ContactFilter2D filter = ContactFilter2D.noFilter;
-        filter.SetLayerMask(LayerMask.GetMask("MoveObstacle"));
-        
-        var toPlayer = Physics2D.Raycast(
-            position,
-            toPlayerV,
-            filter,
-            hits,
-            toPlayerV.magnitude);
-
-        return toPlayer % 2 == 0;
+        return Physics2D.OverlapPoint(position, enemyObstacleMask, 0, 1) == false;
     }
+
 
     public Vector3 GetNextFarSpawnPoint()
     {
@@ -72,13 +62,18 @@ public class SpawnPoints : MonoBehaviour
 
         Bounds bounds = gameBounds;
         Vector3 position;
-
+        int iteration = 0;
         do
         {
-            lastUsedIndex = (lastUsedIndex + 1 + Random.Range(0, 5)) % perimeterSpawnPoints.Count;
+            lastUsedIndex = (lastUsedIndex + 1) % perimeterSpawnPoints.Count;
             position = perimeterSpawnPoints[lastUsedIndex] * farPositionScale +
                        (Vector3)(Vector2)Camera.main.transform.position;
-        } while (bounds.Contains(position) == false);
+            if (iteration++ > 100)
+            {
+                position = Vector3.zero;
+                break;
+            }
+        } while (bounds.Contains(position) == false|| PointOnWater(position) == false);
 
         return position;
     }

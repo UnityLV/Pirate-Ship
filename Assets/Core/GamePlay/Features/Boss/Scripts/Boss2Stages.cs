@@ -12,10 +12,10 @@ public class Boss2Stages : BossStages
     public Shooting ringOfFire;
     public Boss2RingSates ringSates;
     public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
-    protected override void OnDisable()
+    private void OnDestroy()
     {
+        
         ringOfFire.Shoot();
-        base.OnDisable();
     }
 
 
@@ -28,7 +28,8 @@ public class Boss2Stages : BossStages
         if (index == 0)
         {
             shooting.bulletsSeparate *= 1.1f;
-            shooting.shoots = 4;
+            shooting.ballsInOneShoot = 4;
+            shooting.shoots = 8;
             
             shootingRing.FireRate *= 1.4f;
             shootingRing.rotationSpeed *=  2f;
@@ -39,7 +40,7 @@ public class Boss2Stages : BossStages
         if (index == 1)
         {
             shooting.bulletsSeparate *= 1.1f;
-            shooting.shoots = 6;
+            shooting.ballsInOneShoot = 6;
             
             shootingRing.FireRate *=  1.5f;
             shootingRing.rotationSpeed *=  2f;

@@ -6,8 +6,10 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class Poolable : MonoBehaviour
 {
+    public Component[] cache;
     public event Action<Poolable> returnMe;
     private readonly List<Component> cachedComponents = new();
+    
 
     private void OnDisable()
     {
@@ -29,6 +31,14 @@ public class Poolable : MonoBehaviour
         Type targetType = typeof(T);
 
         // Линейный поиск
+        for (int i = 0; i < cache.Length; i++)
+        {
+            if (cache[i].GetType() == targetType)
+            {
+                return (T)cache[i];
+            }
+        }
+        
         for (int i = 0; i < cachedComponents.Count; i++)
         {
             if (cachedComponents[i].GetType() == targetType)

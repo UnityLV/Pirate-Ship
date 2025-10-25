@@ -17,7 +17,7 @@ public class SoundFromEvents : MonoBehaviour
     public SoundID gameStarted;
     public SoundID menu;
     public SoundID gameplayBackground;
-    
+
 
     private void OnEnable()
     {
@@ -81,7 +81,9 @@ public class SoundFromEvents : MonoBehaviour
 
     private void OnBossKilled(int obj)
     {
+        BroAudio.Stop(bossArrive);
         bossKilled.Play();
+        bossKilled.OnStopPlaying(() => { gameplayBackground.Play(); }, destroyCancellationToken);
     }
 
     private void OnBossBattleStarted(int bossIndex)

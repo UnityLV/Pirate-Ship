@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class BossTimerTracker : MonoBehaviour
@@ -18,6 +19,16 @@ public class BossTimerTracker : MonoBehaviour
     {
         Event.EnemyKilled  -= EnemyKilledSignalOnTrigger;
     }
+    
+#if UNITY_EDITOR
+    private void Update()
+    {
+        if (Keyboard.current.digit0Key.wasPressedThisFrame)
+        {
+            elapsed = true;
+        }
+    }
+#endif
 
     private void LateUpdate()
     {

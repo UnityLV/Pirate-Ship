@@ -24,7 +24,8 @@ public class DeadState : StateBase<string>
             Debug.Log("DeadState OnEnter");
 
             moveSystem.enabled = false;
-
+            moneyText.DisableParent();
+            inputTypeButton.Disable();
             menuButton.Disable();
 
             await Camera.main.DOOrthoSize(Camera.main.orthographicSize * deadOrtoSizeScaler, deadAnimationTime)

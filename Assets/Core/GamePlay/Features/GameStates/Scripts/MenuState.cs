@@ -17,7 +17,7 @@ public class MenuState : StateBase<string>
         inGameMenu.Enable();
 
         moveSystem.enabled = false;
-        moneyText.transform.parent.Disable();
+        moneyText.DisableParent();
         playerHealthUi.Disable();
         menuButton.GetComponentInChildren<TMP_Text>().text = "Back to Game";
         settingsButton.Enable();

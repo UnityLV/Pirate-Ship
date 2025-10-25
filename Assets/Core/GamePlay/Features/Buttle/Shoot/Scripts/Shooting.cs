@@ -28,7 +28,7 @@ public class Shooting : MonoBehaviour
     public float rotationSpeed = 0;
     public ShootingType type;
     public float secondsBeforeAttackAnimationTrigger;
-
+    public int uniqueId;
     private bool animationTriggered;
     public bool ignoreVisibility;
     public bool startWithDelay = true;
@@ -44,11 +44,17 @@ public class Shooting : MonoBehaviour
     {
         visibleCheck = GetComponentInChildren<VisibleCheck>();
         fireCooldown = startWithDelay ? 1 : 0;
+        
     }
 
     private void Update()
     {
         Value = value;
+        if (FireRate == 0)
+        {
+            return;
+        }
+
         if (player == null || bulletPrefab == null)
         {
             return;
@@ -89,6 +95,10 @@ public class Shooting : MonoBehaviour
     [Button]
     public void Shoot()
     {
+        if (player == null)
+        {
+            return;
+        }
         Vector2 playerPosition = player.position;
 
         if (playerPosition == Vector2.zero)
@@ -132,6 +142,17 @@ public class Shooting : MonoBehaviour
                 float offsetAngle = 0;
                 float angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
                 angle += (shootsOffcetAngle) * Mathf.Deg2Rad;
+
+                if (shoots > 1)
+                {
+                    angle -= (shootsSeparateAngle) * Mathf.Deg2Rad;
+
+                    if (shoots > 4)
+                    {
+                        angle -= (shootsSeparateAngle) * Mathf.Deg2Rad;
+                    }
+                }
+
                 toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
 
                 for (int j = 0; j < shoots; j++)
@@ -151,8 +172,7 @@ public class Shooting : MonoBehaviour
                             wallBallDistance += bulletsSeparate;
                         }
                     }
-
-
+                    
                     angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
                     angle += (shootsSeparateAngle) * Mathf.Deg2Rad;
                     toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
@@ -176,6 +196,7 @@ public class Shooting : MonoBehaviour
                     {
                         angle += shootsOffcetAngle * Mathf.Deg2Rad;
                     }
+
                     toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
 
                     //create ring form from projectine in same direction

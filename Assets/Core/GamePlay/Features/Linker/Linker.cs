@@ -24,6 +24,7 @@ public class Linker : MonoBehaviour
     public static MoveSystem moveSystem;//for future mouse input
     public static Joystick joystick;
     public static FingerDelta fingerDelta;
+    public static InputTypeSwitchButton inputTypeSwitchButton;
 
     public static BossSpawner bossSpawner;
     public static BossTimerTracker bossTimer;//calculate when spawn boss
@@ -52,7 +53,6 @@ public class Linker : MonoBehaviour
 
     private void Awake()
     {
-        AutoPool.Dispose();
         itemsInventory = ItemsInventory;
         userData = UserData;
         InitFields();

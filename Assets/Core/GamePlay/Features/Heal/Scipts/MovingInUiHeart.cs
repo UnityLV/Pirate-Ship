@@ -44,6 +44,7 @@ public class MovingInUiHeart : MonoBehaviour
         if (progress > 0.5f)
         {
             progress = (0.5f) - (progress * (0.5f));
+            
         }
 
         Vector2 offset = Vector2.Perpendicular((Vector2)endPos - (Vector2)transform.localPosition);

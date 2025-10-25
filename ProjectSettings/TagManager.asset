@@ -21,8 +21,8 @@ TagManager:
   - Coin
   - CoinMagnet
   - Border
-  - MoveObstacle
-  - 
+  - MoveObstacleEnemy
+  - MoveObstaclePlayer
   - 
   - 
   - 

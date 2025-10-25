@@ -42,7 +42,7 @@ Physics2DSettings:
   m_SimulationMode: 0
   m_SimulationLayers:
     serializedVersion: 2
-    m_Bits: 31680
+    m_Bits: 64448
   m_MaxSubStepCount: 4
   m_MinSubStepFPS: 30
   m_UseSubStepping: 0
@@ -53,4 +53,4 @@ Physics2DSettings:
   m_ReuseCollisionCallbacks: 1
   m_AutoSyncTransforms: 0
   m_GizmoOptions: 26
-  m_LayerCollisionMatrix: 08a0ffff08a0ffff08a0ffffffffffff08a0ffff08a0ffff88eaffff48e1ffff88a0ffff48a0ffff08a0ffff48f0ffff08a8ffffffbfffffc888ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+  m_LayerCollisionMatrix: 0820ffff0820ffff0820ffffffffffff0820ffff0820ffff88aaffff4861ffff8800ffff4820ffff0820ffff4830ffff0828ffffff3effff8800ffff4800ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff

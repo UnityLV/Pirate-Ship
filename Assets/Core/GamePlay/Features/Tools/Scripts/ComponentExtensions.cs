@@ -48,7 +48,7 @@ public static class ComponentExtensions
         {
             return;     
         }
-        c.transform.gameObject.SetActive(false);
+        c.transform.parent.gameObject.SetActive(false);
     }
     
 

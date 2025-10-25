@@ -1,4 +1,6 @@
-﻿public class Boss1Stages : BossStages
+﻿using System;
+
+public class Boss1Stages : BossStages
 {
     public Shooting shooting;
     public Shooting ringOfFire;
@@ -10,10 +12,10 @@
         shooting = GetComponent<Shooting>();
     }
 
-    protected override void OnDisable()
+    private void OnDestroy()
     {
+        
         ringOfFire.Shoot();
-        base.OnDisable();
     }
 
     protected override void EnterStage(int index)

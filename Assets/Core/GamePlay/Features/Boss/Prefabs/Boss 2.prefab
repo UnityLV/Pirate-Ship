@@ -179,7 +179,7 @@ MonoBehaviour:
   ringRadius: 0
   bulletsSeparate: 1
   shootsOffcetAngle: 0
-  shootsSeparateAngle: 0
+  shootsSeparateAngle: 45
   spawnOffset: 0.2
   rotationSpeed: 0
   type: 1

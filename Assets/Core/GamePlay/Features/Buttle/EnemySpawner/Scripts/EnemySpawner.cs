@@ -34,7 +34,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
-        if (enemyCollection.Count > 10 && AliveInstanceCounter.Count(instanceIdToCap) < maxAliveAtSameTime)
+        if (enemyCollection.Count > 10 || AliveInstanceCounter.Count(instanceIdToCap) > maxAliveAtSameTime)
         {
             return;
         }

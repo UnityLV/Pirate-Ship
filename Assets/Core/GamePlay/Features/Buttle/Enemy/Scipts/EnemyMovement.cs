@@ -1,5 +1,7 @@
-﻿using Unity.VisualScripting;
+﻿using System;
+using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyMovement : MonoBehaviour
@@ -11,13 +13,18 @@ public class EnemyMovement : MonoBehaviour
     public LayerMask obstacleMask;
     public float angleOffset = 30f;
     public float rayLength = 1.5f;
-    private Vector3 avoidDirection;
-
+    private Vector3 moveOffset;
     private void Awake()
     {
         rb ??= GetComponent<Rigidbody2D>();
         spriteToFlip ??= GetComponentInChildren<SpriteRenderer>();
         collider ??= GetComponentInChildren<CircleCollider2D>();
+        rayLength += Random.Range(0f, 2f); //randomize obstacle avoidance for beautiful movement
+    }
+
+    private void OnEnable()
+    {
+        moveOffset = Random.insideUnitCircle.normalized * 2;
     }
 
     private void FixedUpdate()
@@ -28,7 +35,7 @@ public class EnemyMovement : MonoBehaviour
         }
 
         Vector3 moveVector = (player.position - transform.position);
-
+        moveVector += moveOffset;
         Move(moveVector);
 
         FlipSprite(moveVector);
@@ -59,31 +66,17 @@ public class EnemyMovement : MonoBehaviour
         float rightSpace = hitRight ? hitRight.distance : rayLength;
         if ((bool)hitLeft || (bool)hitRight)
         {
-            if (avoidDirection.x == 0)
+            if (leftSpace > rightSpace)
             {
-                if (leftSpace > rightSpace)
-                {
-                    avoidDirection = Vector2.Perpendicular(hitRight.normal);
-                }
-                else
-                {
-                    avoidDirection = -Vector2.Perpendicular(hitLeft.normal);
-                }
+                dir = Vector2.Perpendicular(hitRight.normal);
+            }
+            else
+            {
+                dir = -Vector2.Perpendicular(hitLeft.normal);
             }
         }
-        else
-        {
-            avoidDirection = Vector3.zero;
-        }
 
-        if (avoidDirection.x == 0)
-        {
-            rb.linearVelocity = dir * speed;
-        }
-        else
-        {
-            rb.linearVelocity = avoidDirection * speed;
-        }
+        rb.linearVelocity = dir * speed;
     }
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()

@@ -13,13 +13,12 @@ public class Boss3Stages : BossStages
     public Shooting ringOfFire;
     public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
 
-    protected override void OnDisable()
+    private void OnDestroy()
     {
         ringOfFire.Shoot();
-        base.OnDisable();
     }
 
-    
+
     protected override void EnterStage(int index)
     {
         ringOfFire.BulletSpeed *= 1.2f;

@@ -107,6 +107,12 @@ MonoBehaviour:
   spriteToFlip: {fileID: 1720998689599387419}
   speed: 2
   rb: {fileID: 252215710103254051}
+  collider: {fileID: 0}
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 16384
+  angleOffset: 30
+  rayLength: 4
 --- !u!58 &7442578639853236785
 CircleCollider2D:
   m_ObjectHideFlags: 0
