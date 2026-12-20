@@ -9,7 +9,7 @@ public class ProgressCalculator
         result += bossSpawner.nextBossIndex;//nex boss 1, means we killed one at index 0
         
         //add progress for next boss
-        result += (bossTimer.killsForBoss - bossTimer.counter) / (float)bossTimer.killsForBoss; //how much for next boss
+        result += bossTimer.ProgressNormalized;//how much for next boss
         
         return result / maxProgress;
     }

@@ -157,15 +157,10 @@ public class MoveSystem : MonoBehaviour
         sm.OnEnter();
     }
 
-    private void OnEnable()
+    public void SetActive(bool active)
     {
-        ((MoveState)sm.ActiveState).TempDisable(false);
-    }
-
-    private void OnDisable()
-    {
-        ((MoveState)sm.ActiveState).TempDisable(true);
-
+        enabled = active;
+        ((MoveState)sm.ActiveState).TempDisable(!active);
     }
 
     private void Update()

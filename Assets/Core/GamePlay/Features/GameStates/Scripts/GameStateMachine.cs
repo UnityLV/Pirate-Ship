@@ -69,7 +69,7 @@ public class GameStateMachine : MonoBehaviour
         game.AddTransition(nameof(MenuState), nameof(CountDownBattleState), t => menuButton.IsPressed);
         game.AddTransition(nameof(CountDownBattleState), nameof(battle));
         game.AddTransition(nameof(battle), nameof(DeadState),
-            _ => playerHelath.currentHealth <= 0 && Time.timeScale > 0);
+            _ => playerHelath.CurrentHealth <= 0 && Time.timeScale > 0);
         game.AddTransition(nameof(DeadState), nameof(DeadScreenState));
 
         game.OnEnter();

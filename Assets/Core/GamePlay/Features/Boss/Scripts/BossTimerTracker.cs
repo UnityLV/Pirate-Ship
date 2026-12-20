@@ -5,9 +5,10 @@ using UnityEngine.UI;
 public class BossTimerTracker : MonoBehaviour
 {
     public Slider slider;
-    public int killsForBoss = 50;
-    public int counter;
+    [SerializeField] private int killsForBoss = 50;
+    [SerializeField] private int counter;
     public bool elapsed;
+    public float ProgressNormalized => killsForBoss > 0 ? Mathf.Clamp01((killsForBoss - counter) / (float)killsForBoss) : 1f;
 
     private void OnEnable()
     {

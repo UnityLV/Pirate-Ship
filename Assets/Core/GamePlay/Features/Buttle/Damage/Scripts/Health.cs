@@ -10,7 +10,8 @@ public class Health : MonoBehaviour
     public Slider healthSlider;
     public SimpleHealthSlider simpleHealthSlizer;
     public int maxHealth = 100;
-    public int currentHealth;
+    [SerializeField] private int currentHealth;
+    public int CurrentHealth => currentHealth;
     public float healthNormalize => (float)currentHealth / maxHealth;
     public bool Alive => currentHealth > 0;
     public bool Full => currentHealth ==maxHealth;

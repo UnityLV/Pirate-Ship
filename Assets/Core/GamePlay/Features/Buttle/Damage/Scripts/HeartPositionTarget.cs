@@ -10,7 +10,7 @@ public class HeartPositionTarget : MonoBehaviour
     //to do not consume more health that user can have at the end of atimation
     public bool CanUsefullyHeal()
     {
-        return (MovingInUiHeart.active.Count + playerHelath.currentHealth) < playerHelath.maxHealth;
+        return (MovingInUiHeart.active.Count + playerHelath.CurrentHealth) < playerHelath.maxHealth;
     }
 
     public Vector3 GetEmptyHeartPosition()

@@ -23,7 +23,7 @@ public class DeadState : StateBase<string>
         {
             Debug.Log("DeadState OnEnter");
 
-            moveSystem.enabled = false;
+            moveSystem.SetActive(false);
             moneyText.DisableParent();
             inputTypeButton.Disable();
             menuButton.Disable();

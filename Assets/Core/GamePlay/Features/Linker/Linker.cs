@@ -1,8 +1,8 @@
 global using static Linker; //во имя Глеба
 using System;
 using System.Reflection;
-using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 [DefaultExecutionOrder(-1000)]
@@ -50,9 +50,12 @@ public class Linker : MonoBehaviour
 
     public ItemsInventory ItemsInventory;
     public UserData UserData;
+    private Scene _scene;
 
     private void Awake()
     {
+        _scene = gameObject.scene;
+        SceneManager.sceneUnloaded += OnSceneUnloaded;
         itemsInventory = ItemsInventory;
         userData = UserData;
         InitFields();
@@ -97,19 +100,23 @@ public class Linker : MonoBehaviour
         if (playerRB == null) playerRB = FindAnyObjectByType<Player>().GetComponent<Rigidbody2D>();
     }
 
-    private async void OnDestroy()
+    private void OnSceneUnloaded(Scene unloadedScene)
     {
+        if (unloadedScene != _scene)
+        {
+            return;
+        }
+
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
         AutoPool.Dispose();
-        
-        await Task.Yield();
+
         FieldInfo[] fields = typeof(Linker).GetFields(BindingFlags.Public | BindingFlags.Static);
 
         foreach (FieldInfo field in fields)
         {
             field.SetValue(null, null);
         }
-     
-        
+
         Debug.Log("Disposed");
         if (enemyCollection != null)
         {

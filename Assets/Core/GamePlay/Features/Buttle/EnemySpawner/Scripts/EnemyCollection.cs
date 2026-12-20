@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EnemyCollection : MonoBehaviour, IEnumerable<Enemy>
 {
-    public List<Enemy> enemies = new List<Enemy>();
+    [SerializeField] private List<Enemy> enemies = new List<Enemy>();
     public int Count => enemies.Count;
 
     public void FuckMe(Enemy enemy)

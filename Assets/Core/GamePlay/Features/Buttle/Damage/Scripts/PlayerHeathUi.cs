@@ -21,7 +21,7 @@ public class PlayerHealthUi : MonoBehaviour
 
     private void Start()
     {
-        SetHealth(playerHelath.currentHealth);
+        SetHealth(playerHelath.CurrentHealth);
     }
 
     private void OnDisable()
@@ -31,7 +31,7 @@ public class PlayerHealthUi : MonoBehaviour
 
     private void SetHealth(int delta)
     {
-        int newHealth = playerHelath.currentHealth;
+        int newHealth = playerHelath.CurrentHealth;
         int maxHealth = playerHelath.maxHealth;
 
         for (int i = maxHealth; i < healths.Length; i++)

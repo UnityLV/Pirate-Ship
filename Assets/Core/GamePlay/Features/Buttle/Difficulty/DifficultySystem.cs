@@ -41,8 +41,7 @@ public class DifficultySystem : MonoBehaviour
         if (Boss.Current == null)
         {
             //add progress for next boss
-            progress += (bossTimer.killsForBoss - bossTimer.counter) /
-                        (float)bossTimer.killsForBoss; //how much for next boss
+            progress += bossTimer.ProgressNormalized; //how much for next boss
         }
 
         return progress;
