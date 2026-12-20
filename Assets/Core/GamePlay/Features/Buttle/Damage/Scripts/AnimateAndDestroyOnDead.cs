@@ -12,10 +12,14 @@ public class AnimateAndDestroyOnDead : MonoBehaviour, IDeadCallbackReceiver
         foreach (var c in GetComponentsInChildren<Shooting>()) c.enabled = false;
         foreach (var c in GetComponentsInChildren<EnemyMovement>()) c.enabled = false;
         foreach (var c in GetComponentsInChildren<Health>()) c.enabled = false;
+        foreach (var c in GetComponentsInChildren<Collider2D>()) c.enabled = false;
         foreach (var c in GetComponentsInChildren<Rigidbody2D>()) c.Sleep();
         play.Invoke();
         Destroy(gameObject, delayBeforeDestroy);
-        Instantiate(toInstantiate, transform.position, Quaternion.identity);
+        if (toInstantiate != null)
+        {
+            Instantiate(toInstantiate, transform.position, Quaternion.identity);
+        }
     }
 }
 

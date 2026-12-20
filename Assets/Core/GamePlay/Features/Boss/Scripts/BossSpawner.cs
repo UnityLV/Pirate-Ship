@@ -11,36 +11,46 @@ public class BossSpawner : MonoBehaviour
 
     public int nextBossIndex;
 
+    public int SpawnedBossCount { get; private set; }
+
     public Boss Spawn()
     {
-        if (nextBossIndex == bosses.Length) nextBossIndex = 0;
+        if (bosses == null || bosses.Length == 0)
+        {
+            Debug.LogError($"{nameof(BossSpawner)}: bosses array is empty.", this);
+            return null;
+        }
+
+        if (nextBossIndex >= bosses.Length) nextBossIndex = 0;
         LastSpawnedBossId = nextBossIndex++;
+        SpawnedBossCount++;
         return Instantiate(bosses[LastSpawnedBossId], bossSpawnPoint, Quaternion.identity);
     }
 
-
+#if UNITY_EDITOR
+    private static GUIStyle _labelStyle;
 
     private void OnDrawGizmos()
     {
-        DrawTextAtWorldPosition(bossSpawnPoint,"BOSS",Color.red);
+        DrawTextAtWorldPosition(bossSpawnPoint, "BOSS", Color.red);
     }
-    
+
     public static void DrawTextAtWorldPosition(Vector3 worldPosition, string text, Color color = default, int fontSize = 12, Vector3 offset = default)
     {
         if (color == default) color = Color.white;
-        
-        // Создаём стиль с нужным цветом и размером шрифта
-        GUIStyle style = new GUIStyle(GUI.skin.label)
+
+        _labelStyle ??= new GUIStyle(GUI.skin.label)
         {
-            fontSize = fontSize,
-            normal = new GUIStyleState { textColor = color },
             alignment = TextAnchor.MiddleCenter
         };
+        _labelStyle.fontSize = fontSize;
+        _labelStyle.normal.textColor = color;
 
         // Применяем смещение к позиции (удобно для размещения над объектом)
         Vector3 finalPosition = worldPosition + offset;
 
         // Рисуем текст в 3D пространстве
-        UnityEditor.Handles.Label(finalPosition, text, style);
+        UnityEditor.Handles.Label(finalPosition, text, _labelStyle);
     }
+#endif
 }

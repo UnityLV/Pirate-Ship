@@ -1939,7 +1939,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 310238633}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!1 &316891989
 GameObject:
   m_ObjectHideFlags: 0
@@ -2978,6 +2978,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   line: {fileID: 476958731}
   endOfLine: {fileID: 822264056}
+  lineWidth: 3
 --- !u!120 &476958731
 LineRenderer:
   serializedVersion: 3
@@ -3004,7 +3005,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d2a8ce89835544752b3d4f7dcb6300a7, type: 2}
+  - {fileID: 2100000, guid: 03b0eb456ba54f0aae2ea64e7628784f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3032,7 +3033,7 @@ LineRenderer:
   - {x: -8.65, y: 2, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 1
+    widthMultiplier: 2
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -4533,7 +4534,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8, y: 1.8, z: 0}
-  m_LocalScale: {x: 2.14, y: 2.14, z: 2.14}
+  m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 476958729}
@@ -4585,7 +4586,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: d48c794b56262f54c91439480f425f0f, type: 3}
   m_Color: {r: 0.5471698, g: 0, b: 0, a: 1}
@@ -7442,6 +7443,7 @@ MonoBehaviour:
   holdToMaxSpeadUpTime: 2
   increaseSpeed: 4
   increaseSpeedRate: 0.8
+  decreaseSpeedRate: 1.5
 --- !u!114 &1305114386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7742,8 +7744,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipViewUpgrader
   level1View: {fileID: 4978798074686888435, guid: 4ac25cdf86be3b645b69de3918228009, type: 3}
-  level2View: {fileID: 4375585798833781215, guid: a738a36ea57571b4e8b5d3c672e1e519, type: 3}
-  level3View: {fileID: 7669501701042883299, guid: aa408d74073663e4480a39b345dea705, type: 3}
+  level2View: {fileID: 4375585798833781215, guid: aa408d74073663e4480a39b345dea705, type: 3}
+  level3View: {fileID: 7669501701042883299, guid: a738a36ea57571b4e8b5d3c672e1e519, type: 3}
 --- !u!114 &1305114407
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5,6 +5,13 @@ using UnityHFSM;
 internal class EnterGameGuideState : StateBase<string>
 {
     public static bool Showed = false;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        Showed = false;
+    }
+
     public EnterGameGuideState() : base(false,true)
     {
     }
@@ -13,11 +20,10 @@ internal class EnterGameGuideState : StateBase<string>
     {
         Debug.Log("EnterGameGuideState OnEnter");
 
-        screenFade.Enable();
-        guideScreen.Enable();
-        inGameMenu.Disable();
+        if (screenFade != null) screenFade.Enable();
+        if (guideScreen != null) guideScreen.Enable();
+        if (inGameMenu != null) inGameMenu.Disable();
         Time.timeScale = 0;
-       
     }
 
     public override void OnExit()

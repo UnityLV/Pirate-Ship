@@ -21,8 +21,8 @@ public class AchievementDefinition : ScriptableObject
 
     private bool _subscribed;
 
-    public AchievementState State => getState(Id);
-    public float GetProgressNormalized => (float)State.progress / Target;
+    public AchievementState State => getState != null ? getState(Id) : new AchievementState();
+    public float GetProgressNormalized => Target > 0 ? Mathf.Clamp01((float)State.progress / Target) : 0f;
 
     public virtual void Init(IPlatformAchievements platform,
         Func<string, AchievementState> getState,
@@ -56,14 +56,23 @@ public class AchievementDefinition : ScriptableObject
 
     protected void Unlock()
     {
+        if (getState == null) return;
         var s = getState(Id);
         if (s.unlocked) return;
 
         s.unlocked = true;
-        platform.SetUnlocked(Id);
-        platform.Flush(); // Steam: покажет нотификацию после StoreStats
-        save();
-        newAchievementsTracker.AddUnlocked(this);
+        if (_subscribed)
+        {
+            Unsubscribe();
+            _subscribed = false;
+        }
+        platform?.SetUnlocked(Id);
+        platform?.Flush(); // Steam: покажет нотификацию после StoreStats
+        save?.Invoke();
+        if (newAchievementsTracker != null)
+        {
+            newAchievementsTracker.AddUnlocked(this);
+        }
     }
 
     protected void AddProgress(int delta)

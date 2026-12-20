@@ -18,6 +18,9 @@ public class UserData
     public static int coinsAllTime;
 
     public static int startingGold => (UserData.coinsAllTime / 10) +
-                                      AchievementManager.This.definitions.Where(d => d.State.unlocked)
-                                          .Sum(d => d.rewardStartCoins);
+                                      (AchievementManager.This != null && AchievementManager.This.definitions != null
+                                          ? AchievementManager.This.definitions
+                                              .Where(d => d != null && d.State.unlocked)
+                                              .Sum(d => d.rewardStartCoins)
+                                          : 0);
 }

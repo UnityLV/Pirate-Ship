@@ -15,16 +15,26 @@ public class CameraShake : MonoBehaviour
         shakeCoroutine = StartCoroutine(ShakeCoroutine(duration, magnitude));
     }
 
+    private void OnDisable()
+    {
+        if (shakeCoroutine != null)
+        {
+            StopCoroutine(shakeCoroutine);
+            shakeCoroutine = null;
+        }
+        shakeOffset = Vector2.zero;
+    }
+
     private IEnumerator ShakeCoroutine(float duration, float magnitude)
     {
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            shakeOffset = Random.insideUnitSphere * magnitude;
+            shakeOffset = Random.insideUnitCircle * magnitude;
             elapsed += Time.unscaledDeltaTime;
             yield return null;
         }
-        shakeOffset = Vector3.zero;
+        shakeOffset = Vector2.zero;
         shakeCoroutine = null;
     }
 

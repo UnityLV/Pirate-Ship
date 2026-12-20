@@ -14,7 +14,7 @@ public class ShipUpgradeLevelsUi : MonoBehaviour
     {
         Event.ShipUpgraded += Display;
         upgradeButton.onClick.AddListener(OnUpgradeClick);
-
+        Display();
     }
 
     private void OnDisable()

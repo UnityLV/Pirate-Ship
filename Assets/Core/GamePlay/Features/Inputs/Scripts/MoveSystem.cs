@@ -37,8 +37,9 @@ public class JoystickMoveState : MoveState
 
         if (joystickInput == Vector2.zero)
         {
-            //slow down with inertia
-            newInput = Vector3.Lerp(Input, Vector3.zero, Time.fixedDeltaTime * 0.7f);
+            //slow down with inertia (frame-rate independent)
+            float blend = 1f - Mathf.Exp(-0.7f * Time.deltaTime);
+            newInput = Vector3.Lerp(Input, Vector3.zero, blend);
         }
         else
         {
@@ -48,16 +49,10 @@ public class JoystickMoveState : MoveState
         Input = newInput;
 
         //move X far from ship on speed increse
-        velocity = Mathf.Lerp(velocity, playerRB.linearVelocity.magnitude, 1f * Time.deltaTime);
-        if (playerRB.linearVelocity == Vector2.zero)
-        {
-            velocity = 0;
-        }
-
-        if (playerRB.linearVelocity.magnitude < velocity)
-        {
-            velocity = playerRB.linearVelocity.magnitude;
-        }
+        float targetVelocity = playerRB.linearVelocity.magnitude;
+        float velRate = targetVelocity >= velocity ? 1f : 3f;
+        float velBlend = 1f - Mathf.Exp(-velRate * Time.deltaTime);
+        velocity = Mathf.Lerp(velocity, targetVelocity, velBlend);
     }
 
     public override void TempDisable(bool disable)
@@ -73,9 +68,15 @@ public class JoystickMoveState : MoveState
 
     public override void OnExit()
     {
-        joystick.enabled = false;
-        joystick.Disable();
-        joysticCamera.enabled = false;
+        if (joystick != null)
+        {
+            joystick.enabled = false;
+            joystick.Disable();
+        }
+        if (joysticCamera != null)
+        {
+            joysticCamera.enabled = false;
+        }
     }
 }
 
@@ -95,9 +96,11 @@ public class DirectMoveState : MoveState
 
     private void OnDeltaChanged(Vector2 screenDelta)
     {
-        float currentUnitPerPixel = (Camera.main.orthographicSize * 2f) / Screen.height;
+        Camera cam = Camera.main;
+        if (cam == null || Screen.height <= 0) return;
+        float currentUnitPerPixel = (cam.orthographicSize * 2f) / Screen.height;
 
-        targetPosition += screenDelta * (currentUnitPerPixel) * 1;
+        targetPosition += screenDelta * currentUnitPerPixel;
 
         targetPosition = bounds.ClosestPoint(targetPosition);
     }
@@ -111,29 +114,33 @@ public class DirectMoveState : MoveState
 
     public override void OnFixedLogic()
     {
-        Input = targetPosition - (Vector2)player.position;
-
-
-        float distanceToTarget = Input.magnitude;
-        float magnitude = playerMovement.speedCurve.Evaluate(distanceToTarget);
-
-        var playerMovementFinalSpeed = Input.normalized * (playerMovement.FinalSpeed * magnitude);
+        Vector2 delta = targetPosition - (Vector2)player.position;
+        float distanceToTarget = delta.magnitude;
 
         if (distanceToTarget < 0.3f)
         {
+            Input = Vector2.zero;
             playerRB.linearVelocity = Vector2.zero;
             return;
         }
 
-        playerRB.linearVelocity = playerMovementFinalSpeed;
+        Input = delta;
+        float magnitude = playerMovement.speedCurve.Evaluate(distanceToTarget);
+        playerRB.linearVelocity = delta.normalized * (playerMovement.FinalSpeed * magnitude);
     }
 
 
     public override void OnExit()
     {
-        directCamera.enabled = false;
-        fingerDelta.enabled = false;
-        fingerDelta.deltaChanged -= OnDeltaChanged;
+        if (directCamera != null)
+        {
+            directCamera.enabled = false;
+        }
+        if (fingerDelta != null)
+        {
+            fingerDelta.enabled = false;
+            fingerDelta.deltaChanged -= OnDeltaChanged;
+        }
     }
 }
 
@@ -157,9 +164,18 @@ public class MoveSystem : MonoBehaviour
         sm.OnEnter();
     }
 
+    private void OnDestroy()
+    {
+        sm?.OnExit();
+    }
+
     public void SetActive(bool active)
     {
         enabled = active;
+        if (!active && playerRB != null)
+        {
+            playerRB.linearVelocity = Vector2.zero;
+        }
         ((MoveState)sm.ActiveState).TempDisable(!active);
     }
 

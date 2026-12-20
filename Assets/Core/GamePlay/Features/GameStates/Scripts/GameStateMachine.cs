@@ -59,10 +59,16 @@ public class GameStateMachine : MonoBehaviour
         game.AddState(nameof(DeadState), new DeadState());
         game.AddState(nameof(DeadScreenState), new DeadScreenState());
 
-        game.AddTransition(nameof(InitState), nameof(battle));
-        game.AddTransition(nameof(InitState), nameof(EnterGameGuideState));
-        game.AddTransition(nameof(EnterGameGuideState), nameof(battle),
-            t => DragAndDropListener.IsTouchEnded() || EnterGameGuideState.Showed);
+        if (EnterGameGuideState.Showed == false)
+        {
+            game.AddTransition(nameof(InitState), nameof(EnterGameGuideState));
+            game.AddTransition(nameof(EnterGameGuideState), nameof(battle),
+                t => DragAndDropListener.IsTouchEnded() || EnterGameGuideState.Showed);
+        }
+        else
+        {
+            game.AddTransition(nameof(InitState), nameof(battle));
+        }
         game.AddTransition(nameof(battle), nameof(MenuState),
             t => menuButton.IsPressed && battle.HasPendingTransition == false);
 

@@ -1,16 +1,15 @@
 ﻿using System;
-using System.Linq;
 using Core.GamePlay.Features.Tools.Scripts;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityHFSM;
 
 public class DeadState : StateBase<string>
 {
     private const float deadAnimationTime = 5;
     private const float deadOrtoSizeScaler = 1.5f;
-
+    private Tween orthoTween;
+    private bool isActive;
 
     public DeadState() : base(true)
     {
@@ -18,7 +17,7 @@ public class DeadState : StateBase<string>
 
     public override async void OnEnter()
     {
-        //You need this try catch block cause of async VOID
+        isActive = true;
         try
         {
             Debug.Log("DeadState OnEnter");
@@ -28,10 +27,18 @@ public class DeadState : StateBase<string>
             inputTypeButton.Disable();
             menuButton.Disable();
 
-            await Camera.main.DOOrthoSize(Camera.main.orthographicSize * deadOrtoSizeScaler, deadAnimationTime)
-                .AsyncWaitForCompletion();
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                orthoTween?.Kill();
+                orthoTween = cam.DOOrthoSize(cam.orthographicSize * deadOrtoSizeScaler, deadAnimationTime);
+                await orthoTween.AsyncWaitForCompletion();
+            }
 
-            fsm.StateCanExit();
+            if (isActive)
+            {
+                fsm.StateCanExit();
+            }
         }
         catch (Exception e)
         {
@@ -39,13 +46,11 @@ public class DeadState : StateBase<string>
         }
     }
 
- 
-
     public override void OnExit()
     {
-        deadScreen.retryButton.onClick.RemoveAllListeners();
-        deadScreen.menuButton.onClick.RemoveAllListeners();
-
+        isActive = false;
+        orthoTween?.Kill();
+        orthoTween = null;
         Debug.Log("DeadState OnExit");
     }
 }

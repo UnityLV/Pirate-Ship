@@ -16,6 +16,7 @@ public class ShipViewUpgrader : MonoBehaviour
         var currentShip = player.GetComponentInChildren<ShipView>();
         if (currentShip != null)
         {
+            currentShip.transform.SetParent(null);
             currentShip.Disable();
             Destroy(currentShip.gameObject);
         }

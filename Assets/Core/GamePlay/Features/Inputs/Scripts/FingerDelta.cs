@@ -20,6 +20,13 @@ public class FingerDelta : MonoBehaviour
         _inputActions.canceled += OnTouchDeltaCanceled;
     }
 
+    private void OnDestroy()
+    {
+        _inputActions.performed -= OnTouchDeltaPerformed;
+        _inputActions.canceled -= OnTouchDeltaCanceled;
+        _inputActions.Dispose();
+    }
+
     private void OnEnable()
     {
         _inputActions.Enable();

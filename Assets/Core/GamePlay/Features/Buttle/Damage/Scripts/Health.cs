@@ -12,9 +12,9 @@ public class Health : MonoBehaviour
     public int maxHealth = 100;
     [SerializeField] private int currentHealth;
     public int CurrentHealth => currentHealth;
-    public float healthNormalize => (float)currentHealth / maxHealth;
+    public float healthNormalize => maxHealth > 0 ? Mathf.Clamp01((float)currentHealth / maxHealth) : 0f;
     public bool Alive => currentHealth > 0;
-    public bool Full => currentHealth ==maxHealth;
+    public bool Full => currentHealth >= maxHealth;
     public event Action<int> HealthChanged;//int = delta
     public UnityEvent onTakeDamage;
     private void OnEnable()
@@ -25,29 +25,25 @@ public class Health : MonoBehaviour
 
     public void Heal(int heal)
     {
-        if (currentHealth <= 0)
+        if (heal <= 0 || currentHealth <= 0 || Full)
         {
             return;
         }
 
-        if (Full)
-        {
-            return;
-        }
-
-        currentHealth += heal;
-        Notify(heal);
+        int actualHeal = Mathf.Min(heal, maxHealth - currentHealth);
+        currentHealth += actualHeal;
+        Notify(actualHeal);
     }
 
     [Button]
     public virtual bool TakeDamage(int damage = 1)
     {
-        if (currentHealth <= 0)
+        if (damage <= 0 || currentHealth <= 0)
         {
             return false;
         }
 
-        currentHealth -= damage;
+        currentHealth = Mathf.Max(0, currentHealth - damage);
         Notify(-damage);
 
         if (currentHealth <= 0)
@@ -95,7 +91,7 @@ public class Health : MonoBehaviour
         float height = 0.25f;
 
         // Доля текущего здоровья (0..1)
-        float healthPercent = Mathf.Clamp01((float)currentHealth / maxHealth);
+        float healthPercent = maxHealth > 0 ? Mathf.Clamp01((float)currentHealth / maxHealth) : 0f;
 
         // Левая зелёная часть - текущие жизни
         Gizmos.color = Color.green;

@@ -61,18 +61,12 @@ public class PlayerDamageRedScreenEffect : MonoBehaviour
         c.a = 0f;
         redScreen.color = c;
 
-        _seq = DOTween.Sequence();
+        _seq = DOTween.Sequence().SetUpdate(true);
         _seq.Append(redScreen.DOFade(effectAlpha, fadeInTime).SetEase(Ease.OutQuad));
         _seq.Append(redScreen.DOFade(0f, fadeOutTime).SetEase(Ease.InQuad));
-
-        // Отключаем компонент, когда альфа опустится до 0
-        _seq.OnUpdate(() =>
-        {
-            if (Mathf.Approximately(redScreen.color.a, 0f))
-                redScreen.enabled = false;
-        });
         _seq.OnComplete(() =>
         {
+            if (redScreen == null) return;
             redScreen.enabled = false;
             var col = redScreen.color;
             col.a = 0f;

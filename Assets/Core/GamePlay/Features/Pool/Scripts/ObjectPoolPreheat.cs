@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-10)]
 public class ObjectPoolPreheat : MonoBehaviour
 {
     public Poolable prefat;

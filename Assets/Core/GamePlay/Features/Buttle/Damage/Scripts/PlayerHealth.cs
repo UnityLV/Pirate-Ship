@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using Ami.BroAudio;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -11,7 +12,15 @@ public class PlayerHealth : Health
 
     private void Start()
     {
-        TakeDamage(getDamageOnStart);
+        if (getDamageOnStart > 0)
+        {
+            TakeDamage(getDamageOnStart);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        freezeTime.CancelAndRestore();
     }
 
     public override bool TakeDamage(int damage)
@@ -22,7 +31,10 @@ public class PlayerHealth : Health
         {
             BroAudio.Play(playerDamage);
             Event.PlayerDamageTaken?.Invoke(damage);
-            freezeTime.Freeze().Forget();
+            if (Alive)
+            {
+                freezeTime.Freeze(destroyCancellationToken).Forget();
+            }
         }
 
         return value;
@@ -30,6 +42,7 @@ public class PlayerHealth : Health
 
     protected override void Die()
     {
+        freezeTime.CancelAndRestore();
         base.Die();
         Event.PlayerDead?.Invoke();
     }
@@ -38,15 +51,41 @@ public class PlayerHealth : Health
 public class FreezeTimeSystem
 {
     private int version;
+    private bool isFreezing;
 
-    public async UniTaskVoid Freeze()
+    public async UniTaskVoid Freeze(CancellationToken token)
     {
-        int version = ++this.version;
-        Time.timeScale = 0.1f;
-        await UniTask.WaitForSeconds(0.1f);
-        if (version == this.version)
+        int currentVersion = ++version;
+        if (!isFreezing && Time.timeScale <= 0f)
         {
-            Time.timeScale = 1;
+            return;
+        }
+
+        isFreezing = true;
+        Time.timeScale = 0.1f;
+        bool canceled = await UniTask.WaitForSeconds(0.1f, ignoreTimeScale: true, cancellationToken: token)
+            .SuppressCancellationThrow();
+
+        if (!canceled && currentVersion == version && isFreezing)
+        {
+            isFreezing = false;
+            if (Time.timeScale > 0f)
+            {
+                Time.timeScale = 1f;
+            }
+        }
+    }
+
+    public void CancelAndRestore()
+    {
+        version++;
+        if (isFreezing)
+        {
+            isFreezing = false;
+            if (Time.timeScale > 0f)
+            {
+                Time.timeScale = 1f;
+            }
         }
     }
 }

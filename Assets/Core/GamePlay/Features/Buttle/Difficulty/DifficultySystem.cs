@@ -35,8 +35,9 @@ public class DifficultySystem : MonoBehaviour
     {
         float progress = 0;
 
-        //add passed bosses
-        progress += bossSpawner.nextBossIndex; //nex boss 1, means we killed one at index 0
+        //add passed bosses (use monotonic SpawnedBossCount instead of wrapped nextBossIndex)
+        int spawnedCount = bossSpawner != null ? bossSpawner.SpawnedBossCount : 0;
+        progress += Boss.Current != null ? Mathf.Max(0, spawnedCount - 1) : spawnedCount;
 
         if (Boss.Current == null)
         {

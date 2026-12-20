@@ -14,12 +14,16 @@ public class ScaleAnimation : MonoBehaviour
 
     private void Awake()
     {
-        maxT = scaleCurve.keys.Last().time;
+        if (scaleCurve != null && scaleCurve.length > 0)
+        {
+            maxT = scaleCurve.keys[scaleCurve.length - 1].time;
+        }
     }
 
     private void Update()
     {
-        t %= maxT;
-        transform.localScale = Vector3.one * scaleCurve.Evaluate(t += Time.deltaTime);
+        if (scaleCurve == null || maxT <= 0f) return;
+        t = (t + Time.deltaTime) % maxT;
+        transform.localScale = Vector3.one * scaleCurve.Evaluate(t);
     }
 }

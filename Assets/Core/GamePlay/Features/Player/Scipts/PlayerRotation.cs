@@ -20,7 +20,8 @@ public class PlayerRotation : MonoBehaviour
         }
 
         faceRight = moveSystem.Input.x > 0;
-        player.transform.localScale = new Vector3(faceRight ? 1 : -1, 1, 1);
+        Vector3 scale = player.transform.localScale;
+        player.transform.localScale = new Vector3(Mathf.Abs(scale.x) * (faceRight ? 1 : -1), scale.y, scale.z);
         if (prevDir != faceRight)
         {
             Event.PlayerChangeDirection?.Invoke();

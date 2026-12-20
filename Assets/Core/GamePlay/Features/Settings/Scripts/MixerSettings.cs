@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Events;
 using UnityEngine.UI;
 using System;
+using System.Collections.Generic;
 
 [Serializable]
 public class AudioChannelSettings
@@ -29,6 +31,9 @@ public class MixerSettings : MonoBehaviour
     private const float MIN_VOLUME = 0.0001f;
     private const float MAX_VOLUME = 1f;
 
+    private readonly List<(Slider slider, UnityAction<float> action)> sliderListeners = new();
+    private readonly List<(Toggle toggle, UnityAction<bool> action)> toggleListeners = new();
+
     private void Start()
     {
         InitializeChannels();
@@ -36,24 +41,25 @@ public class MixerSettings : MonoBehaviour
 
     private void InitializeChannels()
     {
+        if (mixer == null || channels == null) return;
+
         foreach (var channel in channels)
         {
-            if (channel.volumeSlider == null || string.IsNullOrEmpty(channel.parameterName))
+            if (channel == null || channel.volumeSlider == null || string.IsNullOrEmpty(channel.parameterName))
                 continue;
 
-            // Настраиваем слайдер
             SetupSlider(channel);
-            
-            // Подписываемся на события слайдера
-            var channelCopy = channel; // Захватываем переменную для замыкания
-            channel.volumeSlider.onValueChanged.AddListener(value => 
-                SetGroupVolume(value, channelCopy.parameterName));
 
-            // Подписываемся на события тоггла, если он есть
+            var channelCopy = channel;
+            UnityAction<float> sliderAction = value => OnSliderChanged(value, channelCopy);
+            channel.volumeSlider.onValueChanged.AddListener(sliderAction);
+            sliderListeners.Add((channel.volumeSlider, sliderAction));
+
             if (channel.muteToggle != null)
             {
-                channel.muteToggle.onValueChanged.AddListener(isOn => 
-                    ToggleGroup(isOn, channelCopy));
+                UnityAction<bool> toggleAction = isOn => ToggleGroup(isOn, channelCopy);
+                channel.muteToggle.onValueChanged.AddListener(toggleAction);
+                toggleListeners.Add((channel.muteToggle, toggleAction));
             }
         }
     }
@@ -62,23 +68,42 @@ public class MixerSettings : MonoBehaviour
     {
         channel.volumeSlider.minValue = MIN_VOLUME;
         channel.volumeSlider.maxValue = MAX_VOLUME;
-        
-        // Устанавливаем начальное значение из миксера
+
         if (mixer.GetFloat(channel.parameterName, out float currentValue))
         {
-            channel.savedVolume = Mathf.Pow(10f, currentValue / 20f);
-            channel.volumeSlider.value = channel.savedVolume;
+            bool isMuted = currentValue <= -79.9f;
+            float linear = Mathf.Clamp(Mathf.Pow(10f, currentValue / 20f), MIN_VOLUME, MAX_VOLUME);
+            channel.savedVolume = isMuted ? MAX_VOLUME : linear;
+            channel.volumeSlider.SetValueWithoutNotify(channel.savedVolume);
+            if (channel.muteToggle != null)
+            {
+                channel.muteToggle.SetIsOnWithoutNotify(!isMuted);
+            }
         }
         else
         {
             channel.savedVolume = MAX_VOLUME;
-            channel.volumeSlider.value = MAX_VOLUME;
+            channel.volumeSlider.SetValueWithoutNotify(MAX_VOLUME);
+            if (channel.muteToggle != null)
+            {
+                channel.muteToggle.SetIsOnWithoutNotify(true);
+            }
         }
+    }
+
+    private void OnSliderChanged(float value, AudioChannelSettings channel)
+    {
+        channel.savedVolume = value;
+        if (channel.muteToggle != null && !channel.muteToggle.isOn)
+        {
+            channel.muteToggle.SetIsOnWithoutNotify(true);
+        }
+        SetGroupVolume(value, channel.parameterName);
     }
 
     public void SetGroupVolume(float volume, string parameterName)
     {
-        // Конвертируем линейное значение (0.0001-1) в децибелы (-80 до 0)
+        if (mixer == null) return;
         float volumeDB = Mathf.Log10(Mathf.Max(volume, MIN_VOLUME)) * 20f;
         mixer.SetFloat(parameterName, volumeDB);
     }
@@ -87,13 +112,11 @@ public class MixerSettings : MonoBehaviour
     {
         if (isOn)
         {
-            // Включаем - восстанавливаем сохранённое значение
             channel.savedVolume = channel.volumeSlider.value;
             SetGroupVolume(channel.savedVolume, channel.parameterName);
         }
         else
         {
-            // Выключаем - сохраняем текущее значение и отключаем звук
             channel.savedVolume = channel.volumeSlider.value;
             mixer.SetFloat(channel.parameterName, -80f);
         }
@@ -101,11 +124,18 @@ public class MixerSettings : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Отписываемся от всех событий
-        foreach (var channel in channels)
+        for (int i = 0; i < sliderListeners.Count; i++)
         {
-            channel.volumeSlider?.onValueChanged.RemoveAllListeners();
-            channel.muteToggle?.onValueChanged.RemoveAllListeners();
+            var (slider, action) = sliderListeners[i];
+            if (slider != null) slider.onValueChanged.RemoveListener(action);
         }
+        sliderListeners.Clear();
+
+        for (int i = 0; i < toggleListeners.Count; i++)
+        {
+            var (toggle, action) = toggleListeners[i];
+            if (toggle != null) toggle.onValueChanged.RemoveListener(action);
+        }
+        toggleListeners.Clear();
     }
 }

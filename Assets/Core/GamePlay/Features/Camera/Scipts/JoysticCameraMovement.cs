@@ -9,46 +9,55 @@ public class JoysticCameraMovement : MonoBehaviour
     public float moveAheadBlend = 1;
 
     private Vector3 aheadDirection;
+    private Vector3 lastShakeOffset;
+
+    private void OnDisable()
+    {
+        lastShakeOffset = Vector3.zero;
+    }
 
     private void LateUpdate()
     {
-        if (player == null || Camera.main == null)
+        Camera cam = Camera.main;
+        if (player == null || cam == null)
         {
             return;
         }
 
-        Transform cameraTransform = Camera.main.transform;
+        Transform cameraTransform = cam.transform;
+        Vector3 currentBasePos = cameraTransform.position - lastShakeOffset;
+        Vector3 lerpedPosition = currentBasePos;
 
-        Vector2 toPlayer = player.transform.position - cameraTransform.position;
-        if (Mathf.Abs(toPlayer.x) < deadZone && Mathf.Abs(toPlayer.y) < deadZone)
-        {
-            return;
-        }
-
-        // Calculate the new target position for the camera
+        float deltaTime = Time.deltaTime;
         Vector3 targetPosition = new Vector3(
             player.transform.position.x + Offset.x,
             player.transform.position.y + Offset.y,
-            cameraTransform.position.z
+            currentBasePos.z
         );
 
-        Vector3 aheadPosition = playerRB.linearVelocity;
-        aheadDirection = Vector3.Lerp(aheadDirection, aheadPosition, Time.deltaTime * moveAheadBlend);
+        Vector3 aheadPosition = playerRB != null ? (Vector3)playerRB.linearVelocity : Vector3.zero;
+        float aheadBlend = 1f - Mathf.Exp(-moveAheadBlend * deltaTime);
+        aheadDirection = Vector3.Lerp(aheadDirection, aheadPosition, aheadBlend);
         targetPosition += aheadDirection * moveAheadDistance;
 
-        // Interpolate the camera towards the target position
-        Vector3 lerpedPosition = Vector3.Lerp(cameraTransform.position, targetPosition, Time.deltaTime * LerpSpeed);
+        Vector2 toTarget = (Vector2)(targetPosition - currentBasePos);
+        if (Mathf.Abs(toTarget.x) >= deadZone || Mathf.Abs(toTarget.y) >= deadZone)
+        {
+            float moveBlend = 1f - Mathf.Exp(-LerpSpeed * deltaTime);
+            lerpedPosition = Vector3.Lerp(currentBasePos, targetPosition, moveBlend);
 
-        // Get the camera's half-size to calculate the correct clamping boundaries
-        Camera cam = Camera.main;
-        float camHeight = cam.orthographicSize;
-        float camWidth = camHeight * cam.aspect;
-        // Clamp the lerped position within the background boundaries
-        lerpedPosition.x = Mathf.Clamp(lerpedPosition.x, gameBounds.minX + camWidth, gameBounds.maxX - camWidth);
-        lerpedPosition.y = Mathf.Clamp(lerpedPosition.y, gameBounds.minY + camHeight, gameBounds.maxY - camHeight);
+            float camHeight = cam.orthographicSize;
+            float camWidth = camHeight * cam.aspect;
+            float minX = gameBounds.minX + camWidth;
+            float maxX = gameBounds.maxX - camWidth;
+            float minY = gameBounds.minY + camHeight;
+            float maxY = gameBounds.maxY - camHeight;
+            lerpedPosition.x = minX <= maxX ? Mathf.Clamp(lerpedPosition.x, minX, maxX) : (gameBounds.minX + gameBounds.maxX) * 0.5f;
+            lerpedPosition.y = minY <= maxY ? Mathf.Clamp(lerpedPosition.y, minY, maxY) : (gameBounds.minY + gameBounds.maxY) * 0.5f;
+        }
 
-        cameraMoveDelta = lerpedPosition - cameraTransform.position;
-        // Apply the final position to the camera
-        cameraTransform.position = lerpedPosition + (Vector3)cameraShake.GetShakeOffset();
+        cameraMoveDelta = lerpedPosition - currentBasePos;
+        lastShakeOffset = cameraShake != null ? cameraShake.GetShakeOffset() : Vector3.zero;
+        cameraTransform.position = lerpedPosition + lastShakeOffset;
     }
 }

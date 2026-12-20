@@ -1,6 +1,7 @@
 ﻿global using static UILinker;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [DefaultExecutionOrder(-999)]
@@ -63,5 +64,33 @@ public class UILinker : MonoBehaviour
         settingsButton = _settingsButton;
         settings = _settings;
         inputTypeButton = _inputType;
+        SceneManager.sceneUnloaded += OnSceneUnloaded;
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
+    }
+
+    private void OnSceneUnloaded(Scene scene)
+    {
+        if (scene != gameObject.scene) return;
+        inGameMenu = null;
+        screenFade = null;
+        guideScreen = null;
+        countdownScreen = null;
+        menuButton = null;
+        popUp = null;
+        deadScreen = null;
+        playerHealthUi = null;
+        bossTimerUi = null;
+        bossHelathSlider = null;
+        moneyText = null;
+        bossStatesSlider = null;
+        goldChestNavigation = null;
+        redScreen = null;
+        settingsButton = null;
+        settings = null;
+        inputTypeButton = null;
     }
 }

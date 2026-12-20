@@ -1,36 +1,54 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TouchPhase = UnityEngine.TouchPhase;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class OnAnyTouchSound : SoundBase
 {
-    private Vector2 touchDownPosition;
+    private static bool _isQuitting;
+    private const float MaxTapDriftSqr = 100f;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        _isQuitting = false;
+        Application.quitting -= OnQuitting;
+        Application.quitting += OnQuitting;
+    }
+
+    private static void OnQuitting() => _isQuitting = true;
 
     private void OnEnable()
     {
-        PlayOnScreenPosition(((RectTransform)(menuButton.transform)).localPosition);
+        PlayMenuButtonSound();
     }
 
     private void Update()
     {
+        var touchscreen = Touchscreen.current;
+        if (touchscreen == null) return;
 
-        if (Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
+        var touches = touchscreen.touches;
+        for (int i = 0; i < touches.Count; i++)
         {
-            // Проверяем phase первого касания
-            var touch = Touchscreen.current.touches[0];
-
-            if (touch.phase.value == UnityEngine.InputSystem.TouchPhase.Ended && touch.startPosition == touch.position)
+            var touch = touches[i];
+            if (touch.phase.value == TouchPhase.Ended &&
+                (touch.position.value - touch.startPosition.value).sqrMagnitude <= MaxTapDriftSqr)
             {
-                PlayOnScreenPosition(new Vector2(touch.position.x.value,touch.position.y.value));
+                PlayOnScreenPosition(touch.position.value);
             }
         }
-
     }
 
     private void OnDisable()
     {
-        PlayOnScreenPosition(((RectTransform)(menuButton.transform)).localPosition);
+        if (_isQuitting || !gameObject.scene.isLoaded) return;
+        PlayMenuButtonSound();
+    }
+
+    private void PlayMenuButtonSound()
+    {
+        if (menuButton == null) return;
+        Vector3 screenPos = RectTransformUtility.WorldToScreenPoint(Camera.main, menuButton.transform.position);
+        PlayOnScreenPosition(screenPos);
     }
 }

@@ -6,9 +6,21 @@ using UnityEngine.UI;
 public class ToggleSignal : MonoBehaviour
 {
     public UnityEvent activated;
+    private Toggle toggle;
+
+    private void Awake()
+    {
+        toggle = GetComponent<Toggle>();
+    }
+
     private void OnEnable()
     {
-        GetComponent<Toggle>().onValueChanged.AddListener(OnChanged);
+        toggle.onValueChanged.AddListener(OnChanged);
+    }
+
+    private void OnDisable()
+    {
+        toggle.onValueChanged.RemoveListener(OnChanged);
     }
 
     private void OnChanged(bool arg0)

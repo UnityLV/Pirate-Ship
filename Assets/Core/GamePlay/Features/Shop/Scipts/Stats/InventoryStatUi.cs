@@ -20,9 +20,11 @@ public class InventoryStatUi : MonoBehaviour
     
  
     
-    public void AddHighlightLevel(int from,int length)
+    public void AddHighlightLevel(int from, int length)
     {
-        for (int i = from; i < from + length; i++)
+        int start = Mathf.Max(0, from);
+        int end = Mathf.Min(statsRow.Length, from + length);
+        for (int i = start; i < end; i++)
         {
             statsRow[i].color = highlightColor;
         }

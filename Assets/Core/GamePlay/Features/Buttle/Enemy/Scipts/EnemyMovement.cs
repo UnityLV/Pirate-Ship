@@ -43,6 +43,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void FlipSprite(Vector3 moveVector)
     {
+        if (spriteToFlip == null) return;
         bool faceRight = moveVector.x > 0;
         float x = Mathf.Abs(spriteToFlip.transform.localScale.x);
         float y = spriteToFlip.transform.localScale.y;
@@ -56,8 +57,8 @@ public class EnemyMovement : MonoBehaviour
         Vector2 pos = rb.position;
 
         Vector2 dir = moveVector.normalized;
-        Vector2 leftDir = Quaternion.Euler(0, 0, -angleOffset) * dir;
-        Vector2 rightDir = Quaternion.Euler(0, 0, angleOffset) * dir;
+        Vector2 leftDir = Quaternion.Euler(0, 0, angleOffset) * dir;
+        Vector2 rightDir = Quaternion.Euler(0, 0, -angleOffset) * dir;
 
         RaycastHit2D hitLeft = Physics2D.Raycast(pos, leftDir, rayLength, obstacleMask);
         RaycastHit2D hitRight = Physics2D.Raycast(pos, rightDir, rayLength, obstacleMask);
@@ -68,11 +69,11 @@ public class EnemyMovement : MonoBehaviour
         {
             if (leftSpace > rightSpace)
             {
-                dir = Vector2.Perpendicular(hitRight.normal);
+                dir = -Vector2.Perpendicular(hitRight.normal);
             }
             else
             {
-                dir = -Vector2.Perpendicular(hitLeft.normal);
+                dir = Vector2.Perpendicular(hitLeft.normal);
             }
         }
 
@@ -90,8 +91,8 @@ public class EnemyMovement : MonoBehaviour
             : transform.right;
 
 
-        Vector2 leftDir = Quaternion.Euler(0, 0, -angleOffset) * direction;
-        Vector2 rightDir = Quaternion.Euler(0, 0, angleOffset) * direction;
+        Vector2 leftDir = Quaternion.Euler(0, 0, angleOffset) * direction;
+        Vector2 rightDir = Quaternion.Euler(0, 0, -angleOffset) * direction;
         // Основной луч – проверяет движение "в стену"
 
 

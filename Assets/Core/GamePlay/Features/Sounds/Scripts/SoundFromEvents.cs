@@ -55,13 +55,13 @@ public class SoundFromEvents : MonoBehaviour
     private void OnExitMenu()
     {
         BroAudio.Stop(menu);
-        MusicPlayer.CurrentBGMPlayer.UnPause(0.2f);
+        MusicPlayer.CurrentBGMPlayer?.UnPause(0.2f);
     }
 
     private void OnEnterMenu()
     {
         BroAudio.Play(menu);
-        MusicPlayer.CurrentBGMPlayer.Pause(0.2f);
+        MusicPlayer.CurrentBGMPlayer?.Pause(0.2f);
     }
 
     private void OnTimeSold()
@@ -83,7 +83,12 @@ public class SoundFromEvents : MonoBehaviour
     {
         BroAudio.Stop(bossArrive);
         bossKilled.Play();
-        bossKilled.OnStopPlaying(() => { gameplayBackground.Play(); }, destroyCancellationToken);
+        bossKilled.OnStopPlaying(() =>
+        {
+            if (this == null || !isActiveAndEnabled) return;
+            var bgm = gameplayBackground.Play().AsBGM();
+            bgm.SetTransition(Transition.CrossFade, 0.2f);
+        }, destroyCancellationToken);
     }
 
     private void OnBossBattleStarted(int bossIndex)

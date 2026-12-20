@@ -19,7 +19,7 @@ public class ShipUpgradeLevelsSystem : MonoBehaviour
     {
         if (UserCanByShipUpgrade() == false)
         {
-            popUp.Show(new($"You need move money for an upgrade", "Hmmmm..."));
+            popUp.Show(new($"You need more money for an upgrade", "Hmmmm..."));
             return;
         }
 

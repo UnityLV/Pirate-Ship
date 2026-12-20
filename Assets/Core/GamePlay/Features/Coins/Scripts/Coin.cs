@@ -12,20 +12,49 @@ public class Coin : MonoBehaviour
     public Rigidbody2D rb;
     public SoundID coinPickupSound;
     
-    public static readonly Queue<Coin> DespawnQueue = new(); //new comes in, old comes out
+    public static readonly LinkedList<Coin> ActiveCoins = new(); // new comes in at tail, oldest at head
+    private LinkedListNode<Coin> listNode;
+    public int SpawnVersion { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        ActiveCoins.Clear();
+    }
 
     private void OnEnable()
     {
-        DespawnQueue.Enqueue(this);
-        if (DespawnQueue.Count > 300)//max amount of coins in one time in the world
+        SpawnVersion++;
+        magnetLinesStickForce = Vector3.zero;
+        if (listNode == null)
         {
-            DespawnQueue.Peek().Disable();
+            listNode = ActiveCoins.AddLast(this);
+        }
+        else if (listNode.List == null)
+        {
+            ActiveCoins.AddLast(listNode);
+        }
+
+        while (ActiveCoins.Count > 300) // max amount of coins in one time in the world
+        {
+            var oldest = ActiveCoins.First?.Value;
+            if (oldest == null)
+            {
+                ActiveCoins.RemoveFirst();
+                continue;
+            }
+            if (oldest == this) break;
+            oldest.Disable();
         }
     }
 
     private void OnDisable()
     {
-        DespawnQueue.TryDequeue(out var _);
+        if (listNode != null && listNode.List == ActiveCoins)
+        {
+            ActiveCoins.Remove(listNode);
+        }
+        magnetLinesStickForce = Vector3.zero;
     }
 
     [Button]

@@ -8,13 +8,17 @@ public class ItemUiBorder : MonoBehaviour
         Event.OnItemClick += ShowBorder;
     }
 
+    private void OnDestroy()
+    {
+        Event.OnItemClick -= ShowBorder;
+    }
+
     private void ShowBorder(int arg1, StorageTypes arg2)
     {
     }
 
     private void HideBorder()
     {
-        throw new NotImplementedException();
     }
 
     private void OnDisable()

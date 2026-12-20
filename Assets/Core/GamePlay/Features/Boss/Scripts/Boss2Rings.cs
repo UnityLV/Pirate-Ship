@@ -13,10 +13,11 @@ public class Boss2Rings : MonoBehaviour
 
     public void Activate()
     {
+        float targetRadius = radius;
+        radius = 0f;
         ring1.SpawnRing(elements, () => radius);
-        ring2.SpawnRing(elements, () => radius + ringDistance,ringOffcet);
-        DOTween.To(() => radius, x => radius = x, radius, 1f);
-        radius = 0;
+        ring2.SpawnRing(elements, () => radius + ringDistance, ringOffcet);
+        DOTween.To(() => radius, x => radius = x, targetRadius, 1f).SetLink(gameObject);
     }
 
 }

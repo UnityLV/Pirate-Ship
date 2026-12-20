@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using UnityEngine;
@@ -11,6 +12,8 @@ public class FlashingAnimation : MonoBehaviour
     public Sprite flashingSprite;
     public SpriteRenderer renderer;
     private bool isAnimating;
+    private Sprite originalSprite;
+    private CancellationTokenSource flashCts;
 
     private void OnValidate()
     {
@@ -19,36 +22,65 @@ public class FlashingAnimation : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelFlash();
+    }
+
+    private void OnDestroy()
+    {
+        CancelFlash();
+    }
+
+    private void CancelFlash()
+    {
+        if (flashCts != null)
+        {
+            flashCts.Cancel();
+            flashCts.Dispose();
+            flashCts = null;
+        }
+
+        if (isAnimating && renderer != null && originalSprite != null)
+        {
+            renderer.sprite = originalSprite;
+        }
         isAnimating = false;
     }
 
-
     [Button]
-    public async void Flash()
+    public void Flash()
     {
-        if (isAnimating)
+        if (isAnimating || renderer == null)
         {
             return;
         }
 
         isAnimating = true;
+        originalSprite = renderer.sprite;
+        flashCts = new CancellationTokenSource();
+        FlashAsync(flashCts.Token).Forget();
+    }
+
+    private async UniTaskVoid FlashAsync(CancellationToken token)
+    {
         try
         {
-            Sprite originalSprite = renderer.sprite;
             for (int i = 0; i < flashCount; i++)
             {
                 renderer.sprite = flashingSprite;
-                await UniTask.WaitForSeconds(flashTime / 2, cancellationToken: destroyCancellationToken);
+                await UniTask.WaitForSeconds(flashTime / 2f, cancellationToken: token);
                 renderer.sprite = originalSprite;
-                await UniTask.WaitForSeconds(flashTime / 2, cancellationToken: destroyCancellationToken);
+                await UniTask.WaitForSeconds(flashTime / 2f, cancellationToken: token);
             }
         }
-        catch (OperationCanceledException e)
+        catch (OperationCanceledException)
         {
-            // ignore
         }
         finally
         {
+            if (renderer != null && originalSprite != null)
+            {
+                renderer.sprite = originalSprite;
+            }
             isAnimating = false;
         }
     }

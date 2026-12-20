@@ -7,7 +7,8 @@ public class PlayerCanonLevelsSystem : MonoBehaviour
 
     public void SetLevel(int level)
     {
-        level = Math.Min(level, levels.Length - 1);
+        if (levels == null || levels.Length == 0) return;
+        level = Math.Clamp(level, 1, levels.Length);
         for (int i = 0; i < levels.Length; i++)
         {
             levels[i].SetActive(i == level - 1);

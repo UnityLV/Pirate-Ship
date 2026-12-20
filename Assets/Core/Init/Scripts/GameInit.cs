@@ -8,8 +8,9 @@ public class GameInit : MonoBehaviour
 {
     private void Start()
     {
+#if BroAudio_InitManually
         SoundManager.Init();
+#endif
         Application.targetFrameRate = 60;
-       
     }
 }

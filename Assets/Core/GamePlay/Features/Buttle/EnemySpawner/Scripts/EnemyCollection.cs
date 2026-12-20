@@ -17,13 +17,18 @@ public class EnemyCollection : MonoBehaviour, IEnumerable<Enemy>
         enemies.Remove(enemy);
     }
 
-    public IEnumerator<Enemy> GetEnumerator()
+    public List<Enemy>.Enumerator GetEnumerator()
+    {
+        return enemies.GetEnumerator();
+    }
+
+    IEnumerator<Enemy> IEnumerable<Enemy>.GetEnumerator()
     {
         return enemies.GetEnumerator();
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return GetEnumerator();
+        return enemies.GetEnumerator();
     }
 }

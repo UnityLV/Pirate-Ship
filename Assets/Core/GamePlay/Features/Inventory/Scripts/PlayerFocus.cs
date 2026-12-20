@@ -12,86 +12,95 @@ public class PlayerFocus : MonoBehaviour
 
     private Tween sizeTween;
     private Tween positionTween;
+
     private void Awake()
     {
-        defaultOrthoSize = Camera.main.orthographicSize;
+        if (Camera.main != null)
+        {
+            defaultOrthoSize = Camera.main.orthographicSize;
+        }
     }
 
     private void OnDisable()
     {
-        sizeTween.Kill();
-        positionTween.Kill();
+        sizeTween?.Kill();
+        positionTween?.Kill();
     }
 
     [Button]
     public void Focus(bool on)
     {
-        if (Camera.main == null)
+        Camera cam = Camera.main;
+        if (cam == null)
         {
             return;
         }
+
+        sizeTween?.Kill();
+        positionTween?.Kill();
+
         float zoomTime = 0.4f;
         if (on)
         {
-            defaultCameraPosition = Camera.main.transform.position;
-            
-            // Вычисляем новый размер
-            float orthoSize = CalculateOrthoSize();
-            // Сразу вычисляем позицию с учётом нового размера
-            Vector3 desiredCameraPosition = CalculateCameraPosition(orthoSize);
-            
-            // Применяем оба изменения одновременно
-            sizeTween=  Camera.main.DOOrthoSize(orthoSize, zoomTime);
-            positionTween = Camera.main.transform.DOMove(desiredCameraPosition, zoomTime);
+            defaultCameraPosition = cam.transform.position;
+
+            float orthoSize = CalculateOrthoSize(cam);
+            Vector3 desiredCameraPosition = CalculateCameraPosition(cam, orthoSize);
+
+            sizeTween = cam.DOOrthoSize(orthoSize, zoomTime);
+            positionTween = cam.transform.DOMove(desiredCameraPosition, zoomTime);
         }
         else
         {
-            sizeTween = Camera.main.DOOrthoSize(defaultOrthoSize, zoomTime);
-            positionTween = Camera.main.transform.DOMove(defaultCameraPosition, zoomTime);
+            sizeTween = cam.DOOrthoSize(defaultOrthoSize, zoomTime);
+            positionTween = cam.transform.DOMove(defaultCameraPosition, zoomTime);
         }
     }
 
-    private float CalculateOrthoSize()
+    private float CalculateOrthoSize(Camera cam)
     {
-        float currentPixelsPerUnit = Screen.height / (Camera.main.orthographicSize * 2f);
+        if (playerBorder == null || playerShipWorldUnitsWidth <= 0f)
+        {
+            return cam.orthographicSize;
+        }
+
+        float currentPixelsPerUnit = Screen.height / (cam.orthographicSize * 2f);
         float playerCurrentScreenSize = playerShipWorldUnitsWidth * currentPixelsPerUnit;
         float desiredScreenSize = playerBorder.rect.width;
-        
+        if (desiredScreenSize <= 0.001f || playerCurrentScreenSize <= 0.001f)
+        {
+            return cam.orthographicSize;
+        }
+
         float scale = desiredScreenSize / playerCurrentScreenSize;
-        return Camera.main.orthographicSize / scale;
+        return cam.orthographicSize / scale;
     }
 
-    // Принимаем новый orthoSize как параметр вместо использования Camera.main
-    private Vector3 CalculateCameraPosition(float newOrthoSize)
+    private Vector3 CalculateCameraPosition(Camera cam, float newOrthoSize)
     {
-        Vector3 current = Camera.main.transform.position;
-        
-        // Используем переданный размер для вычислений
+        Vector3 current = cam.transform.position;
+        if (playerBorder == null || player == null) return current;
+
         Vector3 screenPlayerTarget = GetScreenRect(playerBorder).center;
-        Vector3 worldPlayerTarget = ScreenToWorldPointOrtho(screenPlayerTarget, newOrthoSize);
-        
+        Vector3 worldPlayerTarget = ScreenToWorldPointOrtho(cam, screenPlayerTarget, newOrthoSize);
+
         Vector2 diff = (Vector2)player.position - (Vector2)worldPlayerTarget;
         return current + (Vector3)diff;
     }
-    
-    // Собственная реализация ScreenToWorldPoint с явным orthoSize
-    private Vector3 ScreenToWorldPointOrtho(Vector3 screenPoint, float orthoSize)
+
+    private Vector3 ScreenToWorldPointOrtho(Camera cam, Vector3 screenPoint, float orthoSize)
     {
-        Camera cam = Camera.main;
-        
         float worldScreenHeight = orthoSize * 2f;
         float worldScreenWidth = worldScreenHeight * cam.aspect;
-        
-        // Нормализуем координаты относительно центра экрана
+
         float normalizedX = (screenPoint.x / Screen.width) - 0.5f;
         float normalizedY = (screenPoint.y / Screen.height) - 0.5f;
-        
-        // Масштабируем на размер видимой области
+
         Vector3 worldPoint = cam.transform.position;
         worldPoint.x += normalizedX * worldScreenWidth;
         worldPoint.y += normalizedY * worldScreenHeight;
         worldPoint.z += screenPoint.z;
-        
+
         return worldPoint;
     }
 
@@ -101,7 +110,7 @@ public class PlayerFocus : MonoBehaviour
         rectTransform.GetWorldCorners(worldCorners);
 
         Canvas canvas = rectTransform.GetComponentInParent<Canvas>();
-        Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        Camera cam = (canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : canvas.worldCamera;
 
         Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, worldCorners[0]);
         Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, worldCorners[2]);

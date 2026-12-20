@@ -60,12 +60,12 @@ public static class Handles
         return true;
     }
 
-    public static void PurchaseItem(int itemId, int atIndex = -1)
+    public static bool PurchaseItem(int itemId, int atIndex = -1)
     {
         if (UserHaveThisItem(itemId))
         {
             Debug.LogError($"You attempted to purchase an item you ALREADY have");
-            return;
+            return false;
         }
 
         if (atIndex == -1)
@@ -73,31 +73,37 @@ public static class Handles
             atIndex = Array.IndexOf(userData.Purchased, 0);
         }
 
+        if (atIndex < 0 || atIndex >= userData.Purchased.Length)
+        {
+            Debug.LogError($"No free space to purchase item {itemId}");
+            return false;
+        }
+
         if (userData.Purchased[atIndex] != 0)
         {
             Debug.LogError($"You attempted to purchase an item in position where you ALREADY have item");
+            atIndex = Array.IndexOf(userData.Purchased, 0);
+            if (atIndex == -1)
+            {
+                return false;
+            }
         }
 
         userData.Purchased[atIndex] = itemId;
         Event.UserDataUpdated?.Invoke();
+        return true;
     }
 
     public static void ConsumeUserMoney(int amount)
     {
-        userData.coins -= amount;
-        if (userData.coins < 0)
-        {
-            userData.coins = 0;
-        }
-
-        if (amount > 0)
-        {
-            Event.UserMoneyUpdated?.Invoke();
-        }
+        if (amount <= 0) return;
+        userData.coins = Mathf.Max(0, userData.coins - amount);
+        Event.UserMoneyUpdated?.Invoke();
     }
 
     public static void AddUserMoney(int amount)
     {
+        if (amount <= 0) return;
         userData.coins += amount;
         Event.UserMoneyUpdated?.Invoke();
     }
@@ -142,7 +148,7 @@ public static class Handles
 
     public static bool UserCanByThisItem(int id)
     {
-        return CalculatePrice(id) < userData.coins && ItemUnlocked(id);
+        return CalculatePrice(id) <= userData.coins && ItemUnlocked(id);
     }
 
     public static bool ItemUnlocked(int itemId)
@@ -230,6 +236,8 @@ public static class Handles
 
     public static bool UserCanByShipUpgrade()
     {
-        return GetShipUpgradeCost() < userData.coins;
+        return userData.ShipLevel >= 1 &&
+               userData.ShipLevel < UserData.ShipMaxLevel &&
+               GetShipUpgradeCost() <= userData.coins;
     }
 }

@@ -5,6 +5,18 @@ public abstract class BossStages : MonoBehaviour
 {
     public abstract float[] healthLeftPercentStages { get; }
     
+    private static bool isQuitting;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        isQuitting = false;
+        Application.quitting -= OnAppQuitting;
+        Application.quitting += OnAppQuitting;
+    }
+
+    private static void OnAppQuitting() => isQuitting = true;
+
     public Health health;
     private int stage = -1;
     protected virtual void OnValidate()
@@ -14,7 +26,13 @@ public abstract class BossStages : MonoBehaviour
 
     private void OnEnable()
     {
+        stage = -1;
         health.HealthChanged += OnHealthChanged;
+    }
+
+    protected bool CanFireDeathBurst(Shooting shooter)
+    {
+        return !isQuitting && gameObject.scene.isLoaded && player != null && shooter != null;
     }
 
     protected virtual void OnDisable()

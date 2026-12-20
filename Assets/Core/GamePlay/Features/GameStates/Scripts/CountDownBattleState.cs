@@ -7,11 +7,11 @@ public class CountDownBattleState : StateBase<string>
 {
     private float timeSinseEnter;
     private float timeToStayInState = 1f;
-    private float TimeLeft => timeToStayInState - (Time.unscaledTime - timeSinseEnter);
+    private TMP_Text countdownText;
+    private float TimeLeft => Mathf.Max(0f, timeToStayInState - (Time.unscaledTime - timeSinseEnter));
 
     public CountDownBattleState() : base(true)
     {
-       
     }
 
     public override void OnEnter()
@@ -19,19 +19,26 @@ public class CountDownBattleState : StateBase<string>
         Debug.Log("CountDownEnterGameplayState OnEnter");
 
         countdownScreen.Enable();
+        countdownScreen.TryGetComponent(out countdownText);
         timeSinseEnter = Time.unscaledTime;
     }
 
     public override void OnLogic()
     {
-        if (TimeLeft <= 0)
+        float remaining = TimeLeft;
+        if (remaining <= 0f)
         {
+            if (countdownText != null)
+            {
+                countdownText.text = "0.0s";
+            }
             fsm.StateCanExit();
+            return;
         }
 
-        if (countdownScreen.TryGetComponent(out TMP_Text tmpText))
+        if (countdownText != null)
         {
-            tmpText.text = $"{TimeLeft:0.0}s";
+            countdownText.text = $"{remaining:0.0}s";
         }
     }
 

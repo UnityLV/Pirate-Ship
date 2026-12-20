@@ -12,15 +12,25 @@ public class ItemBuyUi : MonoBehaviour
 
     private void Awake()
     {
+        DisableOffer();
         Event.OnItemClick += OnItemClicked;
         Event.ItemBought += DisableOffer;
+        Event.ItemSold += OnResetOffer;
+        Event.DragDrop += OnResetOffer;
+        Event.BeginDrag += OnBeginDrag;
     }
 
     private void OnDestroy()
     {
         Event.OnItemClick -= OnItemClicked;
         Event.ItemBought -= DisableOffer;
+        Event.ItemSold -= OnResetOffer;
+        Event.DragDrop -= OnResetOffer;
+        Event.BeginDrag -= OnBeginDrag;
     }
+
+    private void OnResetOffer() => DisableOffer();
+    private void OnBeginDrag(ItemInteraction _) => DisableOffer();
 
     private void OnItemClicked(int id, StorageTypes itemContainer)
     {

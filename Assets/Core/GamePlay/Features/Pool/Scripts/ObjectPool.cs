@@ -17,34 +17,38 @@ public static class AutoPool
             return pool.Get(position);
         }
 
-        return (pools[prefab] = new ObjectPool(prefab, defaultPoolParent.gameObject)).Get(position);
+        GameObject parentGo = defaultPoolParent != null ? defaultPoolParent.gameObject : null;
+        return (pools[prefab] = new ObjectPool(prefab, parentGo)).Get(position);
     }
 
     public static void InitPool(this Poolable prefab, Transform parent)
     {
-        pools[prefab] = new ObjectPool(prefab, parent.gameObject);
+        if (pools.TryGetValue(prefab, out ObjectPool existing))
+        {
+            existing.Dispose();
+        }
+
+        pools[prefab] = new ObjectPool(prefab, parent != null ? parent.gameObject : null);
     }
 
     public static void Preheat(this Poolable prefab, int count)
     {
-        Poolable[] toReturn = new Poolable[count];
+        if (prefab == null || count <= 0) return;
 
-        for (int i = 0; i < toReturn.Length; i++)
+        if (!pools.TryGetValue(prefab, out ObjectPool pool))
         {
-            toReturn[i] = prefab.InstantiateFromPool(Vector3.zero);
+            GameObject parentGo = defaultPoolParent != null ? defaultPoolParent.gameObject : null;
+            pool = new ObjectPool(prefab, parentGo);
+            pools[prefab] = pool;
         }
 
-        for (int i = 0; i < toReturn.Length; i++)
-        {
-            toReturn[i].ReturnToPool();
-        }
+        pool.Preheat(count);
     }
 
     public static void SetDefaultPoolParen(Transform parent)
     {
         defaultPoolParent = parent;
     }
-
 
     public static void Dispose()
     {
@@ -54,28 +58,38 @@ public static class AutoPool
         }
 
         pools = new();
+        defaultPoolParent = null;
     }
 }
 
 public class ObjectPool : IDisposable
 {
     public ObjectPool<Poolable> pool;
+    private readonly GameObject parent;
+    private readonly GameObject spawnStaging;
+    private readonly Poolable prefab;
+    private bool disposed;
 
     public ObjectPool(Poolable prefab, GameObject parentForParent = null)
     {
-        var parent = new GameObject($"Pool of {prefab.gameObject.name}'s");
+        this.prefab = prefab;
+        parent = new GameObject($"Pool of {prefab.gameObject.name}'s");
         parent.transform.SetParent(parentForParent?.transform, false);
-        pool = new ObjectPool<Poolable>(() =>
+        spawnStaging = new GameObject("_Staging");
+        spawnStaging.SetActive(false);
+        spawnStaging.transform.SetParent(parent.transform, false);
+        pool = new ObjectPool<Poolable>(CreateInstance, actionOnGet: p =>
         {
-            Poolable result = Object.Instantiate(prefab, new Vector3(999, 999), Quaternion.identity, parent.transform);
-            result.returnMe += poolable => pool.Release(poolable);
-
-            if (result == null)
+            if (p != null)
             {
-                throw new NullReferenceException("В ПРОЦЕССЕ ОСОЗНАНИЯ КАК ЭТО ВОЗМОЖНО");
+                p.IsInPool = false;
             }
-
-            return result;
+        }, actionOnRelease: p =>
+        {
+            if (p != null)
+            {
+                p.IsInPool = true;
+            }
         }, actionOnDestroy: p =>
         {
             if (p == null)
@@ -83,16 +97,58 @@ public class ObjectPool : IDisposable
                 return;
             }
 
+            p.returnMe -= ReleaseFromCallback;
             Object.Destroy(p.gameObject);
         }, collectionCheck: false);
     }
 
+    private Poolable CreateInstance()
+    {
+        // Instantiate under a permanently inactive staging child so Awake/OnEnable never fire
+        // AND already-active pooled siblings under `parent` are never disturbed.
+        Poolable result = Object.Instantiate(prefab, Vector3.zero, Quaternion.identity, spawnStaging.transform);
+        if (result != null)
+        {
+            result.gameObject.SetActive(false);
+            result.transform.SetParent(parent.transform, false);
+            result.returnMe += ReleaseFromCallback;
+        }
+        return result;
+    }
+
+    private void ReleaseFromCallback(Poolable poolable)
+    {
+        if (disposed || poolable == null || poolable.IsInPool)
+        {
+            return;
+        }
+
+        pool.Release(poolable);
+    }
+
+    public void Preheat(int count)
+    {
+        if (disposed || count <= 0) return;
+
+        Poolable[] created = new Poolable[count];
+        for (int i = 0; i < count; i++)
+        {
+            created[i] = CreateInstance();
+            created[i].IsInPool = false;
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            pool.Release(created[i]);
+        }
+    }
+
     public Poolable Get(Vector3 position)
     {
-        Poolable item = pool.Get();
-        if (item == null)
+        Poolable item = null;
+        while (item == null)
         {
-            throw new NullReferenceException("В ПРОЦЕССЕ ОСОЗНАНИЯ КАК ЭТО ВОЗМОЖНО");
+            item = pool.Get();
         }
 
         item.transform.position = position;
@@ -102,6 +158,7 @@ public class ObjectPool : IDisposable
 
     public void Dispose()
     {
+        disposed = true;
         pool.Dispose();
     }
 }

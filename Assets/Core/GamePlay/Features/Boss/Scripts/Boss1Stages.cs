@@ -14,8 +14,10 @@ public class Boss1Stages : BossStages
 
     private void OnDestroy()
     {
-        
-        ringOfFire.Shoot();
+        if (CanFireDeathBurst(ringOfFire))
+        {
+            ringOfFire.Shoot();
+        }
     }
 
     protected override void EnterStage(int index)

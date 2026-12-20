@@ -16,6 +16,7 @@ public class Boss2Ring : MonoBehaviour
         transform.Rotate(Vector3.forward, rotateSpeed * Time.deltaTime);
         
         
+        if (radius == null || spawnedElements == null) return;
         float currentRadius = radius();
         if (Mathf.Approximately(currentRadius, previousRadius))
         {
@@ -41,6 +42,7 @@ public class Boss2Ring : MonoBehaviour
         elementCount = elements;
         this.radius = radius;
         this.offcet = offcet;
+        previousRadius = radius != null ? radius() : 0f;
 
         spawnedElements = new Transform[elementCount];
 

@@ -17,7 +17,7 @@ public class PlayerShootingSystem : MonoBehaviour
 
     private void Update()
     {
-        if (player == null) return;
+        if (player == null || activeSpawners.Count == 0) return;
 
         fireCooldown -= Time.deltaTime * (FireRate + ExtraFireRate);
         if (fireCooldown <= 0)
@@ -32,38 +32,29 @@ public class PlayerShootingSystem : MonoBehaviour
 
             Vector2 predictedTargetPosition = (Vector2)player.position + shootDisplacement;
 
-
+            var gunModule = player.GetComponentsInChildren<ModuleGunView>().Random();
+            if (gunModule != null)
             {
-                                 
-                var gunModule = player.GetComponentsInChildren<ModuleGunView>().Random();
-                if (gunModule != null)
-                {
-                    transform.position = gunModule.transform.position + new Vector3(0,0.9f);
-                }
-                else
-                {
-                    transform.localPosition = playerShootingSystem.defaultFirePositon;
-                }
-                
-                var spawner = activeSpawners[0];
-                Vector2 spawnPos = transform.position;
-                float toTargetDistance = (predictedTargetPosition - spawnPos).magnitude;
-                float arcHeight = Mathf.Max(toTargetDistance, 1f) *
-                                  spawner.arcHeightFactor; // или адаптивную высоту, если используешь
-
-                Vector2 controlPoint = (spawnPos + predictedTargetPosition) * 0.5f + Vector2.up * arcHeight;
-
-                // Касательная к дуге в т.0 — ЭТО ВЕКТОР НАЧАЛЬНОЙ VELOCITY!
-                Vector2 initialVelocity = (controlPoint - spawnPos);
-                SetDirection(transform, initialVelocity);
-                
-    
+                transform.position = gunModule.transform.position + new Vector3(0, 0.9f);
+            }
+            else
+            {
+                transform.localPosition = playerShootingSystem.defaultFirePositon;
             }
 
+            var spawner = activeSpawners[0];
+            Vector2 spawnPos = transform.position;
+            float toTargetDistance = (predictedTargetPosition - spawnPos).magnitude;
+            float arcHeightFactor = spawner.PreviewArcHeightFactor(predictedTargetPosition);
+            float arcHeight = Mathf.Max(toTargetDistance, 1f) * arcHeightFactor;
 
-            foreach (var spawner in activeSpawners)
+            Vector2 controlPoint = (spawnPos + predictedTargetPosition) * 0.5f + Vector2.up * arcHeight;
+            Vector2 initialVelocity = controlPoint - spawnPos;
+            SetDirection(transform, initialVelocity);
+
+            foreach (var s in activeSpawners)
             {
-                spawner.Spawn(predictedTargetPosition, shootDisplacement.magnitude);
+                s.Spawn(predictedTargetPosition, shootDisplacement.magnitude);
             }
 
             fireCooldown = 1;
@@ -83,7 +74,6 @@ public class PlayerShootingSystem : MonoBehaviour
         float nearestDistance = float.MaxValue;
         Vector2 nearestEnemyPosition = (Vector2)playerPosition;
         Transform nearest = null;
-        Vector2 velocity = Vector2.zero;
 
         foreach (Transform target in GetTargets())
         {
@@ -93,17 +83,18 @@ public class PlayerShootingSystem : MonoBehaviour
                 nearestDistance = distance;
                 nearestEnemyPosition = target.transform.position;
                 nearest = target;
-
-                if (nearest.TryGetComponent(out EnemySharkMovement shark))
-                    velocity = shark.moveVector;
-                if (nearest.TryGetComponent(out EnemyMovement enemyMovement))
-                    velocity = enemyMovement.rb.linearVelocity;
             }
         }
 
         if (nearest == null) return Vector2.zero;
 
-        if (velocity != Vector2.zero)
+        Vector2 velocity = Vector2.zero;
+        if (nearest.TryGetComponent(out EnemySharkMovement shark))
+            velocity = shark.moveVector;
+        else if (nearest.TryGetComponent(out EnemyMovement enemyMovement) && enemyMovement.rb != null)
+            velocity = enemyMovement.rb.linearVelocity;
+
+        if (velocity != Vector2.zero && PlayerBallsSpawner.BulletSpeed > 0f)
         {
             nearestEnemyPosition = PredictEnemyPosition(nearestEnemyPosition, velocity, playerPosition,
                 PlayerBallsSpawner.BulletSpeed);
@@ -114,13 +105,17 @@ public class PlayerShootingSystem : MonoBehaviour
 
     private static IEnumerable<Transform> GetTargets()
     {
-        if (Boss.Current != null && Boss.Current.IsVisible && Boss.Current.GetComponent<Health>().enabled)
+        if (Boss.Current != null && Boss.Current.IsVisible)
         {
-            yield return Boss.Current.transform;
-            yield break;
+            var bossHealth = Boss.Current.GetComponent<Health>();
+            if (bossHealth != null && bossHealth.enabled)
+            {
+                yield return Boss.Current.transform;
+                yield break;
+            }
         }
         foreach (var e in enemyCollection)
-            if (e.isVisible)
+            if (e != null && e.isVisible)
                 yield return e.transform;
         if (GoldChest.Current != null && GoldChest.Current.visible)
             yield return GoldChest.Current.transform;
@@ -129,6 +124,7 @@ public class PlayerShootingSystem : MonoBehaviour
     private Vector2 PredictEnemyPosition(Vector2 enemyPos, Vector2 enemyVelocity, Vector2 shooterPos,
         float projectileSpeed)
     {
+        if (projectileSpeed <= 0f) return enemyPos;
         Vector2 displacement = enemyPos - (Vector2)shooterPos;
         float a = Vector2.Dot(enemyVelocity, enemyVelocity) - projectileSpeed * projectileSpeed;
         float b = 2f * Vector2.Dot(enemyVelocity, displacement);

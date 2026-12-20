@@ -21,35 +21,44 @@ public class PlayerHealthUi : MonoBehaviour
 
     private void Start()
     {
-        SetHealth(playerHelath.CurrentHealth);
+        SetHealth(0);
     }
 
     private void OnDisable()
     {
-        playerHelath.HealthChanged -= SetHealth;
+        if (playerHelath != null)
+        {
+            playerHelath.HealthChanged -= SetHealth;
+        }
     }
 
     private void SetHealth(int delta)
     {
-        int newHealth = playerHelath.CurrentHealth;
-        int maxHealth = playerHelath.maxHealth;
+        int newHealth = Math.Clamp(playerHelath.CurrentHealth, 0, healths.Length);
+        int maxHealth = Math.Clamp(playerHelath.maxHealth, 0, healths.Length);
+
+        for (int i = 0; i < maxHealth; i++)
+        {
+            healths[i].Enable();
+        }
 
         for (int i = maxHealth; i < healths.Length; i++)
         {
             healths[i].Disable();
         }
 
-        newHealth = Math.Min(healths.Length, newHealth);
+        newHealth = Math.Min(newHealth, maxHealth);
         for (int i = 0; i < newHealth; i++)
         {
-            if (healths[i].sprite != healthSprite)
+            if (delta != 0 && healths[i].sprite != healthSprite && onHeartRestored != null)
             {
                 onHeartRestored.InstantiateFromPool(healths[i].transform.position);
             }
+            healths[i].color = Color.white;
             healths[i].sprite = healthSprite;
         }
 
-        for (int i = newHealth; i < healths.Length; i++)
+        for (int i = newHealth; i < maxHealth; i++)
         {
             if (noHelathSprite == null)
             {
@@ -57,10 +66,11 @@ public class PlayerHealthUi : MonoBehaviour
             }
             else
             {
-                if (healths[i].sprite != noHelathSprite)
+                if (delta != 0 && healths[i].sprite != noHelathSprite && onHeartDamaged != null)
                 {
                     onHeartDamaged.InstantiateFromPool(healths[i].transform.position);
                 }
+                healths[i].color = Color.white;
                 healths[i].sprite = noHelathSprite;
             }
         }

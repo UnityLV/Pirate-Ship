@@ -24,7 +24,7 @@ public class BossTimerTracker : MonoBehaviour
 #if UNITY_EDITOR
     private void Update()
     {
-        if (Keyboard.current.digit0Key.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.digit0Key.wasPressedThisFrame)
         {
             elapsed = true;
         }

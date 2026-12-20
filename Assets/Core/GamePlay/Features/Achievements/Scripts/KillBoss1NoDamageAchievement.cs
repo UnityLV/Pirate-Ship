@@ -4,6 +4,13 @@
 public class KillBoss1NoDamageAchievement : AchievementDefinition
 {
     public static bool hasDamage;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        hasDamage = false;
+    }
+
     protected override void Subscribe()
     {
         IsIncremental = false;
@@ -18,20 +25,27 @@ public class KillBoss1NoDamageAchievement : AchievementDefinition
         Event.BossBattleStarted -= OnLevelStarted;
         Event.PlayerDamageTaken -= OnDamageTaken;
         Event.BossKilled -= OnBossKilled;
+        hasDamage = false;
     }
 
     private void OnLevelStarted(int levelId)
     {
-        hasDamage = false;
+        if (levelId == 0)
+        {
+            hasDamage = false;
+        }
     }
 
     private void OnDamageTaken(int amount)
     {
-        hasDamage = true;
+        if (amount > 0)
+        {
+            hasDamage = true;
+        }
     }
 
     private void OnBossKilled(int bossId)
     {
-        if (bossId == 1 && hasDamage) Unlock();
+        if (bossId == 0 && !hasDamage) Unlock();
     }
 }

@@ -9,13 +9,34 @@ public class SelectedItemStatsVisualizer : MonoBehaviour
     private void OnEnable()
     {
         Event.OnItemClick += OnItemClicked;
-        Event.DragDrop += ClearLastSelected;
+        Event.DragDrop += OnDragDrop;
+        Event.ItemSold += OnInventoryChanged;
+        Event.ItemBought += OnItemBought;
     }
 
     private void OnDisable()
     {
         Event.OnItemClick -= OnItemClicked;
-        Event.DragDrop -= ClearLastSelected;
+        Event.DragDrop -= OnDragDrop;
+        Event.ItemSold -= OnInventoryChanged;
+        Event.ItemBought -= OnItemBought;
+    }
+
+    private void OnDragDrop()
+    {
+        ClearLastSelected();
+        inventoryStatsUi.DrawStats();
+    }
+
+    private void OnInventoryChanged()
+    {
+        ClearLastSelected();
+        inventoryStatsUi.DrawStats();
+    }
+
+    private void OnItemBought(int _)
+    {
+        OnInventoryChanged();
     }
 
     private void OnItemClicked(int id, StorageTypes arg2)

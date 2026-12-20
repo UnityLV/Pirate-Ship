@@ -9,14 +9,27 @@ public class CoinDropConfig : ScriptableObject
     
     private readonly Dictionary<int, CoinConfig> coinMap = new();
 
+    private void OnValidate()
+    {
+        coinMap.Clear();
+    }
+
     public CoinConfig GetMaxCost(int leftToDrop)
     {
-        if (coinMap.TryGetValue(leftToDrop, out CoinConfig? maxCost))
+        if (coins == null || coins.Length == 0)
+        {
+            Debug.LogError($"{nameof(CoinDropConfig)}: coins array is empty.", this);
+            return null;
+        }
+
+        if (coinMap.TryGetValue(leftToDrop, out CoinConfig? maxCost) && maxCost != null)
         {
             return maxCost;
         }
 
-        maxCost = coins.OrderByDescending(c => c.cost).FirstOrDefault(c => c.cost <= leftToDrop);
+        maxCost = coins.Where(c => c != null && c.cost > 0 && c.cost <= leftToDrop)
+            .OrderByDescending(c => c.cost)
+            .FirstOrDefault();
         if (maxCost == null)
         {
             Debug.LogError("No coin can be dropped for the remaining amount: " + leftToDrop);

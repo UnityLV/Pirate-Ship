@@ -15,7 +15,10 @@ public class Boss3Stages : BossStages
 
     private void OnDestroy()
     {
-        ringOfFire.Shoot();
+        if (CanFireDeathBurst(ringOfFire))
+        {
+            ringOfFire.Shoot();
+        }
     }
 
 
@@ -32,15 +35,16 @@ public class Boss3Stages : BossStages
                 umbrella.FireRate *= 1.3f;
                 ring.ringRadius *= 1.2f;
                 ring.ballsInOneShoot += 4;
-                gameObject.AddComponent<EnemyMovement>().speed = 1;
-
+                var move0 = GetComponent<EnemyMovement>() ?? gameObject.AddComponent<EnemyMovement>();
+                move0.speed = 1;
                 break;
 
             case 1:
                 umbrella.FireRate *= 1.3f;
                 ring.ringRadius *= 1.2f;
                 ring.ballsInOneShoot += 4;
-                gameObject.GetComponent<EnemyMovement>().speed = 3;
+                var move1 = GetComponent<EnemyMovement>() ?? gameObject.AddComponent<EnemyMovement>();
+                move1.speed = 3;
                 break;
         }
     }

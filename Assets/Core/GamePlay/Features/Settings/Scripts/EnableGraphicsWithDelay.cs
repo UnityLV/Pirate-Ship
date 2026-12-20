@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,32 +7,29 @@ using UnityEngine.UI;
 public class EnableGraphicsWithDelay : MonoBehaviour
 {
     private Graphic[] allGraphics;
+    private CancellationTokenSource enableCts;
 
     private void Awake()
     {
-        allGraphics = GetComponentsInChildren<Graphic>();
-        foreach (var graphic in allGraphics)
-        {
-            graphic.enabled = false;
-        }
+        allGraphics = GetComponentsInChildren<Graphic>(true);
+        SetGraphicsEnabled(false);
     }
 
-    private async void OnEnable()
+    private void OnEnable()
+    {
+        CancelPending();
+        enableCts = new CancellationTokenSource();
+        EnableAfterDelayAsync(enableCts.Token).Forget();
+    }
+
+    private async UniTaskVoid EnableAfterDelayAsync(CancellationToken token)
     {
         try
         {
-            foreach (var graphic in allGraphics)
-            {
-                graphic.enabled = false;
-            }
-            await UniTask.DelayFrame(10);
-            if (enabled)
-            {
-                foreach (var graphic in allGraphics)
-                {
-                    graphic.enabled = true;
-                }
-            }
+            SetGraphicsEnabled(false);
+            bool canceled = await UniTask.DelayFrame(10, cancellationToken: token).SuppressCancellationThrow();
+            if (canceled || this == null || !isActiveAndEnabled) return;
+            SetGraphicsEnabled(true);
         }
         catch (Exception e)
         {
@@ -41,9 +39,27 @@ public class EnableGraphicsWithDelay : MonoBehaviour
 
     private void OnDisable()
     {
-        foreach (var graphic in allGraphics)
+        CancelPending();
+        SetGraphicsEnabled(false);
+    }
+
+    private void CancelPending()
+    {
+        if (enableCts == null) return;
+        enableCts.Cancel();
+        enableCts.Dispose();
+        enableCts = null;
+    }
+
+    private void SetGraphicsEnabled(bool value)
+    {
+        if (allGraphics == null) return;
+        for (int i = 0; i < allGraphics.Length; i++)
         {
-            graphic.enabled = false;
+            if (allGraphics[i] != null)
+            {
+                allGraphics[i].enabled = value;
+            }
         }
     }
 }

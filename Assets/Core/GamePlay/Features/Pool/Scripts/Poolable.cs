@@ -8,12 +8,16 @@ public class Poolable : MonoBehaviour
 {
     public Component[] cache;
     public event Action<Poolable> returnMe;
+    internal bool IsInPool { get; set; }
     private readonly List<Component> cachedComponents = new();
-    
 
     private void OnDisable()
     {
-        returnMe?.Invoke(this);
+        // Only return to pool when this object itself was deactivated (not an ancestor).
+        if (!gameObject.activeSelf && !IsInPool)
+        {
+            returnMe?.Invoke(this);
+        }
     }
 
     public void ReturnToPool()
@@ -22,35 +26,39 @@ public class Poolable : MonoBehaviour
     }
 
     /// <summary>
-    /// local get component without allocation
+    /// Returns a cached component reference (falls back to GetComponentInChildren on miss).
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
     public T GetComponentCached<T>() where T : Component
     {
-        Type targetType = typeof(T);
-
-        // Линейный поиск
-        for (int i = 0; i < cache.Length; i++)
+        if (cache != null)
         {
-            if (cache[i].GetType() == targetType)
+            for (int i = 0; i < cache.Length; i++)
             {
-                return (T)cache[i];
+                if (cache[i] != null && cache[i] is T cached)
+                {
+                    return cached;
+                }
             }
         }
-        
-        for (int i = 0; i < cachedComponents.Count; i++)
+
+        for (int i = cachedComponents.Count - 1; i >= 0; i--)
         {
-            if (cachedComponents[i].GetType() == targetType)
+            if (cachedComponents[i] == null)
             {
-                return (T)cachedComponents[i];
+                cachedComponents.RemoveAt(i);
+                continue;
+            }
+
+            if (cachedComponents[i] is T cached)
+            {
+                return cached;
             }
         }
 
         var component = GetComponentInChildren<T>();
         if (component == null)
         {
-            Debug.LogError($"{gameObject.name} No component of type {targetType.FullName}");
+            Debug.LogError($"{gameObject.name} No component of type {typeof(T).FullName}");
             return null;
         }
 

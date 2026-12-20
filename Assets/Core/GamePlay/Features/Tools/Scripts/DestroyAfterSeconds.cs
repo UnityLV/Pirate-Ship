@@ -3,9 +3,14 @@ using UnityEngine;
 public class DestroyAfterSeconds : MonoBehaviour
 {
      public float seconds;
-     private void Start()
+     private void OnEnable()
      {
          Invoke(nameof(Remove), seconds);
+     }
+
+     private void OnDisable()
+     {
+         CancelInvoke(nameof(Remove));
      }
 
      private void Remove()
@@ -18,7 +23,14 @@ public class DestroyAfterSeconds : MonoBehaviour
                  return;
              }
          }
-         
-         Destroy(gameObject);
+
+         if (TryGetComponent(out Poolable poolable))
+         {
+             poolable.ReturnToPool();
+         }
+         else
+         {
+             Destroy(gameObject);
+         }
      }
 }

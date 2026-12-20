@@ -29,16 +29,18 @@ public class SpawnPoints : MonoBehaviour
         }
 
         Bounds bounds = gameBounds;
+        Camera cam = Camera.main;
+        Vector3 camPos = cam != null ? (Vector3)(Vector2)cam.transform.position : Vector3.zero;
         Vector3 position;
         int apptemts = 0;
         do
         {
             lastUsedIndex = (lastUsedIndex + 1) % perimeterSpawnPoints.Count;
-            position = perimeterSpawnPoints[lastUsedIndex] + (Vector3)(Vector2)Camera.main.transform.position;
+            position = perimeterSpawnPoints[lastUsedIndex] + camPos;
             apptemts++;
             if (apptemts > 100)
             {
-                position = Vector3.zero;
+                position = perimeterSpawnPoints[lastUsedIndex] + camPos;
                 break;
             }
         } while (bounds.Contains(position) == false || PointOnWater(position) == false);
@@ -48,7 +50,7 @@ public class SpawnPoints : MonoBehaviour
     
     private bool PointOnWater(Vector3 position)
     {
-        return Physics2D.OverlapPoint(position, enemyObstacleMask, 0, 1) == false;
+        return Physics2D.OverlapPoint(position, enemyObstacleMask) == null;
     }
 
 
@@ -61,19 +63,20 @@ public class SpawnPoints : MonoBehaviour
         }
 
         Bounds bounds = gameBounds;
+        Camera cam = Camera.main;
+        Vector3 camPos = cam != null ? (Vector3)(Vector2)cam.transform.position : Vector3.zero;
         Vector3 position;
         int iteration = 0;
         do
         {
             lastUsedIndex = (lastUsedIndex + 1) % perimeterSpawnPoints.Count;
-            position = perimeterSpawnPoints[lastUsedIndex] * farPositionScale +
-                       (Vector3)(Vector2)Camera.main.transform.position;
+            position = perimeterSpawnPoints[lastUsedIndex] * farPositionScale + camPos;
             if (iteration++ > 100)
             {
-                position = Vector3.zero;
+                position = perimeterSpawnPoints[lastUsedIndex] * farPositionScale + camPos;
                 break;
             }
-        } while (bounds.Contains(position) == false|| PointOnWater(position) == false);
+        } while (bounds.Contains(position) == false || PointOnWater(position) == false);
 
         return position;
     }
@@ -146,6 +149,7 @@ public class SpawnPoints : MonoBehaviour
 
         // Calculate the step size between points on each side.
         // Вычисляем размер шага между точками на каждой стороне.
+        pointsPerSide = Mathf.Max(2, pointsPerSide);
         float widthStep = bounds.size.x / (pointsPerSide - 1);
         float heightStep = bounds.size.y / (pointsPerSide - 1);
 
@@ -154,9 +158,6 @@ public class SpawnPoints : MonoBehaviour
         Vector3 min = bounds.min;
         Vector3 max = bounds.max;
 
-        Camera cam = Camera.main;
-        float camHeight = cam.orthographicSize;
-        float camWidth = camHeight * cam.aspect;
         float z = 0;
         // Add points for the top and bottom sides.
         // Добавляем точки для верхней и нижней сторон.
@@ -167,9 +168,9 @@ public class SpawnPoints : MonoBehaviour
             //perimeterSpawnPoints.Add(new Vector3(x, min.y, z)); // Bottom side
         }
 
-        // Add points for the left and right sides (excluding corners to avoid duplicates).
-        // Добавляем точки для левой и правой сторон (исключая углы, чтобы избежать дубликатов).
-        for (int i = pointsPerSide / 3; i < pointsPerSide; i++)
+        // Add points for the left and right sides (excluding top corners to avoid duplicates).
+        // Добавляем точки для левой и правой сторон (исключая верхние углы, чтобы избежать дубликатов).
+        for (int i = pointsPerSide / 3; i < pointsPerSide - 1; i++)
         {
             float y = min.y + i * heightStep;
             perimeterSpawnPoints.Add(new Vector3(min.x, y, z)); // Left side
@@ -179,10 +180,14 @@ public class SpawnPoints : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        Camera cam = Camera.main;
+        if (cam == null) return;
+        Vector3 camPos = cam.transform.position;
+
         foreach (Vector3 spawnPoint in perimeterSpawnPoints)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawSphere(spawnPoint + Camera.main.transform.position, 0.2f);
+            Gizmos.DrawSphere(spawnPoint + camPos, 0.2f);
         }
 
         Gizmos.color = Color.red;
@@ -191,7 +196,7 @@ public class SpawnPoints : MonoBehaviour
         foreach (Vector3 spawnPoint in perimeterSpawnPoints)
         {
             Gizmos.color = Color.blue;
-            Gizmos.DrawSphere(spawnPoint * farPositionScale + Camera.main.transform.position, 0.8f);
+            Gizmos.DrawSphere(spawnPoint * farPositionScale + camPos, 0.8f);
         }
     }
 }

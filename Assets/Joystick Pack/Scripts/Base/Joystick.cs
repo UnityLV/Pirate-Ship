@@ -31,7 +31,19 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
     private bool isPhantomInputActive = false;
     private Vector2 phantomOriginScreen = Vector2.zero;
     private Vector2 phantomOriginInput = Vector2.zero;
-    public Vector3 Input =>(Vector3)input;
+    private int activePointerId = -1;
+    public Vector3 Input => (Vector3)input;
+
+    protected virtual void OnDisable()
+    {
+        activePointerId = -1;
+        isPhantomInputActive = false;
+        input = Vector2.zero;
+        if (handle != null)
+        {
+            handle.anchoredPosition = Vector2.zero;
+        }
+    }
 
     protected virtual void Start()
     {
@@ -51,6 +63,9 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     public virtual void OnPointerDown(PointerEventData eventData)
     {
+        if (activePointerId != -1 && activePointerId != eventData.pointerId)
+            return;
+        activePointerId = eventData.pointerId;
         if (isPhantomInputActive)
             isPhantomInputActive = false;
         OnDrag(eventData);
@@ -58,10 +73,12 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (activePointerId != -1 && activePointerId != eventData.pointerId)
+            return;
+
         if (isPhantomInputActive)
         {
-            Vector3 handleScreenPos = cam.ScreenToWorldPoint(phantomOriginScreen);
-            handle.position = new Vector3(handleScreenPos.x, handleScreenPos.y, 0);
+            SetHandleScreenPosition(phantomOriginScreen);
             input = phantomOriginInput;
             return;
         }
@@ -70,8 +87,22 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
         input = (eventData.position - position) / (radius * canvas.scaleFactor);
         FormatInput();
         HandleInput(input.magnitude, input.normalized, radius, cam);
-        Vector3 handleScreenPosNew = cam.ScreenToWorldPoint(eventData.position);
-        handle.position = new Vector3(handleScreenPosNew.x, handleScreenPosNew.y, 0);
+        SetHandleScreenPosition(eventData.position);
+    }
+
+    private void SetHandleScreenPosition(Vector2 screenPos)
+    {
+        if (handle == null) return;
+        if (cam == null)
+        {
+            handle.position = new Vector3(screenPos.x, screenPos.y, handle.position.z);
+        }
+        else
+        {
+            float z = handle.position.z;
+            Vector3 worldPos = cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, Mathf.Abs(z - cam.transform.position.z)));
+            handle.position = new Vector3(worldPos.x, worldPos.y, z);
+        }
     }
 
     protected virtual void HandleInput(float magnitude, Vector2 normalised, Vector2 radius, Camera cam)
@@ -121,6 +152,10 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     public virtual void OnPointerUp(PointerEventData eventData)
     {
+        if (activePointerId != -1 && activePointerId != eventData.pointerId)
+            return;
+        activePointerId = -1;
+
         if (allowPhantomInput)
         {
             Vector2 pos = eventData.position;

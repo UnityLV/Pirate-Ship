@@ -18,6 +18,7 @@ public class SimpleHealthSlider : MonoBehaviour
 
     public void SetHealth(float value)
     {
+        value = Mathf.Clamp01(value);
         Vector3 newScale = new Vector3(value, 1, 1);
         Vector3 newLocalPosition = new Vector3(Mathf.Lerp(-0.5f, 0, value), 0, 0);
         foreground.transform.localScale = newScale;

@@ -1,10 +1,8 @@
 ﻿using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
-using TouchPhase = UnityEngine.TouchPhase;
 
 
 public class DragAndDropListener : MonoBehaviour
@@ -13,9 +11,18 @@ public class DragAndDropListener : MonoBehaviour
     private Transform dragged;
 
     private Vector3 originalPosition;
+    private Vector3 originalScale;
     private Transform originalParent;
+    private RectTransform canvasRect;
     public Canvas canvas;
 
+    private void Awake()
+    {
+        if (canvas != null)
+        {
+            canvasRect = canvas.transform as RectTransform;
+        }
+    }
 
     private void OnEnable()
     {
@@ -25,38 +32,80 @@ public class DragAndDropListener : MonoBehaviour
     private void OnDisable()
     {
         Event.BeginDrag -= OnBeginDrag;
+        CancelActiveDrag();
     }
 
     private void OnBeginDrag(ItemInteraction itemInteraction)
     {
+        if (itemInteraction == null || canvas == null) return;
+        CancelActiveDrag();
+
         from = itemInteraction;
         dragged = itemInteraction.GetGameObjectToDrag.transform;
-        // Сохраняем оригинальную позицию и родителя
-        originalPosition = dragged.transform.localPosition;
-        originalParent = dragged.transform.parent;
+        originalPosition = dragged.localPosition;
+        originalScale = dragged.localScale;
+        originalParent = dragged.parent;
 
-        // Переносим предмет в корень canvas для свободного перемещения
-        dragged.transform.SetParent(canvas.transform, true);
-        dragged.transform.SetAsLastSibling(); // Рисуем поверх всего
-        dragged.transform.localScale *= 1.3f;
+        dragged.SetParent(canvas.transform, true);
+        dragged.SetAsLastSibling();
+        // Scale relative to post-reparent localScale (world-space ship modules rescale drastically under a Canvas).
+        dragged.localScale *= 1.3f;
 
-        if (dragged.TryGetComponent(out AddSortingGroupMaxLevelOnDrag _))
+        if (dragged.TryGetComponent(out AddSortingGroupMaxLevelOnDrag _) && dragged.GetComponent<SortingGroup>() == null)
         {
-            SortingGroup g = dragged.AddComponent<SortingGroup>();
+            SortingGroup g = dragged.gameObject.AddComponent<SortingGroup>();
             g.sortingOrder = 32767;
         }
     }
 
+    private void CancelActiveDrag()
+    {
+        if (dragged == null)
+        {
+            from = null;
+            return;
+        }
+
+        RestoreDragged(dragged);
+        dragged = null;
+        from = null;
+    }
+
+    private void RestoreDragged(Transform target)
+    {
+        if (target == null) return;
+        target.SetParent(originalParent, true);
+        target.localPosition = originalPosition;
+        target.localScale = originalScale;
+        if (target.TryGetComponent(out AddSortingGroupMaxLevelOnDrag _))
+        {
+            SortingGroup g = target.GetComponent<SortingGroup>();
+            if (g != null)
+            {
+                Destroy(g);
+            }
+        }
+    }
 
     private void Update()
     {
         if (dragged == null) return;
 
         Vector2 touchPos = GetTouchPosition();
-        touchPos -= new Vector2(Screen.width / 2, Screen.height / 2);
+        if (canvasRect == null && canvas != null) canvasRect = canvas.transform as RectTransform;
+        if (canvasRect != null)
+        {
+            Camera uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, touchPos, uiCam, out Vector2 localPoint))
+            {
+                dragged.localPosition = localPoint + new Vector2(0, 50f);
+            }
+        }
+        else
+        {
+            dragged.localPosition = touchPos - new Vector2(Screen.width * 0.5f, Screen.height * 0.5f) + new Vector2(0, 50f);
+        }
 
-        dragged.transform.localPosition = touchPos + new Vector2(0, 50f);
-        // Проверяем отпускание
         if (IsTouchEnded())
         {
             HandleDragEnd();
@@ -65,89 +114,89 @@ public class DragAndDropListener : MonoBehaviour
 
     private void HandleDragEnd()
     {
-        var dragged = this.dragged;
-        this.dragged = null;//dispose state
-        // Raycast для поиска DragDropTarget под курсором
-        PointerEventData eventData = new PointerEventData(EventSystem.current)
-        {
-            position = GetTouchPosition()
-        };
-
-        List<RaycastResult> results = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(eventData, results);
+        var draggedTransform = dragged;
+        var dragFrom = from;
+        dragged = null;
+        from = null;
 
         ItemInteraction shipDropTarget = null;
-        foreach (var result in results)
+        if (EventSystem.current != null)
         {
-            shipDropTarget = result.gameObject.GetComponent<ItemInteraction>();
-            if (shipDropTarget != null && shipDropTarget.gameObject != dragged.gameObject)
-                break;
-        }
-
-        //возвращаем на место
-        dragged.transform.SetParent(originalParent, true);
-        dragged.transform.localPosition = originalPosition;
-        dragged.transform.localScale = Vector3.one;
-        if (dragged.TryGetComponent(out AddSortingGroupMaxLevelOnDrag _))
-        {
-            SortingGroup g = dragged.GetComponent<SortingGroup>();
-            if (g != null)
+            PointerEventData eventData = new PointerEventData(EventSystem.current)
             {
-                Destroy(g);
+                position = GetTouchPosition()
+            };
+
+            List<RaycastResult> results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(eventData, results);
+
+            foreach (var result in results)
+            {
+                var candidate = result.gameObject.GetComponentInParent<ItemInteraction>();
+                if (candidate != null && candidate.gameObject != draggedTransform.gameObject && candidate.GetGameObjectToDrag != draggedTransform.gameObject)
+                {
+                    shipDropTarget = candidate;
+                    break;
+                }
             }
         }
 
-        // Пытаемся выполнить drop
-        if (shipDropTarget != null && (from.storageIndex != shipDropTarget.storageIndex || from.group != shipDropTarget.group))
-        {
-            DragEvent data = new DragEvent( from, shipDropTarget);
+        RestoreDragged(draggedTransform);
 
+        if (shipDropTarget != null && dragFrom != null &&
+            (dragFrom.storageIndex != shipDropTarget.storageIndex || dragFrom.group != shipDropTarget.group))
+        {
+            DragEvent data = new DragEvent(dragFrom, shipDropTarget);
             DragAndDropLogic.PerformDrag(data);
         }
-
-
-        // Сбрасываем состояние
-      
-        from = null;
 
         Event.DragDrop?.Invoke();
     }
 
+    private static bool TryGetActiveTouch(out UnityEngine.InputSystem.Controls.TouchControl activeTouch)
+    {
+        activeTouch = null;
+        var touchscreen = Touchscreen.current;
+        if (touchscreen == null) return false;
+
+        var touches = touchscreen.touches;
+        for (int i = 0; i < touches.Count; i++)
+        {
+            var phase = touches[i].phase.ReadValue();
+            if (phase != UnityEngine.InputSystem.TouchPhase.None)
+            {
+                activeTouch = touches[i];
+                return true;
+            }
+        }
+        return false;
+    }
 
     public static bool IsTouchEnded()
     {
-        // Если есть активный сенсорный экран и хотя бы одно касание
-        if (Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
+        if (TryGetActiveTouch(out var touch))
         {
-            // Проверяем phase первого касания
-            var touch = Touchscreen.current.touches[0];
-            // Если касание закончилось (Ended или Canceled), то считается завершённым
-            return touch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Ended ||
-                   touch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Canceled;
+            var phase = touch.phase.ReadValue();
+            return phase == UnityEngine.InputSystem.TouchPhase.Ended ||
+                   phase == UnityEngine.InputSystem.TouchPhase.Canceled;
         }
-        // Для мыши: считаем "ended", если левая кнопка не нажата (можно использовать leftButton)
         if (Mouse.current != null)
         {
             return Mouse.current.leftButton.wasReleasedThisFrame;
         }
-        // Если нет ни мыши, ни тачскрина, считаем touch законченным
         return false;
     }
 
-
     private Vector2 GetTouchPosition()
     {
-        // Проверяем наличие сенсорного экрана и активных касаний
-        if (Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
+        if (TryGetActiveTouch(out var touch))
         {
-            return Touchscreen.current.touches[0].position.ReadValue();
+            return touch.position.ReadValue();
         }
-        // Используем мышь, если нет касаний
         if (Mouse.current != null)
         {
             return Mouse.current.position.ReadValue();
         }
-        // Возвращаем вектор нулевого положения, если ничего не найдено
         return Vector2.zero;
     }
 }

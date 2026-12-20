@@ -8,13 +8,14 @@ public class EnemyRotation : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (Linker.player == null)
+        if (Linker.player == null || sprite == null)
         {
             return;
         }
 
-        Vector3 direction = (Linker.player.position - transform.position).normalized;
-        bool faceRight = direction.x > 0;
-        sprite.localScale = new Vector3(faceRight ? 1 : -1, faceRight ? 1 : -1, 1);
+        float dx = Linker.player.position.x - transform.position.x;
+        bool faceRight = dx > 0;
+        Vector3 scale = sprite.localScale;
+        sprite.localScale = new Vector3(Mathf.Abs(scale.x) * (faceRight ? 1 : -1), scale.y, scale.z);
     }
 }

@@ -11,6 +11,17 @@ public class ItemBuySystem : MonoBehaviour
 
     private void ItemBuyAsk(int id)
     {
+        if (UserHaveThisItem(id))
+        {
+            return;
+        }
+
+        if (ItemUnlocked(id) == false)
+        {
+            popUp.Show(new($"This item is locked", "Locked"));
+            return;
+        }
+
         if (UserCanByThisItem(id) == false)
         {
             ShowFuckYouPopUp(id);
@@ -27,16 +38,19 @@ public class ItemBuySystem : MonoBehaviour
     }
 
     private void ShowFuckYouPopUp(int id) => 
-        popUp.Show(new ($"You need move money for {id}", "Hmmmm..."));
+        popUp.Show(new($"You need more money for {id}", "Hmmmm..."));
 
     private void ShowFuckYouPopUp2() => 
-        popUp.Show(new ($"You have no slots for this item!!!\nBe better!!!", "Hmmmm..."));
+        popUp.Show(new($"You have no slots for this item!!!\nBe better!!!", "Hmmmm..."));
 
     private void BuyItem(int id)
     {
-        ConsumeUserMoney(CalculatePrice(id));
-        PurchaseItem(id);
-        Event.ItemBought?.Invoke(id);
+        int price = CalculatePrice(id);
+        if (PurchaseItem(id))
+        {
+            ConsumeUserMoney(price);
+            Event.ItemBought?.Invoke(id);
+        }
     }
     
 

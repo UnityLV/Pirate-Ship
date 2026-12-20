@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using Core.GamePlay.Features.Tools.Scripts;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -8,71 +9,110 @@ public class MovingInUiHeart : MonoBehaviour
 {
     private float speed => 2750;
     private Vector3 endPos;
-
-    private float distance2 = 0;
+    private float initialDistance;
+    private float arcAmplitude;
+    private bool initialized;
+    private CancellationTokenSource enableCts;
     public static readonly HashSet<MovingInUiHeart> active = new();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        active.Clear();
+    }
 
     private void Awake()
     {
-        Event.EnteringMenu += DisableMy;
-        Event.PlayerDead += DisableMy;
+        Event.EnteringMenu += CancelMy;
+        Event.PlayerDead += CancelMy;
     }
 
-
-    private async void OnEnable()
+    private void OnEnable()
     {
         active.Add(this);
-        distance2 = 0;
-        await UniTask.NextFrame(destroyCancellationToken).SuppressCancellationThrow(); //не знаю почему, но в первом кадре инвалиндные данные о позиции
-
-        endPos = (Vector2)healAnimation.GetEmptyHeartPosition();
-
-        distance2 = Mathf.Abs(((Vector2)transform.localPosition - (Vector2)endPos).sqrMagnitude);
+        initialized = false;
+        initialDistance = 0f;
+        CancelPending();
+        enableCts = new CancellationTokenSource();
+        InitTargetAsync(enableCts.Token).Forget();
     }
 
-    private void Update()
+    private async UniTaskVoid InitTargetAsync(CancellationToken token)
     {
-        if (distance2 == 0)
+        bool canceled = await UniTask.NextFrame(cancellationToken: token).SuppressCancellationThrow();
+        if (canceled || this == null || !isActiveAndEnabled || healAnimation == null)
         {
             return;
         }
 
-        //beautiful movement
-        float currentDistance2 = Mathf.Abs(((Vector2)transform.localPosition - (Vector2)endPos).sqrMagnitude);
-        float t = 0; //t is 0 at start and end, and has peak at the middle
-        float progress = currentDistance2 / distance2;
-        if (progress > 0.5f)
+        endPos = (Vector2)healAnimation.GetEmptyHeartPosition();
+        initialDistance = ((Vector2)transform.localPosition - (Vector2)endPos).magnitude;
+        if (initialDistance <= 0.001f)
         {
-            progress = (0.5f) - (progress * (0.5f));
-            
+            ArriveAndHeal();
+            return;
         }
 
-        Vector2 offset = Vector2.Perpendicular((Vector2)endPos - (Vector2)transform.localPosition);
+        arcAmplitude = Mathf.Min(initialDistance * 0.35f, 300f);
+        initialized = true;
+    }
 
-        offset = offset.normalized * (progress * -Mathf.Abs((Mathf.Sin(distance2 * 2) * 2500)));
-        offset.x *= 2;
-     
-        transform.localPosition = Vector3.MoveTowards(transform.localPosition, endPos + (Vector3)offset, (Time.deltaTime * speed));
-        if (transform.localPosition == endPos)
+    private void Update()
+    {
+        if (!initialized)
         {
-            DisableMy();
+            return;
+        }
+
+        Vector2 toEnd = (Vector2)endPos - (Vector2)transform.localPosition;
+        float currentDistance = toEnd.magnitude;
+        float progress = 1f - Mathf.Clamp01(currentDistance / initialDistance);
+        // Smooth bell curve: 0 at start and end, 1 in the middle
+        float arc = 4f * progress * (1f - progress);
+
+        Vector2 offset = Vector2.Perpendicular(toEnd).normalized * (-arc * arcAmplitude);
+        offset.x *= 2f;
+
+        transform.localPosition = Vector3.MoveTowards(transform.localPosition, endPos + (Vector3)offset, Time.deltaTime * speed);
+        if (((Vector2)transform.localPosition - (Vector2)endPos).sqrMagnitude <= 4f)
+        {
+            ArriveAndHeal();
         }
     }
 
     private void OnDisable()
     {
         active.Remove(this);
+        initialized = false;
+        CancelPending();
     }
 
     private void OnDestroy()
     {
-        Event.EnteringMenu -= DisableMy;
-        Event.PlayerDead -= DisableMy;
+        Event.EnteringMenu -= CancelMy;
+        Event.PlayerDead -= CancelMy;
+        CancelPending();
     }
 
-    private void DisableMy()
+    private void CancelPending()
     {
-        playerHelath.Heal(1);
+        if (enableCts == null) return;
+        enableCts.Cancel();
+        enableCts.Dispose();
+        enableCts = null;
+    }
+
+    private void CancelMy()
+    {
+        this.Disable();
+    }
+
+    private void ArriveAndHeal()
+    {
+        if (playerHelath != null)
+        {
+            playerHelath.Heal(1);
+        }
         this.Disable();
     }
 }

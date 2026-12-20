@@ -20,6 +20,7 @@ public class GoldChestSpawnSystem : MonoBehaviour
 
     public void StartSpawning()
     {
+        CancelInvoke(nameof(AttemptToSpawn));
         InvokeRepeating(nameof(AttemptToSpawn), startDelay, repeatRate);
     }
 
@@ -35,8 +36,7 @@ public class GoldChestSpawnSystem : MonoBehaviour
             return;
         }
 
-        float value = Random.value;
-        if (value > currentChance)
+        if (currentChance <= 0f || Random.value >= currentChance)
         {
             currentChance += 0.01f;
             return;

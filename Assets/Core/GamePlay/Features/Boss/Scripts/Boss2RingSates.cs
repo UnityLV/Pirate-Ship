@@ -36,15 +36,18 @@ public class Boss2RingSates : MonoBehaviour
             //state rings big
             shooting.enabled = false;
             ringShooting.enabled = true;
-            DOTween.To(() => rings.radius, v => rings.radius = v, radiusFinal, transitionSeconds).SetEase(expandRings)
-                .SetUpdate(false);
+            DOTween.To(() => rings.radius, v => rings.radius = v, radiusFinal, transitionSeconds)
+                .SetEase(expandRings)
+                .SetUpdate(false)
+                .SetLink(gameObject);
             yield return new WaitForSeconds(transitionSeconds);
 
             //stay expanded rings
-            float releaseTime = Time.realtimeSinceStartup + ringState - 1;
-            float time = Time.realtimeSinceStartup;
-            while (releaseTime < (time += Time.deltaTime) && (needToCloseRing == false))
+            float holdDuration = Mathf.Max(0f, ringState - 1f);
+            float elapsed = 0f;
+            while (elapsed < holdDuration && !needToCloseRing)
             {
+                elapsed += Time.deltaTime;
                 yield return null;
             }
 
@@ -55,7 +58,9 @@ public class Boss2RingSates : MonoBehaviour
             needToCloseRing = false;
 
             DOTween.To(() => rings.radius, v => rings.radius = v, originalRadius, transitionSeconds)
-                .SetEase(expandRings).SetUpdate(false);
+                .SetEase(expandRings)
+                .SetUpdate(false)
+                .SetLink(gameObject);
             yield return new WaitForSeconds(transitionSeconds);
         }
     }

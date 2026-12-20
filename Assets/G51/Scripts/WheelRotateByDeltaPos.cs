@@ -2,7 +2,8 @@ using UnityEngine;
 [ExecuteAlways]
 public class WheelRotateByDeltaPos : MonoBehaviour
 {
-    float distance;
+    private static readonly int DistancePropertyId = Shader.PropertyToID("_Distance");
+    private float distance;
     private Vector3 lastPos;
     private Vector3 currentPos;
     public Renderer myRenderer;
@@ -11,7 +12,8 @@ public class WheelRotateByDeltaPos : MonoBehaviour
 
     private void OnEnable()
     {
-        block = new MaterialPropertyBlock();
+        block ??= new MaterialPropertyBlock();
+        lastPos = transform.position;
         distance = 0;
     }
 
@@ -21,19 +23,19 @@ public class WheelRotateByDeltaPos : MonoBehaviour
         distance += Vector3.Distance(lastPos, currentPos);
         lastPos = currentPos;
 
-        if (myRenderer)
+        if (myRenderer != null)
         {
-            if (myRenderer.HasPropertyBlock())
-            {
-                myRenderer.GetPropertyBlock(block);
-            }
-        
-            block.SetFloat("_Distance", distance);
+            block.Clear();
+            myRenderer.GetPropertyBlock(block);
+            block.SetFloat(DistancePropertyId, distance);
             myRenderer.SetPropertyBlock(block);
         }
 
-        if (myRenderer2)
+        if (myRenderer2 != null)
         {
+            block.Clear();
+            myRenderer2.GetPropertyBlock(block);
+            block.SetFloat(DistancePropertyId, distance);
             myRenderer2.SetPropertyBlock(block);
         }
     }

@@ -19,13 +19,17 @@ public class PlayerBallsSpawner : MonoBehaviour
         playerShootingSystem.Forget(this);
     }
 
-    public void Spawn(Vector2 targetPos, float toTargetDistance)
+    public float PreviewArcHeightFactor(Vector2 targetPos)
     {
         Vector2 start = transform.position;
         Vector2 dir = (targetPos - start).normalized;
+        return Mathf.Lerp(minArcFactor, maxArcFactor, Mathf.Abs(dir.x));
+    }
 
-        float sideFactor = Mathf.Abs(dir.x);
-        arcHeightFactor = Mathf.Lerp(minArcFactor, maxArcFactor, sideFactor);
+    public void Spawn(Vector2 targetPos, float toTargetDistance)
+    {
+        Vector2 start = transform.position;
+        arcHeightFactor = PreviewArcHeightFactor(targetPos);
         float arcHeight = Mathf.Max(toTargetDistance, 1f) * arcHeightFactor;
 
         // Берём Y как смещение по "ширине дуги"

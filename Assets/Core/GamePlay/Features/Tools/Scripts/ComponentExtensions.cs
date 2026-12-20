@@ -34,7 +34,7 @@ public static class ComponentExtensions
         {
             return;     
         }
-        c.transform.gameObject.SetActive(true);
+        c.transform.parent.gameObject.SetActive(true);
     }
     
     public static void DisableParent(this MonoBehaviour c)

@@ -7,6 +7,7 @@ public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
     [Space]
     public float increaseSpeed = 0.1f;
     public float increaseSpeedRate = 0.1f;
+    public float decreaseSpeedRate = 1.5f;
     
     
     private float holdMaxSpeedTime = 0f;
@@ -21,17 +22,20 @@ public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
         Vector2 direction = moveSystem;
 
         float magnitude = direction.magnitude; //normalize magnitude
+        float maxHoldTime = minHoldToSpeadUpTime + Mathf.Max(0f, holdToMaxSpeadUpTime);
 
         if (magnitude > 0.9f)
         {
-            holdMaxSpeedTime += Time.deltaTime * increaseSpeedRate;
+            holdMaxSpeedTime = Mathf.Min(holdMaxSpeedTime + Time.deltaTime * increaseSpeedRate, maxHoldTime);
         }
         else
         {
-            holdMaxSpeedTime = 0f;
+            holdMaxSpeedTime = Mathf.Max(0f, holdMaxSpeedTime - Time.deltaTime * decreaseSpeedRate);
         }
 
-        float speedFactor = Mathf.Clamp01(holdMaxSpeedTime - minHoldToSpeadUpTime / holdToMaxSpeadUpTime);
+        float speedFactor = holdToMaxSpeadUpTime > 0f
+            ? Mathf.Clamp01((holdMaxSpeedTime - minHoldToSpeadUpTime) / holdToMaxSpeadUpTime)
+            : (holdMaxSpeedTime >= minHoldToSpeadUpTime ? 1f : 0f);
         speedFactor *= increaseSpeed;
         Linker.playerMovement.AdditionalHoldSpeed = speedFactor;
     }

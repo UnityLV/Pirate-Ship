@@ -15,43 +15,52 @@ public class LoadingSceneGatesOpenAnimation : MonoBehaviour
     private float t = 1;
 
     private RectTransform leftRect;
-
     private RectTransform rightRect;
+    private Vector2 leftStartPos;
+    private Vector2 rightStartPos;
 
     public static LoadingSceneGatesOpenAnimation This;
 
     private void Awake()
     {
-        This = this;
-        leftRect = left.GetComponent<RectTransform>();
-        rightRect = right.GetComponent<RectTransform>();
+        if (This == null)
+        {
+            This = this;
+        }
+        leftRect = left != null ? left.rectTransform : null;
+        rightRect = right != null ? right.rectTransform : null;
     }
 
     [Button]
     public void Play()
     {
+        if (leftRect != null) leftStartPos = leftRect.anchoredPosition;
+        if (rightRect != null) rightStartPos = rightRect.anchoredPosition;
         t = 0;
         BroAudio.Play(1073741834);
     }
 
     private void Update()
     {
-        if (t >= 1)
+        if (t >= 1 || duration <= 0f || speedCurve == null)
         {
             return;
         }
 
-        t += Time.unscaledDeltaTime  / duration;
+        t = Mathf.Min(1f, t + Time.unscaledDeltaTime / duration);
 
         // Получаем значение из кривой анимации
         float curveValue = speedCurve.Evaluate(t);
 
-        leftRect.anchoredPosition = Vector2.Lerp(leftRect.anchoredPosition, Vector2.zero, curveValue);
-        rightRect.anchoredPosition = Vector2.Lerp(rightRect.anchoredPosition, Vector2.zero, curveValue);
+        if (leftRect != null) leftRect.anchoredPosition = Vector2.LerpUnclamped(leftStartPos, Vector2.zero, curveValue);
+        if (rightRect != null) rightRect.anchoredPosition = Vector2.LerpUnclamped(rightStartPos, Vector2.zero, curveValue);
     }
 
     private void OnDestroy()
     {
-        This = null;
+        if (This == this)
+        {
+            This = null;
+        }
     }
 }

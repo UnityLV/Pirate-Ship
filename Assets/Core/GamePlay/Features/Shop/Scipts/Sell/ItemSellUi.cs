@@ -33,8 +33,8 @@ public class ItemSellUi : MonoBehaviour
 
     private void OnItemClicked(int id, StorageTypes item)
     {
-        // try to show ui of sell offer
-        if (UserHaveThisItem(id))
+        // Only items in Purchased storage can be sold by ItemSellSystem.Sell.
+        if (UserPurchaseThisItem(id))
         {
             EnableOffer(id);
         }

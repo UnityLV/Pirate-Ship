@@ -5,6 +5,7 @@ using UnityEngine;
 
 public interface IStorage
 {
+    int Length { get; }
     int GetItemId(int index);
     void RemoveItem(int itemId);
     void PlaceItem(int itemId, int index);
@@ -14,6 +15,7 @@ public interface IStorage
 // EXAMPLE: Two types of storage for demonstration
 public class EquippedStorage : IStorage
 {
+    public int Length => userData.Equipped.Length;
     public int GetItemId(int index) => userData.Equipped[index];
     public void RemoveItem(int itemId) => UnEquipItem(itemId);
     public void PlaceItem(int itemId, int index) => EquipItem(itemId, index);
@@ -22,6 +24,7 @@ public class EquippedStorage : IStorage
 
 public class PurchasedStorage : IStorage
 {
+    public int Length => userData.Purchased.Length;
     public int GetItemId(int index) => userData.Purchased[index];
     public void RemoveItem(int itemId) => UnPurchaseItem(itemId);
     public void PlaceItem(int itemId, int index) => PurchaseItem(itemId, index);
@@ -39,9 +42,9 @@ public static class StorageRegistry
         // Регистрируем известные типы 
         _storage[StorageTypes.Equipped] = new EquippedStorage();
         _storage[StorageTypes.Purchased] = new PurchasedStorage();
-        // _storage[StorageTypes.Shop] = ... // Shop example if needed
     }
 
+    public static bool TryGet(StorageTypes type, out IStorage storage) => _storage.TryGetValue(type, out storage);
     public static IStorage Get(StorageTypes type) => _storage[type];
 }
 
@@ -70,29 +73,26 @@ public class DragAndDropLogic
 {
     public static void PerformDrag(DragEvent data)
     {
-        Debug.Log(data);
         int draggedId = data.itemDraggedId;
+        if (draggedId == 0)
+            return;
 
-        // Получаем интерфейсы для обоих хранилищ
-        var fromStorage = StorageRegistry.Get(data.fromType);
-        var toStorage   = StorageRegistry.Get(data.toType);
+        if (!StorageRegistry.TryGet(data.fromType, out var fromStorage) ||
+            !StorageRegistry.TryGet(data.toType, out var toStorage))
+            return;
 
-        // Определяем реальный индекс draggedId в source-хранилище
+        if (data.targetIndex < 0 || data.targetIndex >= toStorage.Length)
+            return;
+
         if (!fromStorage.TryGetIndex(draggedId, out int fromIndex))
             return;
 
-        // Получаем id предмета в целевом слоте
         int theirId = toStorage.GetItemId(data.targetIndex);
 
-        // Удаляем draggedId из исходного хранилища
-        fromStorage.RemoveItem(draggedId);
-        // Если целевой предмет есть — удаляем из целевого хранилища
-        if (theirId != 0) toStorage.RemoveItem(theirId);
-
-        // Кладём draggedId на новую позицию
-        toStorage.PlaceItem(draggedId, data.targetIndex);
-        // Если предмет был вытеснен — кладём его обратно в source (swap)
-        if (theirId != 0) fromStorage.PlaceItem(theirId, fromIndex);
-
+        int[] fromArray = data.fromType == StorageTypes.Equipped ? userData.Equipped : userData.Purchased;
+        int[] toArray = data.toType == StorageTypes.Equipped ? userData.Equipped : userData.Purchased;
+        fromArray[fromIndex] = theirId;
+        toArray[data.targetIndex] = draggedId;
+        Event.UserDataUpdated?.Invoke();
     }
 }

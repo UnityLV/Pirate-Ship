@@ -37,9 +37,10 @@ public class AchievementManager : MonoBehaviour
 
     private void Awake()
     {
-        if (This != null)
+        if (This != null && This != this)
         {
-            DestroyImmediate(gameObject);
+            gameObject.SetActive(false);
+            Destroy(gameObject);
             return;
         }
         DontDestroyOnLoad(gameObject);
@@ -54,7 +55,7 @@ public class AchievementManager : MonoBehaviour
         {
             foreach (var def in definitions)
             {
-                if (def == null) continue;
+                if (def == null || string.IsNullOrEmpty(def.Id)) continue;
                 if (!state.ContainsKey(def.Id))
                     state[def.Id] = new AchievementState();
 
@@ -117,7 +118,16 @@ public class AchievementManager : MonoBehaviour
             }
 
             var json = JsonUtility.ToJson(w, false);
-            File.WriteAllText(SavePath, json);
+            string tempPath = SavePath + ".tmp";
+            File.WriteAllText(tempPath, json);
+            if (File.Exists(SavePath))
+            {
+                File.Replace(tempPath, SavePath, null);
+            }
+            else
+            {
+                File.Move(tempPath, SavePath);
+            }
         }
         catch (Exception e)
         {
@@ -138,6 +148,7 @@ public class AchievementManager : MonoBehaviour
                 for (int i = 0; i < w.items.Count; i++)
                 {
                     var kv = w.items[i];
+                    if (kv == null || string.IsNullOrEmpty(kv.id)) continue;
                     state[kv.id] = new AchievementState { unlocked = kv.unlocked, progress = kv.progress };
                 }
             }

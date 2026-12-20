@@ -26,7 +26,7 @@ public class BossBattleState : StateBase<string>
     {
         Debug.Log("BossBattleState OnExit");
         bossTimer.Reset();
-        bossHelathSlider?.gameObject?.SetActive(false);
-        bossStatesSlider?.gameObject?.SetActive(false);
+        if (bossHelathSlider != null) bossHelathSlider.gameObject.SetActive(false);
+        if (bossStatesSlider != null) bossStatesSlider.gameObject.SetActive(false);
     }
 }

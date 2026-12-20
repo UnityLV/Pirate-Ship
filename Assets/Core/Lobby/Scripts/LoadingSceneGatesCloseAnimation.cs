@@ -15,51 +15,70 @@ public class LoadingSceneGatesCloseAnimation : MonoBehaviour
     private float t = 1;
 
     private RectTransform leftRect;
-    public static Vector3 leftStartPos;
-    
+    public Vector3 leftStartPos;
+
     private RectTransform rightRect;
-    public static  Vector3 rightStartPos;
+    public Vector3 rightStartPos;
+    private bool startPosCaptured;
 
     public static LoadingSceneGatesCloseAnimation This;
 
     private void Awake()
     {
-        This = this;
-        leftRect = left.GetComponent<RectTransform>();
-        rightRect = right.GetComponent<RectTransform>();
+        if (This == null)
+        {
+            This = this;
+        }
+        leftRect = left != null ? left.rectTransform : null;
+        rightRect = right != null ? right.rectTransform : null;
+        CaptureStartPos();
     }
 
-    private void Start()
+    private void CaptureStartPos()
     {
-        leftStartPos = leftRect.localPosition;
-        rightStartPos = rightRect.localPosition;
+        if (startPosCaptured) return;
+        if (leftRect != null) leftStartPos = leftRect.localPosition;
+        if (rightRect != null) rightStartPos = rightRect.localPosition;
+        startPosCaptured = true;
     }
-    
+
     [Button]
     public void Play()
     {
+        CaptureStartPos();
         t = 0;
         BroAudio.Play(1073741833);
     }
 
     private void Update()
     {
-        if (t >= 1)
+        if (t >= 1 || duration <= 0f || speedCurve == null)
         {
             return;
         }
 
-        t += Time.unscaledDeltaTime  / duration;
+        t = Mathf.Min(1f, t + Time.unscaledDeltaTime / duration);
 
         // Получаем значение из кривой анимации
         float curveValue = speedCurve.Evaluate(t);
 
-        leftRect.localPosition = Vector2.Lerp(leftStartPos, Vector2.zero, curveValue);
-        rightRect.localPosition = Vector2.Lerp(rightStartPos, Vector2.zero, curveValue);
+        if (leftRect != null)
+        {
+            Vector3 target = new Vector3(0f, 0f, leftStartPos.z);
+            leftRect.localPosition = Vector3.LerpUnclamped(leftStartPos, target, curveValue);
+        }
+        if (rightRect != null)
+        {
+            Vector3 target = new Vector3(0f, 0f, rightStartPos.z);
+            rightRect.localPosition = Vector3.LerpUnclamped(rightStartPos, target, curveValue);
+        }
     }
 
     private void OnDestroy()
     {
-        This = null;
+        if (This == this)
+        {
+            This = null;
+        }
     }
 }

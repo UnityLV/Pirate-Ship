@@ -8,31 +8,39 @@ public class EnemySharkMovement : MonoBehaviour
     public Vector3 direction;
 
     public Vector3 moveVector;
+    private bool initialized;
+
     private void OnEnable()
     {
-        if (player == null)
-        {
-            return;
-        }
+        initialized = false;
+        direction = Vector3.zero;
+        moveVector = Vector3.zero;
+        TryInitialize();
+    }
+
+    private void TryInitialize()
+    {
+        if (initialized || player == null) return;
         direction = (player.position - transform.position).normalized;
         moveVector = direction * speed;
+        initialized = true;
+
+        if (spriteToFlip != null)
+        {
+            bool faceRight = direction.x > 0;
+            Vector3 scale = spriteToFlip.transform.localScale;
+            spriteToFlip.transform.localScale = new Vector3(Mathf.Abs(scale.x) * (faceRight ? 1 : -1), scale.y, scale.z);
+        }
     }
 
     private void Update()
     {
-        if (player == null)
+        if (!initialized)
         {
-            return;
+            TryInitialize();
+            if (!initialized) return;
         }
 
         transform.position += moveVector * Time.deltaTime;
-        bool faceRight = direction.x > 0;
-
-        float x = Mathf.Abs(spriteToFlip.transform.localScale.x);
-        float y = spriteToFlip.transform.localScale.y;
-        float z = spriteToFlip.transform.localScale.z;
-        
-        spriteToFlip.transform.localScale = Vector3.Scale(new Vector3(x,y,z), new Vector3(faceRight ? 1 : -1, 1, 1) ) ;
-
     }
 }

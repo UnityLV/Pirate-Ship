@@ -11,8 +11,14 @@ public class CoinMagnet : MonoBehaviour
     public bool edgeStick = false;
     public AnimationCurve forceCurve;
 
-    //все объекты что в он колладер триггер входят мы притягиваем к себе
-    private List<Coin> attractedCoins = new List<Coin>();
+    //все объекты что в он колладер триггер входят мы притягиваем к себе и не отпускаем до подбора/выключения
+    private readonly List<TrackedCoin> attractedCoins = new();
+
+    private struct TrackedCoin
+    {
+        public Coin coin;
+        public int spawnVersion;
+    }
 
     public int Radius //from upgrades
     {
@@ -25,25 +31,24 @@ public class CoinMagnet : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (collider == null || collider.radius <= 0f) return;
+
         for (int i = attractedCoins.Count - 1; i >= 0; i--)
         {
-            Coin coin = attractedCoins[i];
-            if (coin == null || coin.gameObject.activeSelf == false)
+            TrackedCoin tracked = attractedCoins[i];
+            Coin coin = tracked.coin;
+            if (coin == null || coin.gameObject.activeInHierarchy == false || coin.SpawnVersion != tracked.spawnVersion)
             {
-                attractedCoins[i] = attractedCoins.Last();
-                attractedCoins.RemoveAt(attractedCoins.Count - 1);
+                int last = attractedCoins.Count - 1;
+                attractedCoins[i] = attractedCoins[last];
+                attractedCoins.RemoveAt(last);
                 continue;
             }
 
-            Vector3 pos = coin.transform.position;
-            pos -= transform.position;
-
-            //есть направление stickAngle моента когда движеться к нам дожна притягиваться и к этому направления чтобы если монет много они бы выстроились в полоску
-            //Debug.unityLogger.Log(angle);
-            // // считаем движение
-            Vector2 direction = (transform.position - coin.transform.position);
+            Vector3 pos = coin.transform.position - transform.position;
+            Vector2 direction = transform.position - coin.transform.position;
             float magnitude = direction.magnitude;
-            float distanceScale = forceCurve.Evaluate((1f - Mathf.Clamp01(magnitude / collider.radius)));
+            float distanceScale = forceCurve.Evaluate(1f - Mathf.Clamp01(magnitude / collider.radius));
             Vector2 stickForce = Vector3.zero;
             if (edgeStick)
             {
@@ -92,7 +97,7 @@ public class CoinMagnet : MonoBehaviour
             else
             {
                 coin.rb.AddForce(
-                    ((direction.normalized * force * Time.fixedDeltaTime * (distanceScale * 2)) + newMagnetData) * 10,
+                    ((direction.normalized * force * Time.fixedDeltaTime * (distanceScale * 2f)) + newMagnetData) * 10f,
                     ForceMode2D.Force);
             }
             //Debug.Log(Mathf.DeltaAngle(stickAngle, angle) + $"Angle {angle} StickAngle {stickAngle}");
@@ -156,10 +161,20 @@ public class CoinMagnet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Coin coin = collision.GetComponent<Coin>();
-        if (coin != null)
+        if (!collision.TryGetComponent(out Coin coin)) return;
+
+        int version = coin.SpawnVersion;
+        for (int i = 0; i < attractedCoins.Count; i++)
         {
-            attractedCoins.Add(coin);
+            if (attractedCoins[i].coin == coin)
+            {
+                var updated = attractedCoins[i];
+                updated.spawnVersion = version;
+                attractedCoins[i] = updated;
+                return;
+            }
         }
+
+        attractedCoins.Add(new TrackedCoin { coin = coin, spawnVersion = version });
     }
 }

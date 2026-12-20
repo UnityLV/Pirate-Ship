@@ -7,7 +7,10 @@ public class Boss3_1Stages : BossStages
 
     protected override void OnDisable()
     {
-        wave.Shoot();
+        if (CanFireDeathBurst(wave))
+        {
+            wave.Shoot();
+        }
         base.OnDisable();
     }
     

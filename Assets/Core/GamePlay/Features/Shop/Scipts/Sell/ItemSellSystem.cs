@@ -35,7 +35,6 @@ public class ItemSellSystem : MonoBehaviour
         if (UnPurchaseItem(id))
         {
             AddUserMoney(CalculateSellPrice(id));
-            Event.UserDataUpdated?.Invoke();
             Event.ItemSold?.Invoke();
         }
     }

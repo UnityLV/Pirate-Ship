@@ -9,24 +9,24 @@ public class GoldChest : MonoBehaviour
     private void Awake()
     {
         Current = this;
-        goldChestNavigation.Enable();
+        if (goldChestNavigation != null) goldChestNavigation.Enable();
     }
 
     private void OnBecameVisible()
     {
-        goldChestNavigation.Disable();
+        if (goldChestNavigation != null) goldChestNavigation.Disable();
         visible = true;
     }
 
     private void OnBecameInvisible()
     {
-        goldChestNavigation.Enable();
+        if (goldChestNavigation != null) goldChestNavigation.Enable();
         visible = false;
     }
 
     private void OnDestroy()
     {
-        goldChestNavigation.Disable();
-        Current = null;
+        if (goldChestNavigation != null && Current == this) goldChestNavigation.Disable();
+        if (Current == this) Current = null;
     }
 }

@@ -24,7 +24,7 @@ public class BallMovement : MonoBehaviour
         controlPoint = (from + to) * 0.5f + Vector2.up * height;
         moveSpeed = speed;
         travelled = 0;
-        totalLength = GetArcLength(30);
+        totalLength = Mathf.Max(0.001f, GetArcLength(30));
 
         this.offsetY = offsetY;
         rb.position = from;
@@ -35,15 +35,18 @@ public class BallMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        updatesToDisable--;
-        if (updatesToDisable == 1)
+        if (updatesToDisable > 0)
         {
-            this.Disable();
+            updatesToDisable--;
+            if (updatesToDisable == 0)
+            {
+                this.Disable();
+            }
             return;
         }
 
-        travelled += moveSpeed * Time.deltaTime;
-        float t = (travelled / totalLength);
+        travelled += moveSpeed * Time.fixedDeltaTime;
+        float t = Mathf.Clamp01(travelled / totalLength);
 
         Vector2 bezierPos = GetBezier(t);
         Vector2 tangent = GetBezierTangent(t).normalized;
@@ -62,15 +65,16 @@ public class BallMovement : MonoBehaviour
         }
         else 
         {
-            updatesToDisable = 2;
+            updatesToDisable = 1;
         }
     }
 
     Vector2 GetBezier(float t)
     {
-        return Mathf.Pow(1 - t, 2) * startPos
-               + 2 * (1 - t) * t * controlPoint
-               + Mathf.Pow(t, 2) * endPos;
+        float u = 1f - t;
+        return u * u * startPos
+               + 2f * u * t * controlPoint
+               + t * t * endPos;
     }
 
     Vector2 GetBezierTangent(float t)
