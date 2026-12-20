@@ -1,5 +1,5 @@
 ﻿using Ami.BroAudio;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 

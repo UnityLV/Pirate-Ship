@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using Core.GamePlay.Features.Tools.Scripts;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class ShipViewUpgrader : MonoBehaviour

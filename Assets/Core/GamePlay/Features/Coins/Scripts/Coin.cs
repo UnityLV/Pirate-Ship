@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Ami.BroAudio;
 using Core.GamePlay.Features.Tools.Scripts;
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class Coin : MonoBehaviour

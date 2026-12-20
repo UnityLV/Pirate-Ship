@@ -1,6 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class FlashingAnimation : MonoBehaviour

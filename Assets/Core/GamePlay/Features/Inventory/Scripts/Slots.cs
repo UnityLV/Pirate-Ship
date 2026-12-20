@@ -1,5 +1,5 @@
 ﻿using System;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class Slots : MonoBehaviour

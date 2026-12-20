@@ -1,4 +1,3 @@
-using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,10 +9,10 @@ public class AnimateAndDestroyOnDead : MonoBehaviour, IDeadCallbackReceiver
 
     public void OnDead()
     {
-        GetComponentsInChildren<Shooting>().ForEach(c => c.enabled = false);
-        GetComponentsInChildren<EnemyMovement>().ForEach(c => c.enabled = false);
-        GetComponentsInChildren<Health>().ForEach(c => c.enabled = false);
-        GetComponentsInChildren<Rigidbody2D>().ForEach(c => c.Sleep());
+        foreach (var c in GetComponentsInChildren<Shooting>()) c.enabled = false;
+        foreach (var c in GetComponentsInChildren<EnemyMovement>()) c.enabled = false;
+        foreach (var c in GetComponentsInChildren<Health>()) c.enabled = false;
+        foreach (var c in GetComponentsInChildren<Rigidbody2D>()) c.Sleep();
         play.Invoke();
         Destroy(gameObject, delayBeforeDestroy);
         Instantiate(toInstantiate, transform.position, Quaternion.identity);

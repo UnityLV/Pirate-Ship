@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 using UnityEngine;
 
 #pragma warning disable CS8601

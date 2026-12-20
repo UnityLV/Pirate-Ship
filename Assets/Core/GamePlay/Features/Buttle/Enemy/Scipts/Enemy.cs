@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(TriggerEnemyDeadEventOnDeath))]
@@ -18,21 +17,9 @@ public class Enemy : MonoBehaviour
         component ??= GetComponentInChildren<VisibleCheck>();
     }
 
-    private async void OnEnable()
+    private void OnEnable()
     {
-        try
-        {
-            while (enemyCollection == null)
-            {
-                await Awaitable.NextFrameAsync();
-            }
-
-            enemyCollection.FuckMe(this);
-        }
-        catch (Exception e)
-        {
-            Debug.LogError("Error");
-        }
+        enemyCollection.FuckMe(this);
     }
 
     private void OnDisable()

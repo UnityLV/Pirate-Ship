@@ -1,6 +1,6 @@
 using System;
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class PlayerFocus : MonoBehaviour

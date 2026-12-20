@@ -1,4 +1,4 @@
-﻿using Sirenix.OdinInspector;
+﻿using NaughtyAttributes;
 using UnityEngine;
 
 public class PurchasedItemsUi : MonoBehaviour

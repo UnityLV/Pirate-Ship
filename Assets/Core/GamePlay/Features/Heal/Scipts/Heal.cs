@@ -1,6 +1,5 @@
 using System;
 using Core.GamePlay.Features.Tools.Scripts;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 /// <summary>

@@ -3,7 +3,7 @@
 //stage 2 - rotate faster, shoot event more bullets
 
 
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 
 public class Boss2Stages : BossStages
 {

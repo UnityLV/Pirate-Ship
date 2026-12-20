@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-using Sirenix.OdinInspector;
+using NaughtyAttributes;
 
 public class CameraShake : MonoBehaviour
 {
