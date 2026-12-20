@@ -147,10 +147,11 @@ public class DirectMoveState : MoveState
 public class MoveSystem : MonoBehaviour
 {
     private StateMachine<MoveType, MoveType> sm;
-    public Vector2 Input => ((MoveState)sm.ActiveState).Input;
-    public Vector3 DestanationPosition => ((MoveState)sm.ActiveState).DestanationPosition;
+    public Vector2 Input => CurrentState.Input;
+    public Vector3 DestanationPosition => CurrentState.DestanationPosition;
     public Vector3 ToDestanation => (Vector2)DestanationPosition - (Vector2)player.position;
     public MoveType CurrentType => sm.ActiveStateName;
+    private MoveState CurrentState => (MoveState)sm.ActiveState;
 
     private void Awake()
     {
@@ -176,7 +177,7 @@ public class MoveSystem : MonoBehaviour
         {
             playerRB.linearVelocity = Vector2.zero;
         }
-        ((MoveState)sm.ActiveState).TempDisable(!active);
+        CurrentState.TempDisable(!active);
     }
 
     private void Update()
@@ -186,7 +187,7 @@ public class MoveSystem : MonoBehaviour
 
     private void FixedUpdate()
     {
-        ((MoveState)sm.ActiveState)?.OnFixedLogic();
+        CurrentState.OnFixedLogic();
     }
 
     [Button]

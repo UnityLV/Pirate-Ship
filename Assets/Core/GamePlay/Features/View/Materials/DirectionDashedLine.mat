@@ -27,8 +27,8 @@ Material:
     m_Floats:
     - _DashLength: 1.1
     - _DashThickness: 0.38
-    - _EndGap: 0.77
-    - _FadeLength: 0.7
+    - _EndGap: 0.4
+    - _FadeLength: 0.17
     - _GapLength: 0.1
     - _LineLength: 6.22
     - _LineWidth: 1.44
