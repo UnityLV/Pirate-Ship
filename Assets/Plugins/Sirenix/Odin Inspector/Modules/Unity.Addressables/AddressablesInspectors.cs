@@ -984,9 +984,9 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                     searchFilter += $"t:{filterType.Name} ";
                 }
 
-                IEnumerator<HierarchyProperty> enumerator = AssetDatabase_Internals.EnumerateAllAssets(searchFilter, false, AssetDatabaseSearchArea.InAssetsOnly);
+                string[] foundGuids = AssetDatabase.FindAssets(searchFilter, new[] { "Assets" });
 
-                if (enumerator.MoveNext())
+                if (foundGuids.Length > 0)
                 {
                     var addedGuids = new HashSet<string>();
 
@@ -1004,28 +1004,33 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
                     tree.MenuItems.Add(nonAddressablesItem);
 
-                    do
+                    foreach (string guid in foundGuids)
                     {
-                        HierarchyProperty current = enumerator.Current;
-
-                        if (addedGuids.Contains(current.guid) || !current.isMainRepresentation)
+                        if (!addedGuids.Add(guid))
                         {
                             continue;
                         }
 
-                        AddressableAssetEntry entry = OdinAddressableUtility.CreateFakeAddressableAssetEntry(current.guid);
+                        string path = AssetDatabase.GUIDToAssetPath(guid);
+                        if (string.IsNullOrEmpty(path))
+                        {
+                            continue;
+                        }
+
+                        bool isFolder = AssetDatabase.IsValidFolder(path);
+                        Texture icon = AssetDatabase.GetCachedIcon(path);
+                        AddressableAssetEntry entry = OdinAddressableUtility.CreateFakeAddressableAssetEntry(guid);
 
                         if (listMode == SelectorListMode.Flat)
                         {
-                            var item = new OdinMenuItem(tree, current.name, entry) {Icon = current.icon};
+                            string assetName = isFolder ? Path.GetFileName(path) : Path.GetFileNameWithoutExtension(path);
+                            var item = new OdinMenuItem(tree, assetName, entry) {Icon = icon};
 
                             nonAddressablesItem.ChildMenuItems.Add(item);
                         }
                         else
                         {
-                            string path = AssetDatabase.GetAssetPath(current.instanceID);
-
-                            if (!current.isFolder)
+                            if (!isFolder)
                             {
                                 int extensionEndingIndex = GetExtensionsEndingIndex(path);
 
@@ -1037,9 +1042,9 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
                             path = RemoveBaseDirectoryFromAssetPath(path);
 
-                            tree.Add($"{NON_ADDRESSABLES_ITEM_NAME}/{path}", entry, current.icon);
+                            tree.Add($"{NON_ADDRESSABLES_ITEM_NAME}/{path}", entry, icon);
                         }
-                    } while (enumerator.MoveNext());
+                    }
 
                     nonAddressablesItem.ChildMenuItems.SortMenuItemsByName();
                 }

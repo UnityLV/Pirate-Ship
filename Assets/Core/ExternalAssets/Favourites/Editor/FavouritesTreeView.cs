@@ -21,7 +21,7 @@ namespace FavouritesEd
 
 		// ------------------------------------------------------------------------------------------------------------
 
-		public FavouritesTreeView(TreeViewState treeViewState) 
+		public FavouritesTreeView(TreeViewState<int> treeViewState) 
 			: base(treeViewState)
 		{
 			baseIndent = 5f;
@@ -172,7 +172,7 @@ namespace FavouritesEd
 			}
 		}
 
-		protected override bool CanMultiSelect(TreeViewItem item)
+		protected override bool CanMultiSelect(UnityEditor.IMGUI.Controls.TreeViewItem<int> item)
 		{
 			return false;
 		}
@@ -218,7 +218,7 @@ namespace FavouritesEd
 					IList<int> ids = GetSelection();
 					if (ids.Count > 0)
 					{
-						TreeViewItem item = FindItem(ids[0], rootItem);
+						UnityEditor.IMGUI.Controls.TreeViewItem<int> item = FindItem(ids[0], rootItem);
 						if (item == null) return DragAndDropVisualMode.Rejected;
 						id = item.parent == rootItem ? item.id : item.parent.id;
 					}

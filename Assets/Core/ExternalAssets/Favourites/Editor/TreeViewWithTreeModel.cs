@@ -9,7 +9,7 @@ using UnityEditor.IMGUI.Controls;
 namespace FavouritesEd
 {
 
-	public class TreeViewItem<T> : TreeViewItem where T : TreeElement
+	public class TreeViewItem<T> : UnityEditor.IMGUI.Controls.TreeViewItem<int> where T : TreeElement
 	{
 		public T Data { get; set; }
 
@@ -21,26 +21,26 @@ namespace FavouritesEd
 		}
 	}
 
-	public class TreeViewWithTreeModel<T> : TreeView where T : TreeElement
+	public class TreeViewWithTreeModel<T> : TreeView<int> where T : TreeElement
 	{
 		private TreeModel<T> m_TreeModel;
-		private readonly List<TreeViewItem> m_Rows = new List<TreeViewItem>(100);
+		private readonly List<UnityEditor.IMGUI.Controls.TreeViewItem<int>> m_Rows = new List<UnityEditor.IMGUI.Controls.TreeViewItem<int>>(100);
 		public event Action TreeChanged;
 
 		public TreeModel<T> TreeModel { get { return m_TreeModel; } }
-		public event Action<IList<TreeViewItem>> BeforeDroppingDraggedItems;
+		public event Action<IList<UnityEditor.IMGUI.Controls.TreeViewItem<int>>> BeforeDroppingDraggedItems;
 
-		public TreeViewWithTreeModel(TreeViewState state) 
+		public TreeViewWithTreeModel(TreeViewState<int> state) 
 			: base(state)
 		{ }
 
-		public TreeViewWithTreeModel(TreeViewState state, TreeModel<T> model) 
+		public TreeViewWithTreeModel(TreeViewState<int> state, TreeModel<T> model) 
 			: base(state)
 		{
 			Init(model);
 		}
 
-		public TreeViewWithTreeModel(TreeViewState state, MultiColumnHeader multiColumnHeader, TreeModel<T> model)
+		public TreeViewWithTreeModel(TreeViewState<int> state, MultiColumnHeader multiColumnHeader, TreeModel<T> model)
 			: base(state, multiColumnHeader)
 		{
 			Init(model);
@@ -59,13 +59,13 @@ namespace FavouritesEd
 			Reload();
 		}
 
-		protected override TreeViewItem BuildRoot()
+		protected override UnityEditor.IMGUI.Controls.TreeViewItem<int> BuildRoot()
 		{
 			int depthForHiddenRoot = -1;
 			return new TreeViewItem<T>(m_TreeModel.Root.ID, depthForHiddenRoot, m_TreeModel.Root.Name, m_TreeModel.Root.Icon, m_TreeModel.Root);
 		}
 
-		protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+		protected override IList<UnityEditor.IMGUI.Controls.TreeViewItem<int>> BuildRows(UnityEditor.IMGUI.Controls.TreeViewItem<int> root)
 		{
 			if (m_TreeModel.Root == null)
 			{
@@ -90,7 +90,7 @@ namespace FavouritesEd
 			return m_Rows;
 		}
 
-		private void AddChildrenRecursive(T parent, int depth, IList<TreeViewItem> newRows)
+		private void AddChildrenRecursive(T parent, int depth, IList<UnityEditor.IMGUI.Controls.TreeViewItem<int>> newRows)
 		{
 			foreach (T child in parent.Children)
 			{
@@ -111,7 +111,7 @@ namespace FavouritesEd
 			}
 		}
 
-		private void Search(T searchFromThis, string search, List<TreeViewItem> result)
+		private void Search(T searchFromThis, string search, List<UnityEditor.IMGUI.Controls.TreeViewItem<int>> result)
 		{
 			if (string.IsNullOrEmpty(search)) throw new ArgumentException("Invalid search: cannot be null or empty", "search");
 
@@ -145,7 +145,7 @@ namespace FavouritesEd
 			SortSearchResult(result);
 		}
 
-		protected virtual void SortSearchResult(List<TreeViewItem> rows)
+		protected virtual void SortSearchResult(List<UnityEditor.IMGUI.Controls.TreeViewItem<int>> rows)
 		{
 			rows.Sort((x, y) => EditorUtility.NaturalCompare(x.displayName, y.displayName)); // sort by displayName by default, can be overridden for multicolumn solutions
 		}
@@ -183,7 +183,7 @@ namespace FavouritesEd
 		protected override DragAndDropVisualMode HandleDragAndDrop(DragAndDropArgs args)
 		{
 			// Check if we can handle the current drag data (could be dragged in from other areas/windows in the editor)
-			var draggedRows = DragAndDrop.GetGenericData(k_GenericDragID) as List<TreeViewItem>;
+			var draggedRows = DragAndDrop.GetGenericData(k_GenericDragID) as List<UnityEditor.IMGUI.Controls.TreeViewItem<int>>;
 			if (draggedRows == null)
 				return DragAndDropVisualMode.None;
 
@@ -215,7 +215,7 @@ namespace FavouritesEd
 			}
 		}
 
-		public virtual void OnDropDraggedElementsAtIndex(List<TreeViewItem> draggedRows, T parent, int insertIndex)
+		public virtual void OnDropDraggedElementsAtIndex(List<UnityEditor.IMGUI.Controls.TreeViewItem<int>> draggedRows, T parent, int insertIndex)
 		{
 			var handler = BeforeDroppingDraggedItems;
 			if (handler != null) handler(draggedRows);
@@ -229,9 +229,9 @@ namespace FavouritesEd
 			SetSelection(selectedIDs, TreeViewSelectionOptions.RevealAndFrame);
 		}
 
-		private bool ValidDrag(TreeViewItem parent, List<TreeViewItem> draggedItems)
+		private bool ValidDrag(UnityEditor.IMGUI.Controls.TreeViewItem<int> parent, List<UnityEditor.IMGUI.Controls.TreeViewItem<int>> draggedItems)
 		{
-			TreeViewItem currentParent = parent;
+			UnityEditor.IMGUI.Controls.TreeViewItem<int> currentParent = parent;
 			while (currentParent != null)
 			{
 				if (draggedItems.Contains(currentParent))

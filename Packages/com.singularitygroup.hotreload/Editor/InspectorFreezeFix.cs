@@ -14,7 +14,7 @@ public class InspectorFreezeFix
         Selection.selectionChanged += OnSelectionChanged;
     }
     
-    private static int _lastInitialEditorId;
+    private static EntityId _lastInitialEditorId;
 
     private static void OnSelectionChanged() {
         if (!EditorCodePatcher.config.enableInspectorFreezeFix) {
@@ -56,7 +56,7 @@ public class InspectorFreezeFix
                     continue;
                 }
                 
-                var first = editors[0].GetInstanceID();
+                var first = editors[0].GetEntityId();
                 if (_lastInitialEditorId == first) {
                     // This forces the tracker to be rebuilt
                     var m = inspectorType.GetMethod("RefreshInspectors", BindingFlags.Static | BindingFlags.NonPublic);

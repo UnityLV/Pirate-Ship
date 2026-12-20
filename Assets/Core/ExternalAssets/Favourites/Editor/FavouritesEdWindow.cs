@@ -12,7 +12,7 @@ namespace FavouritesEd
 		private static readonly GUIContent GC_Remove = new GUIContent("-", "Remove selected");
 
 		[SerializeField] private FavouritesAsset asset; 
-		[SerializeField] private TreeViewState treeViewState;
+		[SerializeField] private TreeViewState<int> treeViewState;
 		[SerializeField] private FavouritesTreeView treeView; 
 		[SerializeField] private SearchField searchField;
 
@@ -42,7 +42,7 @@ namespace FavouritesEd
 			}
 
 			if (treeViewState == null)
-				treeViewState = new TreeViewState();
+				treeViewState = new TreeViewState<int>();
 
 			if (treeView == null)
 			{
