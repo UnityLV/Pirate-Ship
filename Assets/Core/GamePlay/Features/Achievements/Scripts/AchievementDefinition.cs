@@ -91,10 +91,10 @@ public class AchievementDefinition : ScriptableObject
         {
             if (IsIncremental)
             {
-                platform.SetProgress(Id, s.progress, Target);
+                platform?.SetProgress(Id, s.progress, Target);
             }
 
-            save();
+            save?.Invoke();
         }
     }
 }

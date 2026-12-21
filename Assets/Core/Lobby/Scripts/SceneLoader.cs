@@ -72,7 +72,8 @@ public class SceneLoader : MonoBehaviour
             LoadingSceneGatesCloseAnimation.This?.Play();
             yield return new WaitForSecondsRealtime(0.5f);
 
-            // 3. Unload the previous scene
+            // 3. Notify scene listeners before unloading, then unload the previous scene
+            Event.BeforeSceneUnload?.Invoke(fromScene);
             yield return SceneManager.UnloadSceneAsync(fromScene);
             yield return new WaitForSecondsRealtime(0.1f);
 

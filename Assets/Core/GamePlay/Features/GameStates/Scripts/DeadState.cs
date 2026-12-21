@@ -57,6 +57,7 @@ public class DeadState : StateBase<string>
 
 public class DeadScreenState : StateBase<string>
 {
+    private bool runCommitted;
 
     public DeadScreenState() : base(true)
     {
@@ -64,6 +65,40 @@ public class DeadScreenState : StateBase<string>
 
     public override void OnEnter()
     {
+        UserData.LoadProgress();
+
+        if (!runCommitted)
+        {
+            runCommitted = true;
+
+            int runCoins = Mathf.Max(0, userData.coins);
+            int previousCoinsAllTime = UserData.coinsAllTime;
+            int previousHighScore = UserData.hightScore;
+            int previousStartingGold = UserData.startingGold;
+
+            if (deadScreen != null)
+            {
+                deadScreen.SetRunResult(new DeadScreen.RunResultSnapshot
+                {
+                    runCoins = runCoins,
+                    previousCoinsAllTime = previousCoinsAllTime,
+                    previousHighScore = previousHighScore,
+                    previousStartingGold = previousStartingGold
+                });
+            }
+
+            UserData.hightScore = Math.Max(UserData.hightScore, runCoins);
+            UserData.coinsAllTime += runCoins;
+            UserData.runsCompleted++;
+            if (bossSpawner != null && bossSpawner.CurrentLoop > UserData.bestLoop)
+            {
+                UserData.bestLoop = bossSpawner.CurrentLoop;
+            }
+
+            userData.coins = 0;
+            UserData.SaveProgress();
+        }
+
         deadScreen.retryButton.onClick.AddListener(SceneLoader.ToGameTransition);
         deadScreen.menuButton.onClick.AddListener(SceneLoader.ToLobbyTransition);
 
@@ -74,12 +109,8 @@ public class DeadScreenState : StateBase<string>
     {
         deadScreen.retryButton.onClick.RemoveAllListeners();
         deadScreen.menuButton.onClick.RemoveAllListeners();
+        runCommitted = false;
 
-        UserData.hightScore = Math.Max(UserData.hightScore, userData.coins);
-        UserData.coinsAllTime += userData.coins;
-        userData.coins = 0;
-        Debug.Log("DeadState OnExit");
+        Debug.Log("DeadScreenState OnExit");
     }
-
-
 }

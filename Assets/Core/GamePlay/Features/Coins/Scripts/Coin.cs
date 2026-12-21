@@ -60,12 +60,17 @@ public class Coin : MonoBehaviour
     [Button]
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (player == null)
+        {
+            return;
+        }
+
         if (other == null) //from button
         {
             other = player.GetComponent<Collider2D>();
         }
 
-        if (other.gameObject != player.gameObject)
+        if (other == null || other.gameObject != player.gameObject)
         {
             return;
         }
@@ -73,7 +78,10 @@ public class Coin : MonoBehaviour
         toUiMovePrefab.InstantiateFromPool(transform.position);
         AddUserMoney(cost);
         gameObject.SetActive(false);
-        BroAudio.Play(coinPickupSound, transform.position);
+        if (coinPickupSound.IsValid())
+        {
+            BroAudio.Play(coinPickupSound, transform.position);
+        }
     }
 
 

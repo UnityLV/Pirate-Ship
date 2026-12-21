@@ -13,9 +13,10 @@ public class UserData
 
     public int coins;
     public static int hightScore;
-
-
     public static int coinsAllTime;
+    public static int runsCompleted;
+    public static int bestLoop;
+    public static int bossesDefeatedTotal;
 
     public static int startingGold => (UserData.coinsAllTime / 10) +
                                       (AchievementManager.This != null && AchievementManager.This.definitions != null
@@ -23,4 +24,14 @@ public class UserData
                                               .Where(d => d != null && d.State.unlocked)
                                               .Sum(d => d.rewardStartCoins)
                                           : 0);
+
+    public static void LoadProgress()
+    {
+        GameProgressStorage.EnsureLoaded();
+    }
+
+    public static void SaveProgress()
+    {
+        GameProgressStorage.SaveFromUserData();
+    }
 }

@@ -6550,7 +6550,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Super Molodec\n\n\u0423\u0411\u0415\u0419 \u0412\u0421\u0415\u0425 \u041C\u041E\u041D\u0421\u0422\u0420\u041E\u0412 20 \u0420\u0410\u0417 \u041F\u041E\u0414\u0420\u042F\u0414 \u0422\u042B\u041A\u0410\u042F \u041F\u0410\u041B\u041A\u0410\u041C\u0418 \u0418\u0425 \u0422\u0420\u0423\u041F\u042B\n"
+  m_text: "Achievement Unlocked\n\nComplete milestones to earn bonus starting gold."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -12181,7 +12181,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <b>+ 99$ Started Gold
+  m_text: <b>+ 99$ Starting Gold
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -12393,7 +12393,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0433\u0430\u0439\u0434\n\u041B\u0423\u0427\u0428\u0415\u0415 \u0412\u0420\u0415\u041C\u042F \u0427\u0422\u041E\u0411\u042B \u041D\u0410\u0427\u0410\u0422\u042C, \u0421\u0415\u0419\u0427\u0410\u0421\n\u043D\u0430\u0436\u043C\u0438 \u043A\u043D\u043E\u043F\u043A\u0443"
+  m_text: "HOW TO PLAY\nSteer with mouse or finger.\nYour cannons fire automatically.\nTap to set sail!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

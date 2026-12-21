@@ -5,11 +5,21 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 
 public class DeadScreen : MonoBehaviour
 {
+    public struct RunResultSnapshot
+    {
+        public int runCoins;
+        public int previousCoinsAllTime;
+        public int previousHighScore;
+        public int previousStartingGold;
+    }
+
     public GameObject newAchievementScreen;
     public TMP_Text newAchievementText;
     public TMP_Text newAchievementRewardGoldText;
@@ -37,16 +47,69 @@ public class DeadScreen : MonoBehaviour
 
     private static int[] levelReachPoints = new[] { 100, 200, 300, 400, 500, 700, 1000, 1450, 999999 };
     private CancellationTokenSource animCts;
+    private RunResultSnapshot? pendingSnapshot;
+    private RunResultSnapshot activeSnapshot;
+    private bool isAnimating;
+    private bool skipRequested;
+    private float enabledAtUnscaledTime;
+
+    public void SetRunResult(RunResultSnapshot snapshot)
+    {
+        pendingSnapshot = snapshot;
+    }
 
     private void OnEnable()
     {
+        activeSnapshot = pendingSnapshot ?? new RunResultSnapshot
+        {
+            runCoins = userData != null ? Mathf.Max(0, userData.coins) : 0,
+            previousCoinsAllTime = UserData.coinsAllTime,
+            previousHighScore = UserData.hightScore,
+            previousStartingGold = UserData.startingGold
+        };
+        pendingSnapshot = null;
+
+        skipRequested = false;
+        isAnimating = true;
+        enabledAtUnscaledTime = Time.unscaledTime;
+
         CancelAnimation();
         animCts = new CancellationTokenSource();
         StartAnimation(animCts.Token).Forget();
     }
 
+    private void Update()
+    {
+        if (!isAnimating || skipRequested)
+        {
+            return;
+        }
+
+        if (Time.unscaledTime - enabledAtUnscaledTime < 0.2f)
+        {
+            return;
+        }
+
+        bool keySkip = Keyboard.current != null &&
+                       (Keyboard.current.spaceKey.wasPressedThisFrame ||
+                        Keyboard.current.enterKey.wasPressedThisFrame ||
+                        Keyboard.current.escapeKey.wasPressedThisFrame);
+
+        bool pointerSkip = Pointer.current != null &&
+                           Pointer.current.press.wasPressedThisFrame &&
+                           (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
+
+        if (keySkip || pointerSkip)
+        {
+            skipRequested = true;
+            CancelAnimation();
+            ApplyFinalState();
+        }
+    }
+
     private void OnDisable()
     {
+        isAnimating = false;
         CancelAnimation();
     }
 
@@ -60,15 +123,22 @@ public class DeadScreen : MonoBehaviour
 
     private async UniTaskVoid StartAnimation(CancellationToken token)
     {
-        highScoreText.SetActive(false);
-        highScoreValue.text = string.Empty;
-        progressPercentHandleText.text = "0%";
-        startingGoldText.text = string.Empty;
-        addToStartingGoldText.text = string.Empty;
-        startingGoldText.alpha = 0;
-        addToStartingGoldText.alpha = 0;
-        
-        var progressGroup = progressSlider.GetComponentInParent<CanvasGroup>();
+        if (highScoreText != null) highScoreText.SetActive(false);
+        if (highScoreValue != null) highScoreValue.text = string.Empty;
+        if (progressPercentHandleText != null) progressPercentHandleText.text = "0%";
+        if (startingGoldText != null)
+        {
+            startingGoldText.text = string.Empty;
+            startingGoldText.alpha = 0;
+        }
+        if (addToStartingGoldText != null)
+        {
+            addToStartingGoldText.text = string.Empty;
+            addToStartingGoldText.alpha = 0;
+        }
+        if (newAchievementScreen != null) newAchievementScreen.SetActive(false);
+
+        var progressGroup = progressSlider != null ? progressSlider.GetComponentInParent<CanvasGroup>() : null;
         if (progressGroup != null) progressGroup.alpha = 0;
 
         try
@@ -77,7 +147,7 @@ public class DeadScreen : MonoBehaviour
             await ShowAchievements(token);
             await MoveProgressSlider(token);
             await AddStartingGold(token);
-            PopScale(retryButton.transform);
+            PopScale(retryButton != null ? retryButton.transform : null);
         }
         catch (OperationCanceledException)
         {
@@ -86,6 +156,68 @@ public class DeadScreen : MonoBehaviour
         {
             Debug.LogException(e);
         }
+        finally
+        {
+            isAnimating = false;
+        }
+    }
+
+    private void ApplyFinalState()
+    {
+        isAnimating = false;
+
+        int runCoins = activeSnapshot.runCoins;
+        if (pointsText != null)
+        {
+            pointsText.text = $"Score: ${runCoins:N0}";
+        }
+
+        TryToShowHithScore(runCoins);
+        ShowSliderForPoints(runCoins + activeSnapshot.previousCoinsAllTime);
+
+        if (newAchievementScreen != null)
+        {
+            newAchievementScreen.transform.DOKill();
+            newAchievementScreen.SetActive(false);
+        }
+        if (newAchievementRewardGoldText != null)
+        {
+            newAchievementRewardGoldText.transform.DOKill();
+        }
+
+        if (progressSlider != null)
+        {
+            progressSlider.DOKill();
+            var progressGroup = progressSlider.GetComponentInParent<CanvasGroup>();
+            if (progressGroup != null)
+            {
+                progressGroup.DOKill();
+                progressGroup.alpha = 1f;
+            }
+
+            float progressNormalized = ProgressCalculator.CalculateProgressNormalize();
+            progressSlider.value = progressNormalized;
+            if (progressPercentHandleText != null)
+            {
+                progressPercentHandleText.text = $"{(int)(progressNormalized * 100)}%";
+            }
+        }
+
+        CalculateStartingGoldBreakdown(out int baseStartingGold, out int addToStartingGold);
+        if (startingGoldText != null)
+        {
+            startingGoldText.DOKill();
+            startingGoldText.alpha = 1f;
+            startingGoldText.text = $"Starting Gold:\n${baseStartingGold + addToStartingGold:N0}";
+        }
+        if (addToStartingGoldText != null)
+        {
+            addToStartingGoldText.DOKill();
+            addToStartingGoldText.alpha = 0f;
+            addToStartingGoldText.text = string.Empty;
+        }
+
+        PopScale(retryButton != null ? retryButton.transform : null);
     }
 
     private static async UniTask WaitTweenAsync(Tween tween, CancellationToken token)
@@ -101,7 +233,7 @@ public class DeadScreen : MonoBehaviour
         token.ThrowIfCancellationRequested();
     }
 
-    private async UniTask AddStartingGold(CancellationToken token)
+    private void CalculateStartingGoldBreakdown(out int baseStartingGold, out int addToStartingGold)
     {
         int achievementBonus = newAchievementsTracker != null
             ? newAchievementsTracker.newInThisRun.Sum(a => a != null ? a.rewardStartCoins : 0)
@@ -109,23 +241,29 @@ public class DeadScreen : MonoBehaviour
         int unlockedAchievementBonus = newAchievementsTracker != null
             ? newAchievementsTracker.newInThisRun.Where(a => a != null && a.State.unlocked).Sum(a => a.rewardStartCoins)
             : 0;
-        int runBonus = userData.coins / 10;
-        int addToStartingGold = runBonus + achievementBonus;
-        // UserData.startingGold already includes unlocked achievements (not mock locked items in Editor).
-        int startingGold = Mathf.Max(0, UserData.startingGold - unlockedAchievementBonus);
+        int runBonus = activeSnapshot.runCoins / 10;
+        addToStartingGold = runBonus + achievementBonus;
+        baseStartingGold = Mathf.Max(0, activeSnapshot.previousStartingGold - unlockedAchievementBonus);
+    }
 
-        startingGoldText.text = $"Starting Gold :\n${startingGold:N0}";
+    private async UniTask AddStartingGold(CancellationToken token)
+    {
+        if (startingGoldText == null || addToStartingGoldText == null) return;
+
+        CalculateStartingGoldBreakdown(out int startingGold, out int addToStartingGold);
+
+        startingGoldText.text = $"Starting Gold:\n${startingGold:N0}";
         addToStartingGoldText.text = $"+{addToStartingGold:N0}";
 
-        startingGoldText.DOFade(1, 0.5f).SetUpdate(true).SetLink(gameObject);
-        await WaitTweenAsync(addToStartingGoldText.DOFade(1, 0.5f).SetUpdate(true).SetLink(gameObject), token);
+        startingGoldText.DOFade(1, 0.4f).SetUpdate(true).SetLink(gameObject);
+        await WaitTweenAsync(addToStartingGoldText.DOFade(1, 0.4f).SetUpdate(true).SetLink(gameObject), token);
 
         await WaitTweenAsync(DOTween.To(() => startingGold, x =>
         {
             if (startingGoldText == null || addToStartingGoldText == null) return;
-            startingGoldText.text = $"Starting Gold :\n${x:N0}";
+            startingGoldText.text = $"Starting Gold:\n${x:N0}";
             addToStartingGoldText.text = $"+{startingGold + addToStartingGold - x:N0}";
-        }, startingGold + addToStartingGold, 2f)
+        }, startingGold + addToStartingGold, 1.2f)
             .SetUpdate(true)
             .SetEase(Ease.Linear)
             .SetLink(gameObject), token);
@@ -135,14 +273,16 @@ public class DeadScreen : MonoBehaviour
 
     private async UniTask MoveProgressSlider(CancellationToken token)
     {
+        if (progressSlider == null) return;
+
         var progressGroup = progressSlider.GetComponentInParent<CanvasGroup>();
         if (progressGroup != null)
         {
-            await WaitTweenAsync(progressGroup.DOFade(1, 1).SetUpdate(true).SetLink(gameObject), token);
+            await WaitTweenAsync(progressGroup.DOFade(1, 0.5f).SetUpdate(true).SetLink(gameObject), token);
         }
 
         float progressNormalized = ProgressCalculator.CalculateProgressNormalize();
-        await WaitTweenAsync(progressSlider.DOValue(progressNormalized, Mathf.Max(0.01f, progressNormalized * 2f))
+        await WaitTweenAsync(progressSlider.DOValue(progressNormalized, Mathf.Max(0.1f, progressNormalized * 1.2f))
             .SetUpdate(true)
             .SetLink(gameObject)
             .OnUpdate(() =>
@@ -155,13 +295,16 @@ public class DeadScreen : MonoBehaviour
 
     private async UniTask CountPoints(CancellationToken token)
     {
+        int runCoins = activeSnapshot.runCoins;
         await WaitTweenAsync(DOTween.To(() => 0, x =>
         {
-            if (pointsText == null) return;
-            pointsText.text = $"Score : ${x:N0}";
+            if (pointsText != null)
+            {
+                pointsText.text = $"Score: ${x:N0}";
+            }
             TryToShowHithScore(x);
-            ShowSliderForPoints(x + UserData.coinsAllTime);
-        }, userData.coins, GetRewardAnimationTime())
+            ShowSliderForPoints(x + activeSnapshot.previousCoinsAllTime);
+        }, runCoins, GetRewardAnimationTime(runCoins))
             .SetUpdate(true)
             .SetEase(showScore)
             .SetLink(gameObject), token);
@@ -169,25 +312,29 @@ public class DeadScreen : MonoBehaviour
 
     private async UniTask ShowAchievements(CancellationToken token)
     {
-        if (newAchievementsTracker == null) return;
+        if (newAchievementsTracker == null || newAchievementScreen == null) return;
         foreach (var a in newAchievementsTracker.newInThisRun)
         {
+            if (a == null) continue;
             await UniTask.WaitForSeconds(0.2f, ignoreTimeScale: true, cancellationToken: token);
-            newAchievementText.text = $"{a.Title}\n\n{a.Description}";
-            newAchievementRewardGoldText.text = $"+{a.rewardStartCoins}$ Starting Gold";
+            if (newAchievementText != null) newAchievementText.text = $"{a.Title}\n\n{a.Description}";
+            if (newAchievementRewardGoldText != null) newAchievementRewardGoldText.text = $"+{a.rewardStartCoins}$ Starting Gold";
             newAchievementScreen.SetActive(true);
             newAchievementScreen.transform.localScale = Vector3.one * 1.4f;
             newAchievementScreen.transform.localRotation = Quaternion.Euler(new Vector3(0, 0, -20f));
 
             newAchievementScreen.transform.DORotate(Vector3.zero, 0.2f).SetUpdate(true).SetLink(gameObject);
-            await WaitTweenAsync(newAchievementScreen.transform.DOScale(Vector3.one, 0.5f)
+            await WaitTweenAsync(newAchievementScreen.transform.DOScale(Vector3.one, 0.45f)
                 .SetUpdate(true)
                 .SetEase(Ease.InBack)
                 .SetLink(gameObject), token);
-            newAchievementRewardGoldText.transform.DOPunchScale(Vector3.one * 0.3f, 1, 0, 0)
-                .SetUpdate(true)
-                .SetLink(gameObject);
-            await UniTask.WaitForSeconds(3f, ignoreTimeScale: true, cancellationToken: token);
+            if (newAchievementRewardGoldText != null)
+            {
+                newAchievementRewardGoldText.transform.DOPunchScale(Vector3.one * 0.3f, 0.8f, 0, 0)
+                    .SetUpdate(true)
+                    .SetLink(gameObject);
+            }
+            await UniTask.WaitForSeconds(2f, ignoreTimeScale: true, cancellationToken: token);
             newAchievementScreen.SetActive(false);
         }
     }
@@ -195,14 +342,16 @@ public class DeadScreen : MonoBehaviour
     private void PopScale(Transform t)
     {
         if (t == null) return;
+        t.DOKill();
+        t.localScale = Vector3.one;
         Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
-        sequence.Append(t.DOScale(1.5f, 0.2f).SetEase(retryButtonEase));
-        sequence.Append(t.DOScale(1f, 0.2f).SetEase(retryButtonEase));
+        sequence.Append(t.DOScale(1.35f, 0.18f).SetEase(retryButtonEase));
+        sequence.Append(t.DOScale(1f, 0.18f).SetEase(retryButtonEase));
     }
 
-    private static float GetRewardAnimationTime()
+    private static float GetRewardAnimationTime(int runCoins)
     {
-        return 3 + Mathf.Clamp((userData.coins / 300), 0, 10);
+        return Mathf.Clamp(1.5f + (runCoins / 600f), 1.5f, 4f);
     }
 
     private void ShowSliderForPoints(int points)
@@ -210,9 +359,9 @@ public class DeadScreen : MonoBehaviour
         int level = CalculateLevel(points, out int reminder);
         int cap = levelReachPoints[Mathf.Min(level, levelReachPoints.Length - 1)];
 
-        levelText.text = $"Level : {level}";
-        ScoreLevelSliderText.text = $"{reminder}/{cap}";
-        ScoreLevelSlider.value = cap > 0 ? Mathf.Clamp01((float)reminder / cap) : 1f;
+        if (levelText != null) levelText.text = $"Level: {level}";
+        if (ScoreLevelSliderText != null) ScoreLevelSliderText.text = $"{reminder}/{cap}";
+        if (ScoreLevelSlider != null) ScoreLevelSlider.value = cap > 0 ? Mathf.Clamp01((float)reminder / cap) : 1f;
     }
 
     private int CalculateLevel(int coins, out int reminder)
@@ -248,12 +397,12 @@ public class DeadScreen : MonoBehaviour
 
     private bool IsNeedToShowHithScore(int x)
     {
-        return x > UserData.hightScore;
+        return x > activeSnapshot.previousHighScore;
     }
 
     private void ShowHighScore(int value)
     {
-        highScoreText.SetActive(true);
-        highScoreValue.text = $"High Score : ${value:N0}";
+        if (highScoreText != null) highScoreText.SetActive(true);
+        if (highScoreValue != null) highScoreValue.text = $"High Score: ${value:N0}";
     }
 }

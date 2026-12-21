@@ -8,17 +8,33 @@ public class BossTimerTracker : MonoBehaviour
     [SerializeField] private int killsForBoss = 50;
     [SerializeField] private int counter;
     public bool elapsed;
+    private bool initialized;
     public float ProgressNormalized => killsForBoss > 0 ? Mathf.Clamp01((killsForBoss - counter) / (float)killsForBoss) : 1f;
+
+    private void Awake()
+    {
+        if (!initialized)
+        {
+            Reset();
+        }
+    }
 
     private void OnEnable()
     {
-        Reset();
+        if (!initialized)
+        {
+            Reset();
+        }
+        else
+        {
+            SyncSlider();
+        }
         Event.EnemyKilled += EnemyKilledSignalOnTrigger;
     }
 
     private void OnDisable()
     {
-        Event.EnemyKilled  -= EnemyKilledSignalOnTrigger;
+        Event.EnemyKilled -= EnemyKilledSignalOnTrigger;
     }
     
 #if UNITY_EDITOR
@@ -44,9 +60,7 @@ public class BossTimerTracker : MonoBehaviour
         }
 
         counter--;
-        
-        slider.maxValue = killsForBoss;
-        slider.value = killsForBoss - counter;
+        SyncSlider();
         
         if (counter == 0)
         {
@@ -55,11 +69,18 @@ public class BossTimerTracker : MonoBehaviour
         }
     }
 
+    private void SyncSlider()
+    {
+        if (slider == null) return;
+        slider.maxValue = killsForBoss;
+        slider.value = killsForBoss - counter;
+    }
+
     public void Reset()
     {
+        initialized = true;
+        elapsed = false;
         counter = killsForBoss;
-        
-        slider.maxValue = killsForBoss;
-        slider.value = 0;
+        SyncSlider();
     }
 }

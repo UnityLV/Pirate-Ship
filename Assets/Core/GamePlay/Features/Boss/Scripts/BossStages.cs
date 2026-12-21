@@ -1,24 +1,13 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Health))]
-public abstract class BossStages : MonoBehaviour
+public abstract class BossStages : MonoBehaviour, IDeadCallbackReceiver
 {
     public abstract float[] healthLeftPercentStages { get; }
-    
-    private static bool isQuitting;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStaticState()
-    {
-        isQuitting = false;
-        Application.quitting -= OnAppQuitting;
-        Application.quitting += OnAppQuitting;
-    }
-
-    private static void OnAppQuitting() => isQuitting = true;
 
     public Health health;
     private int stage = -1;
+
     protected virtual void OnValidate()
     {
         health = GetComponent<Health>();
@@ -30,9 +19,21 @@ public abstract class BossStages : MonoBehaviour
         health.HealthChanged += OnHealthChanged;
     }
 
-    protected bool CanFireDeathBurst(Shooting shooter)
+    public void OnDead()
     {
-        return !isQuitting && gameObject.scene.isLoaded && player != null && shooter != null;
+        OnBossDead();
+    }
+
+    protected virtual void OnBossDead()
+    {
+    }
+
+    protected void FireDeathBurst(Shooting shooter)
+    {
+        if (player != null && shooter != null)
+        {
+            shooter.Shoot();
+        }
     }
 
     protected virtual void OnDisable()

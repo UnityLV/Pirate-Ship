@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -27,10 +28,48 @@ public class AnimateAndDestroyOnDead : MonoBehaviour, IDeadCallbackReceiver
 public class AnimateTakeDamage : MonoBehaviour
 {
     public SpriteRenderer spriteRenderer;
-    
+    [SerializeField] private Color flashColor = new Color(1f, 0.4f, 0.4f, 1f);
+    [SerializeField] private float flashDuration = 0.14f;
+
+    private Color originalColor;
+    private bool colorCaptured;
+    private Tween flashTween;
+
+    private void Awake()
+    {
+        CaptureOriginalColor();
+    }
+
+    private void CaptureOriginalColor()
+    {
+        if (colorCaptured || spriteRenderer == null) return;
+        originalColor = spriteRenderer.color;
+        colorCaptured = true;
+    }
+
     public void Animate()
     {
-        
-        
+        if (spriteRenderer == null) return;
+        CaptureOriginalColor();
+
+        flashTween?.Kill();
+        spriteRenderer.color = flashColor;
+        flashTween = DOTween.To(
+                () => spriteRenderer != null ? spriteRenderer.color : originalColor,
+                c => { if (spriteRenderer != null) spriteRenderer.color = c; },
+                originalColor,
+                flashDuration)
+            .SetEase(Ease.OutCubic)
+            .SetLink(gameObject);
+    }
+
+    private void OnDisable()
+    {
+        flashTween?.Kill();
+        flashTween = null;
+        if (colorCaptured && spriteRenderer != null)
+        {
+            spriteRenderer.color = originalColor;
+        }
     }
 }

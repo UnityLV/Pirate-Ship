@@ -4,18 +4,7 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class OnAnyTouchSound : SoundBase
 {
-    private static bool _isQuitting;
     private const float MaxTapDriftSqr = 100f;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStaticState()
-    {
-        _isQuitting = false;
-        Application.quitting -= OnQuitting;
-        Application.quitting += OnQuitting;
-    }
-
-    private static void OnQuitting() => _isQuitting = true;
 
     private void OnEnable()
     {
@@ -41,7 +30,7 @@ public class OnAnyTouchSound : SoundBase
 
     private void OnDisable()
     {
-        if (_isQuitting || !gameObject.scene.isLoaded) return;
+        if (!this.IsAliveInGameplay()) return;
         PlayMenuButtonSound();
     }
 

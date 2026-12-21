@@ -12,5 +12,7 @@ public class GameInit : MonoBehaviour
         SoundManager.Init();
 #endif
         Application.targetFrameRate = 60;
+        UserData.LoadProgress();
+        MixerSettings.ApplySavedBroAudioVolumes();
     }
 }

@@ -5,13 +5,14 @@ using UnityEngine;
 public class NewAchievementsTracker : MonoBehaviour 
 {
     public List<AchievementDefinition> newInThisRun;
+    [SerializeField] private bool editorMockAchievements;
 
     private void OnEnable()
     {
         newInThisRun = new List<AchievementDefinition>();
         
 #if UNITY_EDITOR
-        if (AchievementManager.This != null && AchievementManager.This.definitions != null)
+        if (editorMockAchievements && AchievementManager.This != null && AchievementManager.This.definitions != null)
         {
             var defs = AchievementManager.This.definitions;
             if (defs.Length > 0 && defs[0] != null) newInThisRun.Add(defs[0]);

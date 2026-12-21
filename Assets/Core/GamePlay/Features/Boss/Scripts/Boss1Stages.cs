@@ -12,12 +12,9 @@ public class Boss1Stages : BossStages
         shooting = GetComponent<Shooting>();
     }
 
-    private void OnDestroy()
+    protected override void OnBossDead()
     {
-        if (CanFireDeathBurst(ringOfFire))
-        {
-            ringOfFire.Shoot();
-        }
+        FireDeathBurst(ringOfFire);
     }
 
     protected override void EnterStage(int index)

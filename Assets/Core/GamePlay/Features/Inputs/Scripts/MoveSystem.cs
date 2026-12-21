@@ -114,19 +114,30 @@ public class DirectMoveState : MoveState
 
     public override void OnFixedLogic()
     {
-        Vector2 delta = targetPosition - (Vector2)player.position;
+        float dt = Time.fixedDeltaTime;
+        Vector2 currentPos = playerRB != null ? playerRB.position : (Vector2)player.position;
+        Vector2 delta = targetPosition - currentPos;
         float distanceToTarget = delta.magnitude;
 
-        if (distanceToTarget < 0.3f)
+        const float arrivalEpsilon = 0.05f;
+        if (distanceToTarget <= arrivalEpsilon || dt <= 0f)
         {
             Input = Vector2.zero;
-            playerRB.linearVelocity = Vector2.zero;
+            if (playerRB != null) playerRB.linearVelocity = Vector2.zero;
             return;
         }
 
-        Input = delta;
         float magnitude = playerMovement.speedCurve.Evaluate(distanceToTarget);
-        playerRB.linearVelocity = delta.normalized * (playerMovement.FinalSpeed * magnitude);
+        float desiredSpeed = Mathf.Max(0f, playerMovement.FinalSpeed * magnitude);
+        // Cap velocity so a single physics step can never overshoot targetPosition at high speed.
+        float maxSpeedWithoutOvershoot = distanceToTarget / dt;
+        float finalSpeed = Mathf.Min(desiredSpeed, maxSpeedWithoutOvershoot);
+
+        Input = delta;
+        if (playerRB != null)
+        {
+            playerRB.linearVelocity = (delta / distanceToTarget) * finalSpeed;
+        }
     }
 
 

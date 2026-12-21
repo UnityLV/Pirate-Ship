@@ -13,8 +13,8 @@ public class Poolable : MonoBehaviour
 
     private void OnDisable()
     {
-        // Only return to pool when this object itself was deactivated (not an ancestor).
-        if (!gameObject.activeSelf && !IsInPool)
+        // Only return to pool when this object itself was deactivated during active gameplay.
+        if (!gameObject.activeSelf && !IsInPool && this.IsAliveInGameplay())
         {
             returnMe?.Invoke(this);
         }

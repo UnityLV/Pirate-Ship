@@ -13,12 +13,9 @@ public class Boss3Stages : BossStages
     public Shooting ringOfFire;
     public override float[] healthLeftPercentStages { get; } = new[] { 0.66f, 0.33f };
 
-    private void OnDestroy()
+    protected override void OnBossDead()
     {
-        if (CanFireDeathBurst(ringOfFire))
-        {
-            ringOfFire.Shoot();
-        }
+        FireDeathBurst(ringOfFire);
     }
 
 

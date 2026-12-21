@@ -9,6 +9,7 @@ public class SoundBase : MonoBehaviour
 
     public void Play()
     {
+        if (!_sound.IsValid()) return;
         if (asBGM)
         {
             BroAudio.Play(_sound, overrideGroup).AsBGM();
@@ -21,6 +22,7 @@ public class SoundBase : MonoBehaviour
 
     public void Play(Vector2 position)
     {
+        if (!_sound.IsValid()) return;
         if (asBGM)
         {
             BroAudio.Play(_sound, overrideGroup).AsBGM();
@@ -33,13 +35,16 @@ public class SoundBase : MonoBehaviour
 
     public void PlayOnScreenPosition(Vector2 position)
     {
+        if (!_sound.IsValid()) return;
         if (asBGM)
         {
             BroAudio.Play(_sound, overrideGroup).AsBGM();
         }
         else
         {
-            BroAudio.Play(_sound, Camera.main.ScreenToWorldPoint(position), overrideGroup);
+            Camera cam = Camera.main;
+            Vector3 worldPos = cam != null ? cam.ScreenToWorldPoint(position) : transform.position;
+            BroAudio.Play(_sound, worldPos, overrideGroup);
         }
     }
 }

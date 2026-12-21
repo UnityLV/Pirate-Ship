@@ -29,7 +29,10 @@ public class PlayerHealth : Health
 
         if (value)
         {
-            BroAudio.Play(playerDamage);
+            if (playerDamage.IsValid())
+            {
+                BroAudio.Play(playerDamage);
+            }
             Event.PlayerDamageTaken?.Invoke(damage);
             if (Alive)
             {

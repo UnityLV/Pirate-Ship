@@ -1,14 +1,17 @@
 ﻿using System;
+using UnityEngine.SceneManagement;
 
 public static class Event
 {
     public static Action EnterGame;
     public static Action EverySecond;
+    public static Action<Scene> BeforeSceneUnload;
     
     public static Action BossArriving;
     public static Action BossStageChanges;
     public static Action<int> BossBattleStarted; // boss index
     public static Action<int> BossKilled; // boss index
+    public static Action<int> LoopCompleted; // completed loop number (1-based)
     
     public static Action<int> PlayerDamageTaken; // amount
     public static Action EnemyKilled;

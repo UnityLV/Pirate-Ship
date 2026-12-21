@@ -1,4 +1,5 @@
 ﻿using System;
+using DG.Tweening;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,10 +18,18 @@ public class Health : MonoBehaviour
     public bool Full => currentHealth >= maxHealth;
     public event Action<int> HealthChanged;//int = delta
     public UnityEvent onTakeDamage;
+    private Tween sliderTween;
+
     private void OnEnable()
     {
         currentHealth = maxHealth;
-        Notify(maxHealth);
+        Notify(maxHealth, instant: true);
+    }
+
+    private void OnDisable()
+    {
+        sliderTween?.Kill();
+        sliderTween = null;
     }
 
     public void Heal(int heal)
@@ -32,7 +41,7 @@ public class Health : MonoBehaviour
 
         int actualHeal = Mathf.Min(heal, maxHealth - currentHealth);
         currentHealth += actualHeal;
-        Notify(actualHeal);
+        Notify(actualHeal, instant: false);
     }
 
     [Button]
@@ -44,7 +53,7 @@ public class Health : MonoBehaviour
         }
 
         currentHealth = Mathf.Max(0, currentHealth - damage);
-        Notify(-damage);
+        Notify(-damage, instant: false);
 
         if (currentHealth <= 0)
         {
@@ -54,7 +63,7 @@ public class Health : MonoBehaviour
         return true;
     }
 
-    private void Notify(int delta)
+    private void Notify(int delta, bool instant)
     {
         HealthChanged?.Invoke(delta);
         if (delta < 0)
@@ -63,13 +72,23 @@ public class Health : MonoBehaviour
         }
         if (ReferenceEquals(healthSlider, null) == false)
         {
+            sliderTween?.Kill();
             healthSlider.maxValue = maxHealth;
-            healthSlider.value = currentHealth;
+            if (instant)
+            {
+                healthSlider.value = currentHealth;
+            }
+            else
+            {
+                sliderTween = healthSlider.DOValue(currentHealth, 0.2f)
+                    .SetEase(Ease.OutCubic)
+                    .SetLink(gameObject);
+            }
         }
 
         if (ReferenceEquals(simpleHealthSlizer, null) == false)
         {
-            simpleHealthSlizer.SetHealth(healthNormalize);
+            simpleHealthSlizer.SetHealth(healthNormalize, instant);
         }
     }
 

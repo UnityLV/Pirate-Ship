@@ -2,6 +2,7 @@ using System;
 using Ami.BroAudio;
 using Ami.BroAudio.Runtime;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static Event;
 
 public class SoundFromEvents : MonoBehaviour
@@ -18,18 +19,30 @@ public class SoundFromEvents : MonoBehaviour
     public SoundID menu;
     public SoundID gameplayBackground;
 
+    private bool isBossMusicActive;
+    private bool isPlayerDead;
+    private bool isMenuOpen;
 
     private void OnEnable()
     {
-        BroAudio.LoadAllAssetsAsync(bossArrive);
+        isBossMusicActive = false;
+        isPlayerDead = false;
+        isMenuOpen = false;
 
-        var bgm = gameplayBackground.Play().AsBGM();
-        bgm.SetTransition(Transition.CrossFade, 0.2f);
+        if (bossArrive.IsValid())
+        {
+            BroAudio.LoadAllAssetsAsync(bossArrive);
+        }
+
+        PlayBackgroundMusic(0.2f);
+
+        BeforeSceneUnload += OnBeforeSceneUnload;
 
         BossArriving += OnBossArriving;
         BossBattleStarted += OnBossBattleStarted;
         BossKilled += OnBossKilled;
         BossStageChanges += OnBossStageChanges;
+        PlayerDead += OnPlayerDead;
 
         ItemBought += OnItemBought;
         ItemSold += OnTimeSold;
@@ -38,66 +51,130 @@ public class SoundFromEvents : MonoBehaviour
         EnteringMenu += OnEnterMenu;
     }
 
+    private void OnBeforeSceneUnload(Scene scene)
+    {
+        if (scene != gameObject.scene) return;
+        StopSceneAudio();
+        if (gameplayBackground.IsValid()) BroAudio.Stop(gameplayBackground, 0.3f);
+    }
+
     private void OnDisable()
     {
+        BeforeSceneUnload -= OnBeforeSceneUnload;
+
         BossArriving -= OnBossArriving;
         BossBattleStarted -= OnBossBattleStarted;
         BossKilled -= OnBossKilled;
         BossStageChanges -= OnBossStageChanges;
+        PlayerDead -= OnPlayerDead;
 
         ItemBought -= OnItemBought;
         ItemSold -= OnTimeSold;
 
         ExitingMenu -= OnExitMenu;
         EnteringMenu -= OnEnterMenu;
+
+        if (!this.IsAliveInGameplay()) return;
+        StopSceneAudio();
+    }
+
+    private void StopSceneAudio()
+    {
+        if (menu.IsValid()) BroAudio.Stop(menu);
+        if (bossArrive.IsValid()) BroAudio.Stop(bossArrive);
+        if (bossBattleStarted.IsValid()) BroAudio.Stop(bossBattleStarted);
+    }
+
+    private void PlayBackgroundMusic(float crossFade)
+    {
+        if (!gameplayBackground.IsValid() || isPlayerDead) return;
+        var bgm = gameplayBackground.Play().AsBGM();
+        bgm.SetTransition(Transition.CrossFade, crossFade);
+    }
+
+    private void OnPlayerDead()
+    {
+        isPlayerDead = true;
+        isBossMusicActive = false;
+        if (bossArrive.IsValid()) BroAudio.Stop(bossArrive, 0.5f);
+        if (bossBattleStarted.IsValid()) BroAudio.Stop(bossBattleStarted);
+        if (gameplayBackground.IsValid()) BroAudio.Stop(gameplayBackground, 0.5f);
+        if (menu.IsValid()) BroAudio.Stop(menu, 0.3f);
     }
 
     private void OnExitMenu()
     {
-        BroAudio.Stop(menu);
-        MusicPlayer.CurrentBGMPlayer?.UnPause(0.2f);
+        isMenuOpen = false;
+        if (menu.IsValid()) BroAudio.Stop(menu);
+        if (!isPlayerDead)
+        {
+            MusicPlayer.CurrentBGMPlayer?.UnPause(0.2f);
+        }
     }
 
     private void OnEnterMenu()
     {
-        BroAudio.Play(menu);
+        isMenuOpen = true;
         MusicPlayer.CurrentBGMPlayer?.Pause(0.2f);
+        if (menu.IsValid() && !isPlayerDead)
+        {
+            BroAudio.Play(menu);
+        }
     }
 
     private void OnTimeSold()
     {
-        itemSold.Play();
+        if (itemSold.IsValid()) itemSold.Play();
     }
 
     private void OnItemBought(int obj)
     {
-        itemBought.Play();
+        if (itemBought.IsValid()) itemBought.Play();
     }
 
     private void OnBossStageChanges()
     {
-        bossStateChanges.Play();
+        if (bossStateChanges.IsValid()) bossStateChanges.Play();
     }
 
     private void OnBossKilled(int obj)
     {
-        BroAudio.Stop(bossArrive);
-        bossKilled.Play();
-        bossKilled.OnStopPlaying(() =>
+        isBossMusicActive = false;
+        if (bossArrive.IsValid()) BroAudio.Stop(bossArrive, 0.4f);
+        if (bossBattleStarted.IsValid()) BroAudio.Stop(bossBattleStarted);
+
+        if (bossKilled.IsValid())
         {
-            if (this == null || !isActiveAndEnabled) return;
-            var bgm = gameplayBackground.Play().AsBGM();
-            bgm.SetTransition(Transition.CrossFade, 0.2f);
-        }, destroyCancellationToken);
+            bossKilled.Play();
+            bossKilled.OnStopPlaying(() =>
+            {
+                if (this == null || !isActiveAndEnabled || isPlayerDead || isBossMusicActive) return;
+                PlayBackgroundMusic(0.3f);
+                if (isMenuOpen)
+                {
+                    MusicPlayer.CurrentBGMPlayer?.Pause(0.1f);
+                }
+            }, destroyCancellationToken);
+        }
+        else if (!isPlayerDead)
+        {
+            PlayBackgroundMusic(0.3f);
+        }
     }
 
     private void OnBossBattleStarted(int bossIndex)
     {
-        bossBattleStarted.Play();
+        if (bossBattleStarted.IsValid()) bossBattleStarted.Play();
     }
 
     private void OnBossArriving()
     {
-        bossArrive.Play();
+        if (isPlayerDead) return;
+        isBossMusicActive = true;
+        if (bossArrive.IsValid())
+        {
+            var bossBgm = bossArrive.Play().AsBGM();
+            bossBgm.SetTransition(Transition.CrossFade, 0.4f);
+        }
     }
 }
