@@ -43,11 +43,42 @@ public class Shooting : MonoBehaviour
     public static float Value;
     private VisibleCheck visibleCheck;
     private float fireCooldown = 1;
+    private bool useInstancedBullets;
+    private float instancedHitRadius = 0.33f;
+    private int instancedDamage = 1;
 
     private void Awake()
     {
         visibleCheck = GetComponentInChildren<VisibleCheck>();
         fireCooldown = startWithDelay ? 1 : 0;
+        CacheBulletMode();
+    }
+
+    private void CacheBulletMode()
+    {
+        useInstancedBullets = false;
+        if (bulletPrefab == null) return;
+        // Any standard EnemyBall prefab without Animator/Health runs through the zero-Rigidbody instanced system
+        if (bulletPrefab.TryGetComponent(out EnemyBall _) &&
+            !bulletPrefab.TryGetComponent(out Health _) &&
+            bulletPrefab.GetComponent<Animator>() == null)
+        {
+            useInstancedBullets = true;
+            float s = Mathf.Max(Mathf.Abs(bulletPrefab.transform.localScale.x), Mathf.Abs(bulletPrefab.transform.localScale.y));
+            if (bulletPrefab.TryGetComponent(out CircleCollider2D col))
+            {
+                instancedHitRadius = Mathf.Max(0.1f, col.radius * s);
+            }
+            if (bulletPrefab.TryGetComponent(out GiveDamageOnTrigger dmg))
+            {
+                instancedDamage = dmg.damageAmount;
+            }
+            EnemyBullets.ConfigureShared(instancedHitRadius, instancedDamage);
+            if (bulletPrefab.TryGetComponent(out SpriteRenderer sr) && sr.sprite != null)
+            {
+                EnemyBulletSystem.ConfigureFromPrefab(sr.sprite, sr.color, s);
+            }
+        }
     }
 
     private void OnEnable()
@@ -74,7 +105,13 @@ public class Shooting : MonoBehaviour
             return;
         }
 
-        fireCooldown -= Time.deltaTime * FireRate;
+        float dt = Time.deltaTime;
+        if (rotationSpeed != 0)
+        {
+            shootsOffcetAngle += rotationSpeed * dt;
+        }
+
+        fireCooldown -= dt * FireRate;
 
         if (fireCooldown / FireRate < secondsBeforeAttackAnimationTrigger && animationTriggered == false)
         {
@@ -90,19 +127,21 @@ public class Shooting : MonoBehaviour
                 return;
             }
 
-            Shoot();
+            float ageOffsetSec = (useInstancedBullets && rotationSpeed != 0f) ? (fireCooldown / FireRate) : 0f;
+            float angleOverride = shootsOffcetAngle + rotationSpeed * ageOffsetSec;
+            ShootInternal(angleOverride, ageOffsetSec);
             fireCooldown = Random.Range(0.9f, 1.1f);
             animationTriggered = false;
-        }
-
-        if (rotationSpeed != 0)
-        {
-            shootsOffcetAngle += rotationSpeed * Time.deltaTime;
         }
     }
 
     [Button]
     public void Shoot()
+    {
+        ShootInternal(shootsOffcetAngle, 0f);
+    }
+
+    private void ShootInternal(float effectiveOffsetAngle, float spawnTimeOffset)
     {
         if (player == null || bulletPrefab == null)
         {
@@ -119,24 +158,33 @@ public class Shooting : MonoBehaviour
         Vector2 toPlayerDirectionN = toPlayerDirection.normalized;
 
 
+        if (useInstancedBullets)
+        {
+            EnemyBulletSystem.BeginBatch();
+        }
+
         switch (type)
         {
             // symmetric fan around aim direction: center, then +step, -step, ...
             case ShootingType.Round:
             {
-                ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle);
-                float nextAngle = shootsSeparateAngle;
+                float baseRad = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x) + effectiveOffsetAngle * Mathf.Deg2Rad;
+                ShootNormalized(enemyPosition, new Vector2(Mathf.Cos(baseRad), Mathf.Sin(baseRad)), spawnTimeOffset);
+                float stepRad = shootsSeparateAngle * Mathf.Deg2Rad;
+                float nextRad = stepRad;
 
                 for (int i = 0; i < shoots; i++)
                 {
                     if (i % 2 == 0)
                     {
-                        ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle + nextAngle);
+                        float a = baseRad + nextRad;
+                        ShootNormalized(enemyPosition, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), spawnTimeOffset);
                     }
                     else
                     {
-                        ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle - nextAngle);
-                        nextAngle += shootsSeparateAngle;
+                        float a = baseRad - nextRad;
+                        ShootNormalized(enemyPosition, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), spawnTimeOffset);
+                        nextRad += stepRad;
                     }
                 }
             }
@@ -144,32 +192,32 @@ public class Shooting : MonoBehaviour
             // parallel rows laid perpendicular to each shot direction
             case ShootingType.Wall:
             {
-                float angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
-                angle += (shootsOffcetAngle - shootsSeparateAngle * (shoots - 1) * 0.5f) * Mathf.Deg2Rad;
-
-                toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
+                float stepRad = shootsSeparateAngle * Mathf.Deg2Rad;
+                float angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x)
+                              + (effectiveOffsetAngle - shootsSeparateAngle * (shoots - 1) * 0.5f) * Mathf.Deg2Rad;
+                float cosStep = Mathf.Cos(stepRad);
+                float sinStep = Mathf.Sin(stepRad);
+                Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
                 for (int j = 0; j < shoots; j++)
                 {
-                    ShootWithAngle(transform.position, toPlayerDirectionN, 0);
+                    ShootNormalized(enemyPosition, dir, spawnTimeOffset);
                     float wallBallDistance = bulletsSeparate;
-                    Vector3 offcet = Vector3.Cross(Vector3.forward, toPlayerDirectionN);
+                    Vector2 perp = new Vector2(-dir.y, dir.x);
                     for (int i = 0; i < ballsInOneShoot - 1; i++)
                     {
                         if (i % 2 == 0)
                         {
-                            ShootWithAngle(transform.position + (offcet * wallBallDistance), toPlayerDirectionN, 0);
+                            ShootNormalized(enemyPosition + perp * wallBallDistance, dir, spawnTimeOffset);
                         }
                         else
                         {
-                            ShootWithAngle(transform.position - (offcet * wallBallDistance), toPlayerDirectionN, 0);
+                            ShootNormalized(enemyPosition - perp * wallBallDistance, dir, spawnTimeOffset);
                             wallBallDistance += bulletsSeparate;
                         }
                     }
 
-                    angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
-                    angle += shootsSeparateAngle * Mathf.Deg2Rad;
-                    toPlayerDirectionN = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized;
+                    dir = new Vector2(dir.x * cosStep - dir.y * sinStep, dir.x * sinStep + dir.y * cosStep);
                 }
             }
                 break;
@@ -181,22 +229,26 @@ public class Shooting : MonoBehaviour
                     break;
                 }
 
-                float baseAngle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x) + shootsOffcetAngle * Mathf.Deg2Rad;
+                float baseAngle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x) + effectiveOffsetAngle * Mathf.Deg2Rad;
+                float shootStepRad = shootsSeparateAngle * Mathf.Deg2Rad;
                 float angleStep = (2f * Mathf.PI) / ballsInOneShoot;
+                float cosRingStep = Mathf.Cos(angleStep);
+                float sinRingStep = Mathf.Sin(angleStep);
 
                 for (int i = 0; i < shoots; i++)
                 {
-                    float angle = baseAngle + i * shootsSeparateAngle * Mathf.Deg2Rad;
+                    float angle = baseAngle + i * shootStepRad;
                     Vector2 shotDir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-
-                    Vector3 centerOfRing = transform.position + (Vector3)(shotDir * ringRadius);
-                    float startAngle = Mathf.Atan2(-shotDir.y, -shotDir.x);
+                    Vector2 centerOfRing = enemyPosition + shotDir * ringRadius;
+                    // Start opposite shotDir (matches original atan2(-shotDir.y, -shotDir.x))
+                    Vector2 radial = new Vector2(-shotDir.x * ringRadius, -shotDir.y * ringRadius);
 
                     for (int j = 0; j < ballsInOneShoot; j++)
                     {
-                        float thisAngle = angleStep * j + startAngle;
-                        Vector3 spawnPos = centerOfRing + new Vector3(Mathf.Cos(thisAngle), Mathf.Sin(thisAngle)) * ringRadius;
-                        ShootWithAngle(spawnPos, shotDir, 0);
+                        ShootNormalized(centerOfRing + radial, shotDir, spawnTimeOffset);
+                        radial = new Vector2(
+                            radial.x * cosRingStep - radial.y * sinRingStep,
+                            radial.x * sinRingStep + radial.y * cosRingStep);
                     }
                 }
             }
@@ -209,23 +261,17 @@ public class Shooting : MonoBehaviour
         onShoot.Invoke();
     }
 
-    private void ShootWithAngle(Vector3 from, Vector3 direction, float angle)
+    private void ShootNormalized(Vector2 from, Vector2 dirN, float spawnTimeOffset)
     {
-        // Преобразуем направление в угол в градусах
-        float mainAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        Vector2 spawnPos = new Vector2(from.x + dirN.x * spawnOffset, from.y + dirN.y * spawnOffset);
 
-        float newAngle = mainAngle + angle;
+        if (useInstancedBullets)
+        {
+            EnemyBulletSystem.AddToBatch(spawnPos.x, spawnPos.y, dirN.x * BulletSpeed, dirN.y * BulletSpeed, instancedDamage, spawnTimeOffset);
+            return;
+        }
 
-        Vector2 newDirection = new Vector2(Mathf.Cos(newAngle * Mathf.Deg2Rad), Mathf.Sin(newAngle * Mathf.Deg2Rad));
-
-        Shoot(from, newDirection);
-    }
-
-    private void Shoot(Vector3 from, Vector2 direction)
-    {
-        Poolable bullet =
-            bulletPrefab.InstantiateFromPool((Vector2)(from + (Vector3)(direction.normalized * spawnOffset)));
-
-        bullet.GetComponentCached<EnemyBall>().rb.linearVelocity = direction.normalized * BulletSpeed;
+        Poolable bullet = bulletPrefab.InstantiateFromPool(spawnPos);
+        bullet.GetComponentCached<EnemyBall>().rb.linearVelocity = dirN * BulletSpeed;
     }
 }

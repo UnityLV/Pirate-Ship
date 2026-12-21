@@ -1861,6 +1861,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 288493236}
   m_CullTransparentMesh: 1
+--- !u!1 &301589443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 301589445}
+  - component: {fileID: 301589444}
+  m_Layer: 0
+  m_Name: EnemyBulletSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &301589444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301589443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 338f27d7644477f40b852b785292ec27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletSystem
+  bulletSprite: {fileID: 21300000, guid: 68b8483d2b113314cb3dbc11f2f0b389, type: 3}
+  bulletColor: {r: 1, g: 1, b: 1, a: 1}
+  visualScale: 0.85
+  matchSpriteWorldSize: 1
+  useTightOctagon: 1
+  renderZ: -0.1
+  maxBulletLifetime: 16
+  sharedHitRadius: 0.33
+  sharedDamage: 1
+--- !u!4 &301589445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301589443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &310238633
 GameObject:
   m_ObjectHideFlags: 0
@@ -3270,7 +3323,7 @@ MonoBehaviour:
   onTakeDamage:
     m_PersistentCalls:
       m_Calls: []
-  playerDamage:
+  playerDamageSound:
     ID: 1073741825
     _sourceAsset: {fileID: 11400000, guid: a5d26c48067c1e94a855e35f4de6e0a7, type: 2}
     <DebugObject>k__BackingField: {fileID: 496410190}
@@ -8172,7 +8225,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305114378}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24366182e38078649aaac02f4e19f3ff, type: 3}
   m_Name: 
@@ -8204,7 +8257,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305114378}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24366182e38078649aaac02f4e19f3ff, type: 3}
   m_Name: 
@@ -8261,7 +8314,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305114378}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24366182e38078649aaac02f4e19f3ff, type: 3}
   m_Name: 
@@ -11090,7 +11143,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1712428572}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8aa925784879437a9d0447e3eb9bcba5, type: 3}
   m_Name: 
@@ -14716,3 +14769,4 @@ SceneRoots:
   - {fileID: 1416841757}
   - {fileID: 453509920}
   - {fileID: 552414192}
+  - {fileID: 301589445}

@@ -36,7 +36,12 @@ public class CoinMagnet : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (collider == null || collider.radius <= 0f) return;
+        if (collider == null || collider.radius <= 0f || attractedCoins.Count == 0) return;
+
+        Vector2 magnetPos = transform.position;
+        float radius = collider.radius;
+        float invRadius = 1f / radius;
+        float dt = Time.fixedDeltaTime;
 
         for (int i = attractedCoins.Count - 1; i >= 0; i--)
         {
@@ -50,39 +55,31 @@ public class CoinMagnet : MonoBehaviour
                 continue;
             }
 
-            Vector3 pos = coin.transform.position - transform.position;
-            Vector2 direction = transform.position - coin.transform.position;
-            float magnitude = direction.magnitude;
-            float distanceScale = forceCurve.Evaluate(1f - Mathf.Clamp01(magnitude / collider.radius));
-            Vector2 stickForce = Vector3.zero;
+            Vector2 coinPos = coin.transform.position;
+            Vector2 pos = coinPos - magnetPos;
+            Vector2 direction = -pos;
+            float sqrMag = direction.sqrMagnitude;
+            float magnitude = sqrMag > 0.000001f ? Mathf.Sqrt(sqrMag) : 0.001f;
+            Vector2 dirNorm = sqrMag > 0.000001f ? direction / magnitude : Vector2.zero;
+            float normDist = Mathf.Clamp01(magnitude * invRadius);
+            float distanceScale = forceCurve.Evaluate(1f - normDist);
+            Vector2 stickForce = Vector2.zero;
             if (edgeStick)
             {
-                float stickPoser = 0.05f;
-                float step = force * stickPoser *
-                             (1 - Mathf.Clamp01(magnitude / collider.radius)); // сила сдвига для одного шага
-                //Debug.DrawRay(coin.transform.position, Vector3.one * (1 - Mathf.Clamp01(magnitude / collider.radius)) , Color.red);
-
-                float angleOffcet = -22.5f;
-                float angle = (((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360) + angleOffcet) % 360;
+                const float stickPoser = 0.05f;
+                float step = force * stickPoser * (1f - normDist);
+                const float angleOffcet = -22.5f;
+                float angle = (((Mathf.Atan2(pos.y, pos.x) * Mathf.Rad2Deg) + 360f) + angleOffcet) % 360f;
                 float stickAngle = ClosestAngle(angle);
-
-
-                // float noizeSize = magnitude / 100;
-                // float noizeScale = 0.3f;
-                // Vector3 stickForce = new Vector3(Mathf.PerlinNoise1D(noizeSize)- 0.5f, Mathf.PerlinNoise1D(noizeSize + 1000) - 0.5f,0);
-                // stickForce *= noizeScale;
 
                 switch (stickAngle)
                 {
                     case 0: stickForce.y -= step; break;
                     case 45: stickForce.x -= step; break;
-
                     case 90: stickForce.x += step; break;
                     case 135: stickForce.y -= step; break;
-
                     case 180: stickForce.y += step; break;
                     case 225: stickForce.x += step; break;
-
                     case 270: stickForce.x -= step; break;
                     case 315: stickForce.y += step; break;
                 }
@@ -90,22 +87,16 @@ public class CoinMagnet : MonoBehaviour
                 stickForce = AntiJittering(stickAngle, angle, stickForce);
             }
 
-            //Debug.DrawRay(coin.transform.position, stickForce * 10, Color.red);
-            Vector2 newMagnetData = Vector3.Lerp(coin.magnetLinesStickForce, (Vector3)stickForce, 0.05f);
+            Vector2 newMagnetData = Vector2.Lerp(coin.magnetLinesStickForce, stickForce, 0.05f);
             coin.magnetLinesStickForce = newMagnetData;
             if (coin.rb.bodyType == RigidbodyType2D.Kinematic)
             {
-                coin.rb.MovePosition(coin.rb.position +
-                                     (direction.normalized * force * Time.fixedDeltaTime * distanceScale) +
-                                     newMagnetData);
+                coin.rb.MovePosition(coin.rb.position + (dirNorm * (force * dt * distanceScale)) + newMagnetData);
             }
             else
             {
-                coin.rb.AddForce(
-                    ((direction.normalized * force * Time.fixedDeltaTime * (distanceScale * 2f)) + newMagnetData) * 10f,
-                    ForceMode2D.Force);
+                coin.rb.AddForce(((dirNorm * (force * dt * (distanceScale * 2f))) + newMagnetData) * 10f, ForceMode2D.Force);
             }
-            //Debug.Log(Mathf.DeltaAngle(stickAngle, angle) + $"Angle {angle} StickAngle {stickAngle}");
         }
     }
 

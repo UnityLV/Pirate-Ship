@@ -11,7 +11,10 @@ public class PlayerShootingSystem : MonoBehaviour
     public float ExtraFireRate = 0;
 
     private float fireCooldown;
-    private List<PlayerBallsSpawner> activeSpawners = new();
+    private readonly List<PlayerBallsSpawner> activeSpawners = new();
+    private readonly List<ModuleGunView> gunModuleBuffer = new();
+    private Boss cachedBoss;
+    private Health cachedBossHealth;
 
     public readonly Vector2 defaultFirePositon = new Vector2(0, 0.7f);
 
@@ -36,7 +39,10 @@ public class PlayerShootingSystem : MonoBehaviour
 
             Vector2 predictedTargetPosition = (Vector2)player.position + shootDisplacement;
 
-            var gunModule = player.GetComponentsInChildren<ModuleGunView>().Random();
+            player.GetComponentsInChildren(false, gunModuleBuffer);
+            ModuleGunView gunModule = gunModuleBuffer.Count > 0
+                ? gunModuleBuffer[Random.Range(0, gunModuleBuffer.Count)]
+                : null;
             if (gunModule != null)
             {
                 transform.position = gunModule.transform.position + new Vector3(0, 0.9f);
@@ -79,14 +85,55 @@ public class PlayerShootingSystem : MonoBehaviour
         Vector2 nearestEnemyPosition = (Vector2)playerPosition;
         Transform nearest = null;
 
-        foreach (Transform target in GetTargets())
+        // Zero-GC target selection: visible Boss first, otherwise nearest visible alive Enemy or GoldChest
+        if (Boss.Current != null && Boss.Current.IsVisible)
         {
-            float distance = (playerPosition - target.transform.position).sqrMagnitude;
-            if (distance < nearestDistance)
+            if (cachedBoss != Boss.Current)
             {
-                nearestDistance = distance;
-                nearestEnemyPosition = target.transform.position;
-                nearest = target;
+                cachedBoss = Boss.Current;
+                cachedBossHealth = cachedBoss.GetComponent<Health>();
+            }
+            if (cachedBossHealth != null && cachedBossHealth.enabled)
+            {
+                nearest = cachedBoss.transform;
+                nearestEnemyPosition = nearest.position;
+                nearestDistance = 0f;
+            }
+        }
+        else if (cachedBoss != null)
+        {
+            cachedBoss = null;
+            cachedBossHealth = null;
+        }
+
+        if (nearest == null)
+        {
+            foreach (var e in enemyCollection)
+            {
+                if (e == null || !e.isVisible || !e.IsAlive) continue;
+                Vector3 ep = e.transform.position;
+                float dx = playerPosition.x - ep.x;
+                float dy = playerPosition.y - ep.y;
+                float distSq = dx * dx + dy * dy;
+                if (distSq < nearestDistance)
+                {
+                    nearestDistance = distSq;
+                    nearestEnemyPosition = ep;
+                    nearest = e.transform;
+                }
+            }
+
+            if (GoldChest.Current != null && GoldChest.Current.visible)
+            {
+                Vector3 cp = GoldChest.Current.transform.position;
+                float dx = playerPosition.x - cp.x;
+                float dy = playerPosition.y - cp.y;
+                float distSq = dx * dx + dy * dy;
+                if (distSq < nearestDistance)
+                {
+                    nearestEnemyPosition = cp;
+                    nearest = GoldChest.Current.transform;
+                }
             }
         }
 
@@ -105,25 +152,6 @@ public class PlayerShootingSystem : MonoBehaviour
         }
 
         return nearestEnemyPosition - (Vector2)playerPosition;
-    }
-
-    // priority: visible boss first, otherwise enemies and gold chest
-    private static IEnumerable<Transform> GetTargets()
-    {
-        if (Boss.Current != null && Boss.Current.IsVisible)
-        {
-            var bossHealth = Boss.Current.GetComponent<Health>();
-            if (bossHealth != null && bossHealth.enabled)
-            {
-                yield return Boss.Current.transform;
-                yield break;
-            }
-        }
-        foreach (var e in enemyCollection)
-            if (e != null && e.isVisible && e.IsAlive)
-                yield return e.transform;
-        if (GoldChest.Current != null && GoldChest.Current.visible)
-            yield return GoldChest.Current.transform;
     }
 
     // solves quadratic intercept; falls back to distance/speed when no valid root exists

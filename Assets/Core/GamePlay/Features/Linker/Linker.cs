@@ -103,6 +103,11 @@ public class Linker : MonoBehaviour
         if (playerRB == null) playerRB = FindAnyObjectByType<Player>().GetComponent<Rigidbody2D>();
     }
 
+    private void OnDestroy()
+    {
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
+    }
+
     private void OnSceneUnloaded(Scene unloadedScene)
     {
         if (unloadedScene != _scene)

@@ -16,9 +16,7 @@ public class GiveDamageOnTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Health health = collision.GetComponent<Health>();
-
-        if (health != null && health.enabled)
+        if (collision.TryGetComponent(out Health health) && health.enabled)
         {
             health.TakeDamage(damageAmount);
         }

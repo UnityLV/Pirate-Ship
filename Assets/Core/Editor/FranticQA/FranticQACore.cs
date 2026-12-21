@@ -601,8 +601,9 @@ public static class FranticQACore
     public static int ClearAllBullets()
     {
         if (!RequirePlayMode()) return 0;
+        int count = EnemyBullets.ActiveCount;
+        EnemyBullets.Clear();
         var balls = UnityEngine.Object.FindObjectsByType<EnemyBall>(FindObjectsInactive.Exclude);
-        int count = 0;
         foreach (var b in balls)
         {
             if (b != null)

@@ -3,13 +3,14 @@ using System.Threading;
 using Ami.BroAudio;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// player hp with damage sound, events and short hit-stop slow-mo
 /// </summary>
 public class PlayerHealth : Health
 {
-    public SoundID playerDamage;
+    [FormerlySerializedAs("playerDamage")] public SoundID playerDamageSound;
     [SerializeField] private float invulnerabilityDuration = 0.85f;
     [SerializeField] private float blinkInterval = 0.08f;
 
@@ -66,10 +67,7 @@ public class PlayerHealth : Health
 
         if (value)
         {
-            if (playerDamage.IsValid())
-            {
-                BroAudio.Play(playerDamage);
-            }
+            PlaySound();
             Event.PlayerDamageTaken?.Invoke(damage);
             if (Alive)
             {
@@ -85,6 +83,14 @@ public class PlayerHealth : Health
         }
 
         return value;
+    }
+
+    private void PlaySound()
+    {
+        if (playerDamageSound.IsValid())
+        {
+            BroAudio.Play(playerDamageSound);
+        }
     }
 
     private void SetRenderersAlpha(float alpha)
