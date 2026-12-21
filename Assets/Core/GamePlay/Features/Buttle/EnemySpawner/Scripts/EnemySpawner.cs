@@ -42,13 +42,16 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
-        if (enemyCollection.Count >= 10 || AliveInstanceCounter.Count(instanceIdToCap) >= maxAliveAtSameTime)
+        int loop = bossSpawner != null ? Mathf.Max(1, bossSpawner.CurrentLoop) : 1;
+        // Scale global and per-type alive caps on NG+ loops so waves grow denser like Frantic Frigates
+        int maxGlobalAlive = Mathf.Min(30, 10 + (loop - 1) * 5);
+        int effectiveTypeCap = Mathf.Min(maxAliveAtSameTime + 6, maxAliveAtSameTime + (loop - 1));
+        if (enemyCollection.Count >= maxGlobalAlive || AliveInstanceCounter.Count(instanceIdToCap) >= effectiveTypeCap)
         {
             return;
         }
         Vector3 spawnPoint = nextSpawnPoint();
         Poolable instance = enemyPrefab.InstantiateFromPool(spawnPoint);
-        int loop = bossSpawner != null ? bossSpawner.CurrentLoop : 1;
         if (instance != null && instance.TryGetComponent(out Health health))
         {
             float hpMultiplier = loop > 1 ? 1f + 0.2f * (loop - 1) : 1f;

@@ -3,12 +3,23 @@ using UnityEngine;
 
 /// <summary>
 /// Moves a player projectile along a quadratic Bezier arc in Update with zero-Rigidbody2D,
-/// zero-Collider2D, zero-GC OverlapCircleNonAlloc hit detection against the Enemy layer.
+/// zero-Collider2D, zero-GC OverlapCircle hit detection against trigger colliders on the Enemy layer.
 /// </summary>
 public class BallMovement : MonoBehaviour
 {
     private const int EnemyLayerMask = 1 << 7; // Enemy layer (includes Bosses and GoldChest)
     private static readonly Collider2D[] HitBuffer = new Collider2D[8];
+    private static readonly ContactFilter2D EnemyFilter = CreateEnemyFilter();
+
+    private static ContactFilter2D CreateEnemyFilter()
+    {
+        var filter = new ContactFilter2D
+        {
+            useTriggers = true
+        };
+        filter.SetLayerMask(EnemyLayerMask);
+        return filter;
+    }
 
     [SerializeField] private int damageAmount = 10;
     [SerializeField] private bool applyPlayerDamageIncrement = true;
@@ -96,7 +107,7 @@ public class BallMovement : MonoBehaviour
         transform.position = new Vector3(targetPos.x, targetPos.y, transform.position.z);
 
         // Zero-GC circle overlap against Enemy layer (covers regular enemies, bosses, and GoldChest)
-        int hits = Physics2D.OverlapCircleNonAlloc(targetPos, hitRadius, HitBuffer, EnemyLayerMask);
+        int hits = Physics2D.OverlapCircle(targetPos, hitRadius, EnemyFilter, HitBuffer);
         for (int i = 0; i < hits; i++)
         {
             Collider2D col = HitBuffer[i];

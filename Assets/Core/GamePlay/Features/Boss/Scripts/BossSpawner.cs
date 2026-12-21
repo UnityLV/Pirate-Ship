@@ -22,6 +22,16 @@ public class BossSpawner : MonoBehaviour
     public int CurrentLoop { get; private set; } = 1;
     public bool IsFinalBossInLoop => bosses != null && bosses.Length > 0 && LastSpawnedBossId == bosses.Length - 1;
 
+    public void AdvanceToNextLoop()
+    {
+        if (bosses == null || bosses.Length == 0) return;
+        if (nextBossIndex >= bosses.Length)
+        {
+            nextBossIndex = 0;
+            CurrentLoop++;
+        }
+    }
+
     public Boss Spawn()
     {
         if (bosses == null || bosses.Length == 0)
@@ -30,11 +40,7 @@ public class BossSpawner : MonoBehaviour
             return null;
         }
 
-        if (nextBossIndex >= bosses.Length)
-        {
-            nextBossIndex = 0;
-            CurrentLoop++;
-        }
+        AdvanceToNextLoop();
         LastSpawnedBossId = nextBossIndex++;
         SpawnedBossCount++;
         Boss boss = Instantiate(bosses[LastSpawnedBossId], bossSpawnPoint, Quaternion.identity);

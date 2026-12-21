@@ -3204,6 +3204,7 @@ GameObject:
   - component: {fileID: 496410196}
   - component: {fileID: 496410197}
   - component: {fileID: 496410199}
+  - component: {fileID: 496410200}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -3358,6 +3359,22 @@ MonoBehaviour:
     _sourceAsset: {fileID: 11400000, guid: a5d26c48067c1e94a855e35f4de6e0a7, type: 2}
     <DebugObject>k__BackingField: {fileID: 496410190}
   _asBGM: 1
+--- !u!114 &496410200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496410190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faef2c23ada48a1448ddf96bd647e7c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FranticWaterVfx
+  emissionRateBase: 14
+  startSize: 0.58
+  localOffset: {x: 0, y: -0.55, z: 0}
+  isPlayer: 1
 --- !u!1 &503207903
 GameObject:
   m_ObjectHideFlags: 0
@@ -8130,6 +8147,7 @@ MonoBehaviour:
     BossProgressionLevel: 0
     ShipLevel: 1
     coins: 500
+    runCoinsEarned: 0
 --- !u!114 &1305114382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8282,7 +8300,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enable: 1
-  enableSpawners: 0
+  enableSpawners: 1
 --- !u!114 &1305114393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8339,9 +8357,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slider: {fileID: 554954937}
-  killsForBoss: 35
-  minKillsForBoss: 15
-  counter: 0
+  bossArrivalSeconds: 45
+  minArrivalSeconds: 20
+  remainingTime: 0
   elapsed: 0
 --- !u!114 &1305114398
 MonoBehaviour:
@@ -10035,6 +10053,7 @@ MonoBehaviour:
   panelTransform: {fileID: 1467355174}
   titleText: {fileID: 672864928}
   subtitleText: {fileID: 1149742994}
+  okButton: {fileID: 0}
   milestoneSound:
     ID: 0
     _sourceAsset: {fileID: 0}
@@ -10042,6 +10061,8 @@ MonoBehaviour:
   fadeInDuration: 0.25
   holdDuration: 2.4
   fadeOutDuration: 0.35
+  firstLoopTitle: AWESOME ! You did it !
+  firstLoopSubtitle: You'll now face endless wave of enemies, try to get the best score and get all medals !
   loopTitleFormat: LOOP {0} CLEARED!
   loopSubtitle: "Endless waves ahead \u2014 beat your best score!"
   fakeOutTitle: VICTORY... OR IS IT?

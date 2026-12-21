@@ -13,10 +13,17 @@ MonoBehaviour:
   m_Name: MagnetBoos 2
   m_EditorClassIdentifier: 
   Id: 10
+  DisplayName: Corsair Flag
   UnlockLevel: 1
-  Price: 50
+  Price: 240
   Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
   Icon: {fileID: 21300000, guid: d62d48ba1cc444939a4acd655f377b54, type: 3}
   Stats:
-  - Value: 2
-    Type: 4
+  - Value: 1
+    Type: 0
+  - Value: 1
+    Type: 1
+  - Value: 1
+    Type: 2
+  - Value: 1
+    Type: 3

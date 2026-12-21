@@ -77,7 +77,7 @@ public class DeadScreenState : StateBase<string>
         {
             runCommitted = true;
 
-            int runCoins = Mathf.Max(0, userData.coins);
+            int runCoins = Mathf.Max(0, userData.runCoinsEarned);
             int previousCoinsAllTime = UserData.coinsAllTime;
             int previousHighScore = UserData.hightScore;
             int previousStartingGold = UserData.startingGold;

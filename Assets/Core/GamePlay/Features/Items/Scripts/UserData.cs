@@ -15,6 +15,7 @@ public class UserData
     public const int ShipMaxLevel = 5;
 
     public int coins;
+    public int runCoinsEarned;
     public static int hightScore;
     public static int coinsAllTime;
     public static int runsCompleted;

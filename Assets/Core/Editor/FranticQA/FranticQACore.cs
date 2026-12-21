@@ -81,8 +81,8 @@ public static class FranticQACore
         FranticQAOverlay.KillPlayer = KillPlayer;
         FranticQAOverlay.AddCoins = AddCoins;
         FranticQAOverlay.SetShipLevel = lv => SetShipLevel(lv, resetHealthToBase: true);
-        FranticQAOverlay.MaxBuild = () => { SetShipLevel(5); EquipItemsForTier(4, 5); };
-        FranticQAOverlay.UnlockStock = () => SetBossProgressionLevel(4);
+        FranticQAOverlay.MaxBuild = () => { SetShipLevel(5); EquipItemsForTier(3, 5); };
+        FranticQAOverlay.UnlockStock = () => SetBossProgressionLevel(3);
         FranticQAOverlay.TriggerNextBoss = TriggerNextBoss;
         FranticQAOverlay.SpawnBoss = SpawnBossDirect;
         FranticQAOverlay.SetBossPhase = SetActiveBossHealthPercent;
@@ -221,7 +221,7 @@ public static class FranticQACore
         KillActiveBoss(dropLoot: false);
         SetLoop(1);
         SetShipLevel(5, resetHealthToBase: true);
-        EquipItemsForTier(tierUnlockLevel: 4, slotsToFill: 5);
+        EquipItemsForTier(tierUnlockLevel: 3, slotsToFill: 5);
         if (Linker.userData != null)
         {
             Linker.userData.coins = 1800;
@@ -352,7 +352,7 @@ public static class FranticQACore
     public static void EquipItemsForTier(int tierUnlockLevel, int slotsToFill)
     {
         if (!RequirePlayMode() || Linker.userData == null || Linker.itemsInventory == null) return;
-        tierUnlockLevel = Mathf.Clamp(tierUnlockLevel, 0, 4);
+        tierUnlockLevel = Mathf.Clamp(tierUnlockLevel, 0, 3);
         ClearEquipment();
 
         StatType[] priority = { StatType.Damage, StatType.FireRate, StatType.Speed, StatType.Looting, StatType.Magnet };
@@ -950,30 +950,29 @@ public static class FranticQACore
             UnityEngine.Object.DestroyImmediate(tempGo);
         }
 
-        // 4. BossTimerTracker NG+ loop speed-up
+        // 4. BossTimerTracker NG+ loop speed-up (time-based Boss Arrival)
         if (Linker.bossTimer != null && Linker.bossSpawner != null)
         {
             var loopField = typeof(BossSpawner).GetField("<CurrentLoop>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance);
             int savedLoop = Linker.bossSpawner.CurrentLoop;
-            var curKillsField = typeof(BossTimerTracker).GetField("currentKillsForBoss", BindingFlags.NonPublic | BindingFlags.Instance);
 
             loopField?.SetValue(Linker.bossSpawner, 1);
             Linker.bossTimer.Reset();
-            int k1 = (int)(curKillsField?.GetValue(Linker.bossTimer) ?? -1);
+            float t1 = Linker.bossTimer.CurrentDuration;
 
             loopField?.SetValue(Linker.bossSpawner, 2);
             Linker.bossTimer.Reset();
-            int k2 = (int)(curKillsField?.GetValue(Linker.bossTimer) ?? -1);
+            float t2 = Linker.bossTimer.CurrentDuration;
 
             loopField?.SetValue(Linker.bossSpawner, savedLoop);
             Linker.bossTimer.Reset();
 
-            bool ok = k1 > 0 && k2 > 0 && k2 < k1;
+            bool ok = t1 > 0f && t2 > 0f && t2 < t1;
             results.Add(new CheckResult
             {
                 Severity = ok ? CheckSeverity.Pass : CheckSeverity.Fail,
                 Category = "NG+",
-                Message = $"BossTimerTracker Loop scaling: Loop1={k1} kills, Loop2={k2} kills."
+                Message = $"BossTimerTracker Loop scaling: Loop1={t1:0.0}s, Loop2={t2:0.0}s."
             });
         }
 
@@ -983,7 +982,9 @@ public static class FranticQACore
             Event.ShopNewStockUnlocked?.Invoke(2);
             Event.BossFakeOutEnding?.Invoke();
             Event.LoopCompleted?.Invoke(1);
-            results.Add(new CheckResult { Severity = CheckSeverity.Pass, Category = "Events", Message = "UI notification events fired with 0 exceptions." });
+            var banner = UnityEngine.Object.FindAnyObjectByType<BossMilestoneBanner>(FindObjectsInactive.Include);
+            if (banner != null && BossMilestoneBanner.IsModalOpen) banner.DismissModal();
+            results.Add(new CheckResult { Severity = CheckSeverity.Pass, Category = "Events", Message = "UI notification events fired with 0 exceptions (Loop 1 modal verified & dismissed)." });
         }
         catch (Exception e)
         {

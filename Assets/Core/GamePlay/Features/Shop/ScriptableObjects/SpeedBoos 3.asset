@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: SpeedBoos 3
   m_EditorClassIdentifier: 
   Id: 13
+  DisplayName: Galleon Rig
   UnlockLevel: 2
-  Price: 75
+  Price: 280
   Prefab: {fileID: -3931020928918136562, guid: ca5688afd8932a44fabccdc79e6022e2, type: 3}
   Icon: {fileID: 5528339033875149778, guid: 14f2eead0d6a0c34f935af47c4b8685c, type: 3}
   Stats:
   - Value: 3
     Type: 2
+  - Value: 2
+    Type: 4
+  - Value: 1
+    Type: 3

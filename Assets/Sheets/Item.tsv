@@ -1,25 +1,20 @@
-DamageBoost 1	0	0	25	483c1af6cfc868b4c9960a94feb979ab&btn_red_round	1	Damage
-FireSpeedBoost 1	1	0	25	abd9d335ec1de8e489d31fd877cf5d67&btn_purple_round	1	FireRate
-SpeedBoost 1	2	0	25	0a2fa97accfd18b409663a62cf5216c4&btn_blue_round	1	Speed
-LootingBoost 1	3	0	25	0fac8f44973851d4595a8a15be6ad489&btn_yellow_round	1	Looting
-MagnetBoost 1	4	0	25	dc739c85de6dc364a9b1907074902e49&btn_yellow	1	Magnet
-DamageBoost 2	5	1	50	483c1af6cfc868b4c9960a94feb979ab&btn_red_round	2	Damage
-FireSpeedBoost 2	6	1	50	abd9d335ec1de8e489d31fd877cf5d67&btn_purple_round	2	FireRate
-SpeedBoost 2	7	1	50	0a2fa97accfd18b409663a62cf5216c4&btn_blue_round	2	Speed
-LootingBoost 2	8	1	50	0fac8f44973851d4595a8a15be6ad489&btn_yellow_round	2	Looting
-MagnetBoost 2	9	1	50	dc739c85de6dc364a9b1907074902e49&btn_yellow	2	Magnet
-DamageBoost 3	10	2	75	483c1af6cfc868b4c9960a94feb979ab&btn_red_round	3	Damage
-FireSpeedBoost 3	11	2	75	abd9d335ec1de8e489d31fd877cf5d67&btn_purple_round	3	FireRate
-SpeedBoost 3	12	2	75	0a2fa97accfd18b409663a62cf5216c4&btn_blue_round	3	Speed
-LootingBoost 3	13	2	75	0fac8f44973851d4595a8a15be6ad489&btn_yellow_round	3	Looting
-MagnetBoost 3	14	2	75	dc739c85de6dc364a9b1907074902e49&btn_yellow	3	Magnet
-DamageBoost 4	15	3	100	483c1af6cfc868b4c9960a94feb979ab&btn_red_round	4	Damage
-FireSpeedBoost 4	16	3	100	abd9d335ec1de8e489d31fd877cf5d67&btn_purple_round	4	FireRate
-SpeedBoost 4	17	3	100	0a2fa97accfd18b409663a62cf5216c4&btn_blue_round	4	Speed
-LootingBoost 4	18	3	100	0fac8f44973851d4595a8a15be6ad489&btn_yellow_round	4	Looting
-MagnetBoost 4	19	3	100	dc739c85de6dc364a9b1907074902e49&btn_yellow	4	Magnet
-DamageBoost 5	20	4	125	483c1af6cfc868b4c9960a94feb979ab&btn_red_round	5	Damage
-FireSpeedBoost 5	21	4	125	abd9d335ec1de8e489d31fd877cf5d67&btn_purple_round	5	FireRate
-SpeedBoost 5	22	4	125	0a2fa97accfd18b409663a62cf5216c4&btn_blue_round	5	Speed
-LootingBoost 5	23	4	125	0fac8f44973851d4595a8a15be6ad489&btn_yellow_round	5	Looting
-MagnetBoost 5	24	4	125	dc739c85de6dc364a9b1907074902e49&btn_yellow	5	Magnet
+Swivel Cannon	1	0	50	Damage+1
+Lit Bomb	2	0	50	FireRate+1
+Small Sail	3	0	50	Speed+1
+Loot Chest	4	0	50	Looting+1
+Skull Flag	5	0	100	FireRate+1,Speed+1,Looting+1,Magnet+1
+Twin Cannon	6	1	160	Damage+2,FireRate+1
+Twin Fuse	7	1	160	FireRate+2,Damage+1
+Twin Sail	8	1	140	Speed+2,Magnet+1
+Pearl Chest	9	1	150	Looting+2,Magnet+1
+Corsair Flag	10	1	240	Damage+1,FireRate+1,Speed+1,Looting+1
+Triple Cannon	11	2	320	Damage+3,FireRate+1,Speed+1
+Powder Kegs	12	2	320	FireRate+3,Damage+1,Looting+1
+Galleon Rig	13	2	280	Speed+3,Magnet+2,Looting+1
+Cutlass Chest	14	2	300	Looting+3,Magnet+2,Damage+1
+Captain Flag	15	2	420	Damage+2,FireRate+2,Speed+1,Magnet+1
+Quad Broadside	16	3	600	Damage+4,FireRate+2,Looting+1
+Infernal Battery	17	3	600	FireRate+4,Damage+2,Speed+1
+Armada Sails	18	3	520	Speed+4,Magnet+3,FireRate+1
+Royal Hoard	19	3	560	Looting+4,Magnet+3,Damage+1
+Sovereign Flag	20	3	750	Damage+2,FireRate+2,Speed+2,Looting+2

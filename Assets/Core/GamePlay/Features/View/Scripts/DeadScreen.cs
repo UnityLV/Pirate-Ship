@@ -48,7 +48,8 @@ public class DeadScreen : MonoBehaviour
     public AnimationCurve showScore;
     public AnimationCurve retryButtonEase;
 
-    private static int[] levelReachPoints = new[] { 100, 200, 300, 400, 500, 700, 1000, 1450, 999999 };
+    // Tuned so Level 4 (Navigator) caps at 3000 (matching Frantic Frigates reference screenshot)
+    private static int[] levelReachPoints = new[] { 100, 250, 500, 1000, 3000, 6000, 10000, 16000, 999999 };
     private static readonly string[] levelRankTitles = new[]
     {
         "Cabin Boy",

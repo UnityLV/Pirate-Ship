@@ -26,20 +26,25 @@ public class WinBossBattleState : StateBase<string>
             int loop = bossSpawner.CurrentLoop;
             UserData.bestLoop = Math.Max(UserData.bestLoop, loop);
             Event.LoopCompleted?.Invoke(loop);
+            bossSpawner.AdvanceToNextLoop();
+            if (bossTimer != null)
+            {
+                bossTimer.Reset();
+            }
         }
 
         UserData.SaveProgress();
         Event.BossKilled?.Invoke(bossId);
     }
 
-    // Unlock one new shop row per boss killed (matches Frantic Frigates Loop 1: B1->row 2, B2->row 3, B3->row 4; Loop 2 B1->row 5)
+    // Unlock one new shop row per boss killed (matches Frantic Frigates 5x4 shop: Start->row 1, B1->row 2, B2->row 3, B3->row 4)
     private static void UnlockShopStockForBoss(int bossId)
     {
         if (userData == null) return;
         int defeatedCount = bossSpawner != null && bossSpawner.SpawnedBossCount > 0
             ? bossSpawner.SpawnedBossCount
             : bossId + 1;
-        int targetProgression = Mathf.Clamp(defeatedCount, 0, 4);
+        int targetProgression = Mathf.Clamp(defeatedCount, 0, 3);
         int previousLevel = userData.BossProgressionLevel;
         if (targetProgression > previousLevel)
         {

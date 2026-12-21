@@ -31,18 +31,22 @@ public class ItemStatsUi : MonoBehaviour
 
     public void ShowStats(int itemId)
     {
-        title.text = "Stats Bonus";
+        if (title != null) title.text = "- Upgrade bonus -";
 
         var stats = Handles.GetItemStats(itemId);
-        for (int i = 0; i < stats.Length; i++)
+        int count = stats != null ? Mathf.Min(stats.Length, texts.Length) : 0;
+        for (int i = 0; i < count; i++)
         {
             var stat = stats[i];
-            texts[i].text = $"+{stat.Value} {stat.Type}";
+            if (texts[i] != null)
+            {
+                texts[i].text = $"+{stat.Value} {Handles.FormatStatName(stat.Type)}";
+            }
         }
 
-        for (int i = stats.Length; i < texts.Length; i++)
+        for (int i = count; i < texts.Length; i++)
         {
-            texts[i].text = string.Empty;
+            if (texts[i] != null) texts[i].text = string.Empty;
         }
     }
 

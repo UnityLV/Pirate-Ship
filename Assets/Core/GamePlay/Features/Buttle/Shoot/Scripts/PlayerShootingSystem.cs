@@ -66,6 +66,7 @@ public class PlayerShootingSystem : MonoBehaviour
             {
                 s.Spawn(predictedTargetPosition, shootDisplacement.magnitude);
             }
+            FranticWaterVfx.SpawnCannonSmoke(spawnPos, 4);
 
             fireCooldown = 1;
         }

@@ -20,7 +20,7 @@ public class RunCashAchievement : AchievementDefinition
 
     private void OnMoneyUpdated()
     {
-        if (userData != null && userData.coins >= Target)
+        if (userData != null && userData.runCoinsEarned >= Target)
         {
             Unlock();
         }

@@ -96,6 +96,7 @@ public class GameStateMachine : MonoBehaviour
 
     private static bool IsMenuTogglePressed()
     {
+        if (BossMilestoneBanner.IsModalOpen) return false;
         if (menuButton != null && menuButton.IsPressed) return true;
         if (popUp != null && popUp.gameObject.activeInHierarchy) return false;
         var ev = EventSystem.current;

@@ -13,10 +13,17 @@ MonoBehaviour:
   m_Name: MagnetBoos 1
   m_EditorClassIdentifier: 
   Id: 5
+  DisplayName: Skull Flag
   UnlockLevel: 0
-  Price: 25
+  Price: 100
   Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
   Icon: {fileID: 21300000, guid: d62d48ba1cc444939a4acd655f377b54, type: 3}
   Stats:
+  - Value: 1
+    Type: 1
+  - Value: 1
+    Type: 2
+  - Value: 1
+    Type: 3
   - Value: 1
     Type: 4

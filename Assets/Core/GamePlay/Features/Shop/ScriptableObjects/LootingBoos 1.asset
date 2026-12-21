@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: LootingBoos 1
   m_EditorClassIdentifier: 
   Id: 4
+  DisplayName: Loot Chest
   UnlockLevel: 0
-  Price: 25
+  Price: 50
   Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
   Icon: {fileID: 21300000, guid: 9d42439770d9542168f45491e31c9805, type: 3}
   Stats:

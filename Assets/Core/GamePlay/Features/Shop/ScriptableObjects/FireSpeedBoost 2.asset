@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: FireSpeedBoost 2
   m_EditorClassIdentifier: 
   Id: 7
+  DisplayName: Twin Fuse
   UnlockLevel: 1
-  Price: 50
+  Price: 160
   Prefab: {fileID: -3908763614468041715, guid: ccd5e4ff11a957c468b7417f9a925c46, type: 3}
   Icon: {fileID: -7140431634365479606, guid: 583929506fba7ea4096d5de06292f6cc, type: 3}
   Stats:
   - Value: 2
     Type: 1
+  - Value: 1
+    Type: 0

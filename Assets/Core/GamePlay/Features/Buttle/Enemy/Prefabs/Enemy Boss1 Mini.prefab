@@ -26,6 +26,7 @@ GameObject:
   - component: {fileID: -5130982541105503944}
   - component: {fileID: -1895023573670770951}
   - component: {fileID: -1162795425840472141}
+  - component: {fileID: 6492245225866666441}
   m_Layer: 7
   m_Name: Enemy Boss1 Mini
   m_TagString: Untagged
@@ -396,6 +397,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AliveInstanceCounter
   Id: 2
+--- !u!114 &6492245225866666441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706013456960423811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faef2c23ada48a1448ddf96bd647e7c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FranticWaterVfx
+  emissionRateBase: 14
+  startSize: 0.78
+  localOffset: {x: 0, y: -0.5, z: 0}
+  isPlayer: 0
 --- !u!1 &5286720237894317115
 GameObject:
   m_ObjectHideFlags: 0

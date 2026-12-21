@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: SpeedBoos 2
   m_EditorClassIdentifier: 
   Id: 8
+  DisplayName: Twin Sail
   UnlockLevel: 1
-  Price: 50
+  Price: 140
   Prefab: {fileID: -3931020928918136562, guid: ca5688afd8932a44fabccdc79e6022e2, type: 3}
   Icon: {fileID: 5528339033875149778, guid: 14f2eead0d6a0c34f935af47c4b8685c, type: 3}
   Stats:
   - Value: 2
     Type: 2
+  - Value: 1
+    Type: 4

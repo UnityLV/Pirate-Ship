@@ -111,6 +111,16 @@ public static class Handles
         Event.UserMoneyUpdated?.Invoke();
     }
 
+    // Awards spendable cash AND counts toward run score, XP, Starting Gold, and cash medals.
+    // Use AddUserMoney for non-earned refunds (e.g., selling items).
+    public static void EarnUserMoney(int amount)
+    {
+        if (amount <= 0) return;
+        userData.coins += amount;
+        userData.runCoinsEarned += amount;
+        Event.UserMoneyUpdated?.Invoke();
+    }
+
     public static int FindItem(StorageTypes storage, int index)
     {
         return storage switch
@@ -170,7 +180,17 @@ public static class Handles
     public static string GetItemDisplayName(int itemId)
     {
         Item item = itemsInventory.GetItemById(itemId);
-        if (item == null || item.Stats == null || item.Stats.Length == 0)
+        if (item == null)
+        {
+            return $"Item {itemId}";
+        }
+
+        if (!string.IsNullOrWhiteSpace(item.DisplayName))
+        {
+            return item.DisplayName;
+        }
+
+        if (item.Stats == null || item.Stats.Length == 0)
         {
             return $"Item {itemId}";
         }
@@ -193,14 +213,14 @@ public static class Handles
         return string.Join("\n", parts);
     }
 
-    private static string FormatStatName(StatType type)
+    public static string FormatStatName(StatType type)
     {
         return type switch
         {
-            StatType.Damage => "Damage",
+            StatType.Damage => "Weapon",
             StatType.FireRate => "Fire Rate",
-            StatType.Speed => "Speed",
-            StatType.Looting => "Loot Value",
+            StatType.Speed => "Ship's Speed",
+            StatType.Looting => "Loot",
             StatType.Magnet => "Magnet",
             _ => type.ToString()
         };
@@ -217,7 +237,9 @@ public static class Handles
         return (int)(item.Price * 0.75f);
     }
 
-    // base value of 1 for every stat before adding equipped item bonuses
+    public const int MaxStatLevel = 8;
+
+    // base value of 1 for every stat before adding equipped item bonuses (clamped to 1..8 like original)
     public static Dictionary<StatType, int> CalculateStatsLevels()
     {
         Dictionary<StatType, int> stats = new();
@@ -242,6 +264,11 @@ public static class Handles
                     stats[stat.Type] = stat.Value;
                 }
             }
+        }
+
+        foreach (StatType stat in Enum.GetValues(typeof(StatType)))
+        {
+            stats[stat] = Mathf.Clamp(stats[stat], 1, MaxStatLevel);
         }
 
         return stats;

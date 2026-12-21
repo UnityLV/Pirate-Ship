@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: FireSpeedBoost 4
   m_EditorClassIdentifier: 
   Id: 17
+  DisplayName: Infernal Battery
   UnlockLevel: 3
-  Price: 100
+  Price: 600
   Prefab: {fileID: -3908763614468041715, guid: ccd5e4ff11a957c468b7417f9a925c46, type: 3}
   Icon: {fileID: -7140431634365479606, guid: 583929506fba7ea4096d5de06292f6cc, type: 3}
   Stats:
   - Value: 4
     Type: 1
+  - Value: 2
+    Type: 0
+  - Value: 1
+    Type: 2

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: SpeedBoos 1
   m_EditorClassIdentifier: 
   Id: 3
+  DisplayName: Small Sail
   UnlockLevel: 0
-  Price: 25
+  Price: 50
   Prefab: {fileID: -3931020928918136562, guid: ca5688afd8932a44fabccdc79e6022e2, type: 3}
   Icon: {fileID: 5528339033875149778, guid: 14f2eead0d6a0c34f935af47c4b8685c, type: 3}
   Stats:

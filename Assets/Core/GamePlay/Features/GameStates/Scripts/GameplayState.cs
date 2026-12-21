@@ -13,7 +13,10 @@ public class GameplayState : StateBase<string>
 
     public override void OnEnter()
     {
-        Time.timeScale = 1;
+        if (!BossMilestoneBanner.IsModalOpen)
+        {
+            Time.timeScale = 1;
+        }
         Debug.Log("GameplayState OnEnter");
 
         inGameMenu.Disable();

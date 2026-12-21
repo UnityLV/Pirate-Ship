@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: SpeedBoos 4
   m_EditorClassIdentifier: 
   Id: 18
+  DisplayName: Armada Sails
   UnlockLevel: 3
-  Price: 100
+  Price: 520
   Prefab: {fileID: -3931020928918136562, guid: ca5688afd8932a44fabccdc79e6022e2, type: 3}
   Icon: {fileID: 5528339033875149778, guid: 14f2eead0d6a0c34f935af47c4b8685c, type: 3}
   Stats:
   - Value: 4
     Type: 2
+  - Value: 3
+    Type: 4
+  - Value: 1
+    Type: 1

@@ -20,12 +20,15 @@ public class ItemSellSystem : MonoBehaviour
 
     private void AskForSell(int itemId)
     {
-        Sell(itemId);
-        return; //fuck who asked you?
-        //shop pop up for accepting sell
         int sellPrice = CalculateSellPrice(itemId);
+        if (popUp == null)
+        {
+            Sell(itemId);
+            return;
+        }
+
         popUp.Show(new PopUp.PopUpRequestData(
-            $"Are you sure you want to sell this item for {sellPrice}?",
+            $"Are you sure you want to sell {GetItemDisplayName(itemId)} for ${sellPrice}?",
             "Sell item?",
             "Sell",
             "Keep",

@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: DamageBoost 2
   m_EditorClassIdentifier: 
   Id: 6
+  DisplayName: Twin Cannon
   UnlockLevel: 1
-  Price: 50
+  Price: 160
   Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
   Icon: {fileID: -6338980238608909537, guid: af1fa19660c825b41936ed65b113c47b, type: 3}
   Stats:
   - Value: 2
     Type: 0
+  - Value: 1
+    Type: 1

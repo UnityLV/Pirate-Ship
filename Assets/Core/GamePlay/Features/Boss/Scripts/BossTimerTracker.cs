@@ -3,20 +3,25 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// counts enemy kills left before next boss and updates slider
-/// sets elapsed = true for one frame when counter hits 0
+/// time-based Boss Arrival bar (matches Frantic Frigates): fills steadily during active gameplay,
+/// pauses when Shop/Menu/Modal is open, and speeds up on NG+ loops.
+/// sets elapsed = true when remainingTime hits 0 until Reset() is called
 /// </summary>
 public class BossTimerTracker : MonoBehaviour
 {
     public Slider slider;
-    [SerializeField] private int killsForBoss = 50;
-    [SerializeField] private int minKillsForBoss = 15;
-    [SerializeField] private int counter;
-    private int currentKillsForBoss;
+    [SerializeField] private float bossArrivalSeconds = 45f;
+    [SerializeField] private float minArrivalSeconds = 20f;
+    [SerializeField] private float remainingTime;
+    private float currentDuration;
     public bool elapsed;
     private bool initialized;
+
+    public float CurrentDuration => currentDuration;
     // 0 at start, 1 when ready for boss
-    public float ProgressNormalized => currentKillsForBoss > 0 ? Mathf.Clamp01((currentKillsForBoss - counter) / (float)currentKillsForBoss) : 1f;
+    public float ProgressNormalized => currentDuration > 0f
+        ? Mathf.Clamp01((currentDuration - remainingTime) / currentDuration)
+        : 1f;
 
     private void Awake()
     {
@@ -37,44 +42,31 @@ public class BossTimerTracker : MonoBehaviour
         {
             SyncSlider();
         }
-        Event.EnemyKilled += EnemyKilledSignalOnTrigger;
     }
 
-    private void OnDisable()
-    {
-        Event.EnemyKilled -= EnemyKilledSignalOnTrigger;
-    }
-    
-#if UNITY_EDITOR
-    // editor shortcut: press 0 to trigger boss right away
     private void Update()
     {
+#if UNITY_EDITOR
+        // editor shortcut: press 0 to trigger boss right away
         if (Keyboard.current != null && Keyboard.current.digit0Key.wasPressedThisFrame)
         {
             elapsed = true;
+            remainingTime = 0f;
+            SyncSlider();
+            return;
         }
-    }
 #endif
-
-    // clear at end of frame so elapsed works as a one-frame signal
-    private void LateUpdate()
-    {
-        elapsed = false;
-    }
-
-    private void EnemyKilledSignalOnTrigger()
-    {
-        if (counter <= 0)
+        if (elapsed || Time.timeScale <= 0f || Boss.Current != null)
         {
             return;
         }
 
-        counter--;
+        remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
         SyncSlider();
-        
-        if (counter == 0)
+
+        if (remainingTime <= 0f)
         {
-            Debug.Log($"Spawn boss time");
+            Debug.Log("Spawn boss time");
             elapsed = true;
         }
     }
@@ -82,8 +74,8 @@ public class BossTimerTracker : MonoBehaviour
     private void SyncSlider()
     {
         if (slider == null) return;
-        slider.maxValue = currentKillsForBoss;
-        slider.value = currentKillsForBoss - counter;
+        slider.maxValue = currentDuration;
+        slider.value = currentDuration - remainingTime;
     }
 
     public void Reset()
@@ -91,11 +83,11 @@ public class BossTimerTracker : MonoBehaviour
         initialized = true;
         elapsed = false;
         int loop = bossSpawner != null ? Mathf.Max(1, bossSpawner.CurrentLoop) : 1;
-        // NG+ loop scaling: boss timer gets faster each loop (matching Frantic Frigates)
-        currentKillsForBoss = loop > 1
-            ? Mathf.Max(minKillsForBoss, Mathf.RoundToInt(killsForBoss * Mathf.Pow(0.85f, loop - 1)))
-            : killsForBoss;
-        counter = currentKillsForBoss;
+        // NG+ loop scaling: boss arrives faster each loop (matching Frantic Frigates)
+        currentDuration = loop > 1
+            ? Mathf.Max(minArrivalSeconds, bossArrivalSeconds * Mathf.Pow(0.85f, loop - 1))
+            : bossArrivalSeconds;
+        remainingTime = currentDuration;
         SyncSlider();
     }
 }

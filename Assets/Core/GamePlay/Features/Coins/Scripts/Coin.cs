@@ -82,7 +82,7 @@ public class Coin : MonoBehaviour
         }
 
         toUiMovePrefab.InstantiateFromPool(transform.position);
-        AddUserMoney(cost);
+        EarnUserMoney(cost);
         gameObject.SetActive(false);
         if (coinPickupSound.IsValid())
         {

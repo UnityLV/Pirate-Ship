@@ -43,7 +43,7 @@
 |---|---|---|---|---|
 | C1 | Акулы (самый частый враг, плавают и дропают золото) | ✅ | `Enemy Shark.prefab` (`20 HP`, лут `6`) + `EnemySharkMovement.cs` с авто-деспавном за экраном (`1.5s` / `18s`). | — |
 | C2 | Вражеские пиратские корабли (обычные и усиленные) | ✅ | `Enemy.prefab` (`35 HP`, лут `10`), `Enemy Medium.prefab` (`65 HP`, лут `18`). | Проверить визуальное различие и баланс скорости/HP. |
-| C3 | Нарастание сложности волн по мере приближения босса | ✅ | `DifficultySystem.cs` + `EnemySpawner.cs` (акулы `1.8s`, враг `2.8s`, медиум `4.5s`). | — |
+| C3 | Нарастание сложности волн по мере приближения босса | ✅ | `DifficultySystem.cs` + `EnemySpawner.cs` (акулы `1.8s`, враг `2.8s`, медиум `4.5s`; общий лимит живых врагов растёт с циклом: `10 + (loop - 1) * 5` до `30`, per-type кап также растёт на NG+). | — |
 | C4 | Зачистка обычных врагов перед появлением босса | ✅ | `EnemyClearingBeforeBossState.cs` ждёт `enemyCollection.Count == 0`. | — |
 | C5 | Плавающие золотые сундуки (можно расстрелять за крупный лут) | ✅ | `GoldChest.prefab` + `GoldChestSpawnSystem.cs` (`10%` старт, `+5%` за секунду без спавна). | — |
 | C6 | Индикатор-стрелка за экраном на золотой сундук | ✅ | `GoldChestNavigationUI.cs` (аналог пузыря с сундуком из `msedge_mzTVDN6rbq.png`). | 🎨 Подтянуть спрайт пузыря с сундуком под стиль референса (при желании). |
@@ -55,13 +55,13 @@
 
 | # | Фича оригинала | Статус | Что у нас сейчас | Что нужно доделать |
 |---|---|---|---|---|
-| D1 | Индикатор приближения босса (`Boss Arrival`) | ✅ | `BossTimerTracker.cs` (`killsForBoss = 35`, слайдер). | — |
+| D1 | Индикатор приближения босса (`Boss Arrival`) | ✅ | `BossTimerTracker.cs` переведён на **таймер** (`45s` старт, `×0.85` за цикл, мин. `20s`, паузится в меню/модалках и во время боя с боссом). | — |
 | D2 | Сценка прибытия босса с наездом камеры | ✅ | `BossSpawnAndArriveState.cs`. | — |
 | D3 | 3 босса с фазами: Корабль → Подлодка с кольцами → Призрак | ✅ | `Boss 1.prefab` (`600 HP`, лут `75`), `Boss 2.prefab` (`1100 HP`, лут `125`), `Boss 3.prefab` (`1200 HP`). | — |
 | D4 | Секретная финальная фаза (воскрешение `Boss 3` → bullet-hell `Boss 3.1`) | ✅ | `Boss 3.prefab` вызывает `Event.BossFakeOutEnding` в `SpawnBossOnDead.cs`, `Boss 3.1.prefab` (`900 HP`, лут `250`), добавлено NG+ масштабирование HP для `Boss 3.1` (`1 + 0.25 * (CurrentLoop - 1)`), `BossMilestoneBanner` подключён в `GamePlay.unity`. | — |
 | D5 | Бесконечные циклы (NG+) с ускорением боссов и усилением врагов | ✅ | `BossSpawner` + `SpawnBossOnDead` (`+25%` HP всех боссов, включая `Boss 3.1`), `BossTimerTracker` (`×0.85` киллов за цикл, мин. `15`), `EnemySpawner` (быстрее спавн и `+20%` HP врагов через `ApplyMaxHealthMultiplier`). | — |
-| D6 | Экран/сообщение при прохождении круга: «AWESOME! You did it! Endless waves…» | ✅ | `BossMilestoneBanner.cs` создан и привязан на `Canvas ============` в `GamePlay.unity` (`Event.LoopCompleted` + `Event.BossFakeOutEnding`). | — |
-| D7 | Надпись «New Stock in Shop !!!» после убийства босса | ✅ | `WinBossBattleState.cs` теперь открывает **ровно 1 новый ряд магазина за каждого побеждённого босса** через `SpawnedBossCount` (`B1 → row 2`, `B2 → row 3`, `B3 → row 4`, `Loop 2 B1 → row 5`) без пропуска тиров; `ShopNewStockNotification` привязан в `GamePlay.unity`. | — |
+| D6 | Экран/сообщение при прохождении круга: «AWESOME ! You did it ! Endless waves…» | ✅ | `BossMilestoneBanner.cs` на Loop 1 открывает **блокирующую модалку** с паузой и кнопкой `Ok` (`Space`/`Enter`/`Esc`, точный текст из `msedge_VRZ6tGA8vZ.png`); на Loop 2+ и фейк-концовке `Boss 3` — неблокирующий баннер. | — |
+| D7 | Надпись «New Stock in Shop !!!» после убийства босса | ✅ | `WinBossBattleState.cs` открывает ровно 1 новый ряд магазина **5×4** за каждого босса (`Start → row 1`, `B1 → row 2`, `B2 → row 3`, `B3 → row 4`, `clamp 0..3`); `ShopNewStockNotification` привязан в `GamePlay.unity`. | — |
 
 ---
 
@@ -73,7 +73,7 @@
 | E2 | Магнит монет (радиус и сила от стата `Magnet`) | ✅ | `CoinMagnet.cs` + `MagnetUpgradeApplier` (`Radius = 4 + (lvl-1)*2`, `force = 2.5 + (lvl-1)*3`). | — |
 | E3 | Увеличение ценности лута от стата `Loot` | ✅ | `LootingUpgradeApplier` (`extraCoins = lvl - 1`, `lootMultiplier = 1 + 0.25 * (lvl - 1)`). | — |
 | E4 | Лечилки (сердечки/якоря), падающие с врагов | ✅ | `Heal.cs` + `DropPoolableWithChanceOnDeath.cs` + `MovingInUiHeart.cs`. | — |
-| E5 | Здоровье: 3 якоря на старте, +1 за каждый апгрейд корабля | 🟡 | В `GamePlay.unity` выставлено `maxHealth: 3`, удалён дубль в `PlayerHealthUi.healths` (9 уникальных), в `ShipUpgradeLevelsSystem` добавлен `IncreaseMaxHealth(1, true)`. | Проверить вживую отображение 3→7 иконок HP; при желании заменить спрайт сердец на якоря. |
+| E5 | Здоровье: 3 якоря на старте, +1 за каждый апгрейд корабля | ✅ | В `GamePlay.unity` выставлено `maxHealth: 3`, 9 уникальных слотов в `PlayerHealthUi`, в `ShipUpgradeLevelsSystem` добавлен `IncreaseMaxHealth(1, true)`. Проверено в Play Mode: рост `3 → 4 → 5 → 6 → 7`. | 🎨 При желании заменить спрайт сердец на якоря. |
 | E6 | Начисление `Starting Gold` из прошлых забегов (10% от всего заработанного + бонусы медалей) | ✅ | `UserData.cs` + `InitState.cs` (`GrantEditorBonusCoins = false`, сброс `BossProgressionLevel = 0`, `ShipLevel = 1`). | — |
 | E7 | Счётчик `Cash: $X` вверху экрана во время боя | ✅ | `MoneyUi.cs` + `_moneyText` в `UILinker`. | — |
 
@@ -85,7 +85,7 @@
 |---|---|---|---|---|
 | F1 | 3 вкладки в меню паузы: `Inventory` / `Shop` / `Ship` | ✅ | `GamePlayMenu.prefab` + `PagesButtonSwitcher.cs` (как на `msedge_IRFAvotWD2.png`, `msedge_leQUAwbgQH.png`, `msedge_FTjHFgXC0I.png`). | — |
 | F2 | **Inventory**: корабль со слотами + drag&drop предметов + swap + полоски 5 статов (`Weapon/Damage`, `Fire Rate`, `Speed`, `Loot`, `Magnet`) | ✅ | `InventorySystem.cs`, `Slots.cs`, `DragAndDropLogic.cs`, `InventoryStatsUI.cs`, `SelectedItemStatsVisualizer.cs`. | — |
-| F3 | **Shop**: 5 колонок улучшений × 4–5 тиров, открытие рядов после боссов, покупка/продажа (75%) | ✅ | Все 25 `.asset` имеют **5 уникальных иконок** (пушка / печь / сундук / монета / штурвал), для `FireRate` и `Speed` всех тиров назначены правильные префабы (`Module_Oven`, `Module_MoveSpeed`), `Assets/Sheets/Item.tsv` синхронизирован на все 25 строк; прогрессия открытия по 1 ряду за босса. | 🎨 При желании — уникальные иконки по тирам и отдельные модули для `Looting`/`Magnet`. |
+| F3 | **Shop**: 5 колонок × 4 ряда (20 предметов), мульти-стат комбинации, открытие рядов после боссов, покупка/продажа (75%) | ✅ | Пересобраны 20 предметов в `Shop Inventory.asset` + `Item.tsv` (5×4 row-major Horizontal, `Skull Flag` = `$100` с `+1 Fire Rate / Ship's Speed / Loot / Magnet` по `msedge_leQUAwbgQH.png`, `Item.cs` не затирает данные в `OnValidate()`, добавлен `DisplayName`, статы клампятся `1..8`, восстановлено подтверждение продажи в `ItemSellSystem.cs`, `ItemStatsUi` показывает `- Upgrade bonus -`). | 🎨 При желании — уникальные иконки по тирам и отдельные модули для `Looting`/`Magnet`. |
 | F4 | **Ship**: повышение уровня корабля (слоты + HP/защита), слайдер уровня и кнопка `Upgrade` | 🟡 | `ShipUpgradeLevelsSystem.cs` + `ShipUpgradeLevelsUi.cs` (цены `100/500/1000/2000`, `ShipMaxLevel = 5`, `+1` слот и `+1` HP). | 🎨 В `ShipViewUpgrader.cs` есть только префабы уровней 1–3 (`ShipView_1..3.prefab`), уровни 4–5 переиспользуют `level3View`. |
 
 ---
@@ -105,8 +105,8 @@
 
 | # | Фича оригинала | Статус | Что у нас сейчас | Что нужно доделать |
 |---|---|---|---|---|
-| H1 | `Score: $X` с анимацией накрутки и пропуском по тапу/клавише | ✅ | `DeadScreen.cs`. | — |
-| H2 | `Level N + ранг` (`Navigator` и т. д.) + полоска опыта до следующего уровня | ✅ | Добавлен массив званий `Cabin Boy` → `Admiral` в `DeadScreen.cs`. | По желанию подогнать пороги `levelReachPoints` (в оригинале на Lv.4 было `3000`). |
+| H1 | `Score: $X` с анимацией накрутки и пропуском по тапу/клавише | ✅ | `DeadScreen.cs` + `UserData.runCoinsEarned` (`EarnUserMoney` в `Coin.cs`): траты в магазине больше не режут `Score`, `High Score`, опыт, `Starting Gold` и `RunCashAchievement`. | — |
+| H2 | `Level N + ранг` (`Navigator` и т. д.) + полоска опыта до следующего уровня | ✅ | Звания `Cabin Boy` → `Admiral` в `DeadScreen.cs`; `levelReachPoints = { 100, 250, 500, 1000, 3000, 6000, 10000, 16000, 999999 }` (`Level 4 Navigator` кап `3000`, как на `msedge_uaF1y4YfAX.png`). | — |
 | H3 | `New Highscore!` + рекорд | ✅ | Реализовано в `DeadScreen.cs` + `GameProgressStorage.cs`. | — |
 | H4 | Полоса прогресса по боссам (`skull — ship — skull — %`) | ✅ | `ProgressCalculator.cs` + `progressSlider` в `DeadScreen.cs`. | — |
 | H5 | Анимация добавления к `Starting Gold` (забег + медали) | ✅ | `AddStartingGold(...)` в `DeadScreen.cs`. | — |
@@ -133,7 +133,7 @@
 | # | Фича оригинала | Статус | Что у нас сейчас | Что нужно доделать |
 |---|---|---|---|---|
 | J1 | Всплывающий урон / белая вспышка попадания | ✅ | `AnimateTakeDamage` в `AnimateAndDestroyOnDead.cs`. | — |
-| J2 | Следы волн/пены и дым/взрывы при стрельбе и гибели | 🎨 | Есть `DestroyFX.prefab` и анимации модулей (`Assets/G51/`). | Проверить наличие пены под кораблём/акулами и дыма выстрелов (как на `msedge_HddXhZrBDv.png`, `msedge_kHjp8IPVKQ.png`). |
+| J2 | Следы волн/пены и дым/взрывы при стрельбе и гибели | ✅ | Добавлен `FranticWaterVfx.cs` (процедурная пена под игроком, акулами и вражескими кораблями + облачка дыма при залпе из `PlayerShootingSystem.cs`), плюс `DestroyFX.prefab` и анимации модулей (`Assets/G51/`). | 🎨 При желании доработать силуэт комиксных брызг под стиль референса. |
 | J3 | Анимация перелёта подобранных монет/сердец в HUD | ✅ | `MovingInUiCoin.cs`, `MovingInUiHeart.cs`, `CoinMoveUi Gold.prefab`. | — |
 | J4 | Музыка и звуки (фон, босс, победа, смерть, выстрелы, магазин) | 🟡 | `SoundFromEvents.cs` + `Sounds/SoundCollection/` (возврат фоновой музыки после босса реализован). | Проверить в Play Mode, что фоновая музыка стабильно возвращается после `BossKilled`, и подобрать более лёгкий фоновый трек, если текущий надоедает. |
 | J5 | Единый стиль UI (кнопки, иконки, шрифт, контраст пуль на воде) | 🎨 | Черновые элементы UI (вертикальная полоса `BOSS`, вертикальные сердца, 3 повторяющиеся иконки в магазине). | Финальный арт-проход по HUD, иконкам магазина, кораблям 4–5 ур. и читаемости пуль в фазе `Boss 3.1`. |

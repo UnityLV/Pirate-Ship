@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: LootingBoos 2
   m_EditorClassIdentifier: 
   Id: 9
+  DisplayName: Pearl Chest
   UnlockLevel: 1
-  Price: 50
+  Price: 150
   Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
   Icon: {fileID: 21300000, guid: 9d42439770d9542168f45491e31c9805, type: 3}
   Stats:
   - Value: 2
     Type: 3
+  - Value: 1
+    Type: 4

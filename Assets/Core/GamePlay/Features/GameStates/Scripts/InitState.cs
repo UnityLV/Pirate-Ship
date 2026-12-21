@@ -18,6 +18,7 @@ public class InitState : StateBase<string>
         Debug.Log("InitState OnEnter");
 
         userData.coins = UserData.startingGold;
+        userData.runCoinsEarned = 0;
         userData.BossProgressionLevel = 0;
         userData.ShipLevel = 1;
 
