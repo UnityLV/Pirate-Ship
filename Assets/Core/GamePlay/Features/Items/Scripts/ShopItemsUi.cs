@@ -4,6 +4,9 @@ using UnityEngine;
 
 #pragma warning disable CS8601
 
+/// <summary>
+/// creates shop cells once and updates locked/purchased/available state on inventory changes
+/// </summary>
 public class ShopItemsUi : MonoBehaviour
 {
     public ItemVisualizer itemPrefab;

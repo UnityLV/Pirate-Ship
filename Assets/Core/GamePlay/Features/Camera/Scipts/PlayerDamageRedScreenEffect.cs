@@ -3,6 +3,9 @@ using DG.Tweening;
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// triggers camera shake and a brief unscaled red vignette flash when player takes damage
+/// </summary>
 public class PlayerDamageRedScreenEffect : MonoBehaviour
 {
     [SerializeField] private float fadeInTime = 0.1f;

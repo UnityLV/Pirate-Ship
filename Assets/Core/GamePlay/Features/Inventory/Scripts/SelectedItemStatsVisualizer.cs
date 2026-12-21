@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// highlights either current stats (equipped item) or potential gains (purchased/shop item) on click
+/// </summary>
 public class SelectedItemStatsVisualizer : MonoBehaviour
 {
     private int lastContainer = -1;

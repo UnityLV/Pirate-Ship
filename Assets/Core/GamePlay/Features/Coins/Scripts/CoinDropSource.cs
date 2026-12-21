@@ -1,16 +1,28 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
+/// <summary>
+/// splits total gold into the biggest available coin prefabs and scatters them
+/// </summary>
 public class CoinDropSource : MonoBehaviour
 {
     public int toDrop;
     public CoinDropConfig config;
 
     public static int extraCoins = 0; //from upgrades
+    public static float lootMultiplier = 1f; //from upgrades
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        extraCoins = 0;
+        lootMultiplier = 1f;
+    }
 
     public void Drop()
     {
-        int leftToDrop = toDrop + extraCoins;
+        int baseAmount = Mathf.Max(0, toDrop + extraCoins);
+        int leftToDrop = Mathf.RoundToInt(baseAmount * Mathf.Max(1f, lootMultiplier));
         int iteration = 0;
         while (leftToDrop > 0)
         {

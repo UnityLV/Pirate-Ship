@@ -2,16 +2,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// spawns bosses in a repeating loop, tracking both loop index and total count
+/// </summary>
 public class BossSpawner : MonoBehaviour
 {
     public Vector3 bossSpawnPoint;
+    // index into bosses[] for the boss just spawned
     public int LastSpawnedBossId;
 
     public Boss[] bosses;
 
+    // wraps back to 0 when a loop finishes
     public int nextBossIndex;
 
+    // total spawns across all loops (never wraps)
     public int SpawnedBossCount { get; private set; }
+    // 1-based loop number, increments after array wraps
     public int CurrentLoop { get; private set; } = 1;
     public bool IsFinalBossInLoop => bosses != null && bosses.Length > 0 && LastSpawnedBossId == bosses.Length - 1;
 
@@ -30,7 +37,14 @@ public class BossSpawner : MonoBehaviour
         }
         LastSpawnedBossId = nextBossIndex++;
         SpawnedBossCount++;
-        return Instantiate(bosses[LastSpawnedBossId], bossSpawnPoint, Quaternion.identity);
+        Boss boss = Instantiate(bosses[LastSpawnedBossId], bossSpawnPoint, Quaternion.identity);
+        // NG+ loop scaling: tougher bosses on subsequent loops
+        if (boss != null && CurrentLoop > 1 && boss.TryGetComponent(out Health health))
+        {
+            float hpMultiplier = 1f + 0.25f * (CurrentLoop - 1);
+            health.ApplyMaxHealthMultiplier(hpMultiplier);
+        }
+        return boss;
     }
 
 #if UNITY_EDITOR

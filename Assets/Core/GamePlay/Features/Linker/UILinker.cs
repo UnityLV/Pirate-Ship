@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/// <summary>
+/// exposes scene UI references as globals and clears them on unload
+/// </summary>
 [DefaultExecutionOrder(-999)]
 public class UILinker : MonoBehaviour
 {
@@ -64,6 +67,7 @@ public class UILinker : MonoBehaviour
         settingsButton = _settingsButton;
         settings = _settings;
         inputTypeButton = _inputType;
+        AutoPool.SetCanvasPoolParent(transform);
         SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
 

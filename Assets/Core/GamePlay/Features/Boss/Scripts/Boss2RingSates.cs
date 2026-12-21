@@ -2,6 +2,9 @@
 using DG.Tweening;
 using UnityEngine;
 
+/// <summary>
+/// loops boss 2 between normal attack and expanded ring attack
+/// </summary>
 public class Boss2RingSates : MonoBehaviour
 {
     public float attackState = 5;
@@ -43,6 +46,7 @@ public class Boss2RingSates : MonoBehaviour
             yield return new WaitForSeconds(transitionSeconds);
 
             //stay expanded rings
+            // loop lets needToCloseRing cut hold short; last 1s stops shooting first
             float holdDuration = Mathf.Max(0f, ringState - 1f);
             float elapsed = 0f;
             while (elapsed < holdDuration && !needToCloseRing)

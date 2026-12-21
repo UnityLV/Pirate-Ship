@@ -2,6 +2,9 @@ using System;
 using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
+/// <summary>
+/// moves a projectile along a quadratic bezier arc with a perpendicular lane offset
+/// </summary>
 public class BallMovement : MonoBehaviour
 {
     public Rigidbody2D rb;
@@ -31,6 +34,7 @@ public class BallMovement : MonoBehaviour
         updatesToDisable = 0;
     }
 
+    // waits one extra fixed step after t=1 so trigger hits register before disabling
     private int updatesToDisable = 0;
 
     void FixedUpdate()

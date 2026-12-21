@@ -1,6 +1,9 @@
 using Ami.BroAudio;
 using UnityEngine;
 
+/// <summary>
+/// plays a sound on disable during active gameplay (skips scene unload and quit)
+/// </summary>
 public class OnDisableSound : MonoBehaviour
 {
     [SerializeField] private SoundID _sound;

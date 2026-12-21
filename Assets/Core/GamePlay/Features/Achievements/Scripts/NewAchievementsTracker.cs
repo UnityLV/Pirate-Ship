@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
+/// <summary>
+/// tracks achievements unlocked during the current run (cleared on enable)
+/// </summary>
 public class NewAchievementsTracker : MonoBehaviour 
 {
     public List<AchievementDefinition> newInThisRun;

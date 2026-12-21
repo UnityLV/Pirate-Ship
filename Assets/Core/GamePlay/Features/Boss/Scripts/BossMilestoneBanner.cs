@@ -23,7 +23,7 @@ public class BossMilestoneBanner : MonoBehaviour
 
     [Header("Templates")]
     [SerializeField] private string loopTitleFormat = "LOOP {0} CLEARED!";
-    [SerializeField] private string loopSubtitle = "The seas grow fiercer...";
+    [SerializeField] private string loopSubtitle = "Endless waves ahead — beat your best score!";
     [SerializeField] private string fakeOutTitle = "VICTORY... OR IS IT?";
     [SerializeField] private string fakeOutSubtitle = "Brace yourself!";
 
@@ -42,11 +42,13 @@ public class BossMilestoneBanner : MonoBehaviour
     private void OnEnable()
     {
         Event.LoopCompleted += OnLoopCompleted;
+        Event.BossFakeOutEnding += ShowFakeOutEnding;
     }
 
     private void OnDisable()
     {
         Event.LoopCompleted -= OnLoopCompleted;
+        Event.BossFakeOutEnding -= ShowFakeOutEnding;
         bannerSequence?.Kill();
         bannerSequence = null;
     }

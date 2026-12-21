@@ -1,6 +1,9 @@
 ﻿using System.Linq;
 using UnityEngine;
 
+/// <summary>
+/// validates unlock, gold and free inventory slot before purchasing an item
+/// </summary>
 #pragma warning disable CS8601
 public class ItemBuySystem : MonoBehaviour
 {
@@ -24,24 +27,24 @@ public class ItemBuySystem : MonoBehaviour
 
         if (UserCanByThisItem(id) == false)
         {
-            ShowFuckYouPopUp(id);
+            ShowNotEnoughMoneyPopUp(id);
             return;
         }
 
         if (HasSlots() == false)
         {
-            ShowFuckYouPopUp2();
+            ShowNoSlotsPopUp();
             return;
         }
 
         BuyItem(id);
     }
 
-    private void ShowFuckYouPopUp(int id) => 
-        popUp.Show(new($"You need more money for {id}", "Hmmmm..."));
+    private void ShowNotEnoughMoneyPopUp(int id) =>
+        popUp.Show(new($"Not enough gold for {GetItemDisplayName(id)} ({CalculatePrice(id)}$).", "Not enough gold"));
 
-    private void ShowFuckYouPopUp2() => 
-        popUp.Show(new($"You have no slots for this item!!!\nBe better!!!", "Hmmmm..."));
+    private void ShowNoSlotsPopUp() =>
+        popUp.Show(new("No free inventory slots.\nSell an item or upgrade your ship first.", "Inventory full"));
 
     private void BuyItem(int id)
     {

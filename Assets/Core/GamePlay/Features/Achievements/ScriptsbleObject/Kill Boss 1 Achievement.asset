@@ -18,3 +18,5 @@ MonoBehaviour:
     1"
   IsIncremental: 0
   Target: 1
+  rewardStartCoins: 25
+  rarity: 0

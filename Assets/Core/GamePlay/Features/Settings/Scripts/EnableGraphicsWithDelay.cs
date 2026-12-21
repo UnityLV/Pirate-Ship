@@ -4,6 +4,9 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// hides child UI graphics for 10 frames after enable before showing them
+/// </summary>
 public class EnableGraphicsWithDelay : MonoBehaviour
 {
     private Graphic[] allGraphics;

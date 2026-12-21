@@ -2,6 +2,9 @@ using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
 
+/// <summary>
+/// tracks the active gold chest and toggles the off-screen pointer as it enters/leaves view
+/// </summary>
 public class GoldChest : MonoBehaviour
 {
     public static GoldChest Current;

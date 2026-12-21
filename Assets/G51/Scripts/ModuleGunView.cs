@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// mirrors playerShootingSystem aim rotation onto the gun sprite (-90 deg for up-facing art)
+/// </summary>
 public class ModuleGunView : MonoBehaviour
 {
     public Transform rotatableTransform;

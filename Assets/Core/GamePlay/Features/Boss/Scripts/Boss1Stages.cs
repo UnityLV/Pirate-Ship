@@ -1,5 +1,8 @@
 ﻿using System;
 
+/// <summary>
+/// boss 1 phases: faster spread shot, then rotating stream
+/// </summary>
 public class Boss1Stages : BossStages
 {
     public Shooting shooting;

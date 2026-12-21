@@ -6,6 +6,9 @@ using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// world coin pickup; awards cost, plays ui fly-in and returns to pool
+/// </summary>
 public class Coin : MonoBehaviour
 {
     public Poolable toUiMovePrefab;
@@ -13,9 +16,12 @@ public class Coin : MonoBehaviour
     public SoundID coinPickupSound;
     
     public static readonly LinkedList<Coin> ActiveCoins = new(); // new comes in at tail, oldest at head
+    // reused node for O(1) remove without alloc on respawn
     private LinkedListNode<Coin> listNode;
+    // bumped on each spawn so magnets tell a respawned coin from the old one
     public int SpawnVersion { get; private set; }
 
+    // clears list when entering play mode without domain reload
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStaticState()
     {
@@ -86,5 +92,6 @@ public class Coin : MonoBehaviour
 
 
     [HideInInspector] public int cost; //set when dropped from dropper
+    // smoothed sideways pull kept per coin so magnet lines move steadily
     [HideInInspector] public Vector3 magnetLinesStickForce;
 }

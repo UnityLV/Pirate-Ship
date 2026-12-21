@@ -2,6 +2,9 @@ using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// places stage marker icons along the vertical boss hp bar
+/// </summary>
 public class BossStatesSliderMarks : MonoBehaviour
 {
     public Image[] marks;

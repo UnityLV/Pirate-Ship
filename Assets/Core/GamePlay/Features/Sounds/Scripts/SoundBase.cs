@@ -1,6 +1,9 @@
 using Ami.BroAudio;
 using UnityEngine;
 
+/// <summary>
+/// base component wrapping BroAudio play helpers (world, explicit, or screen-to-world position)
+/// </summary>
 public class SoundBase : MonoBehaviour
 {
     [SerializeField] private SoundID _sound;

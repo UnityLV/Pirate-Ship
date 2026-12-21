@@ -3,10 +3,14 @@ using System.Collections.Generic;
 using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
+/// <summary>
+/// marks a pooled prefab; auto-returns on disable during active gameplay and caches component lookups
+/// </summary>
 [DisallowMultipleComponent]
 public class Poolable : MonoBehaviour
 {
     public Component[] cache;
+    public bool spawnInCanvas;
     public event Action<Poolable> returnMe;
     internal bool IsInPool { get; set; }
     private readonly List<Component> cachedComponents = new();

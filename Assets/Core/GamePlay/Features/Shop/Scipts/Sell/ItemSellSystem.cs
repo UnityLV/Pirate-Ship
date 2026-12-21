@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// sells an item from Purchased storage immediately (confirm popup below is bypassed)
+/// </summary>
 #pragma warning disable CS8601
 public class ItemSellSystem : MonoBehaviour
 {

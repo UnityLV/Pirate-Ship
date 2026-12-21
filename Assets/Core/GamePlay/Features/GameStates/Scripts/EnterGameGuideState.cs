@@ -2,6 +2,9 @@
 using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// pauses on first run to show the guide screen; Showed stays true for the rest of the session
+/// </summary>
 internal class EnterGameGuideState : StateBase<string>
 {
     public static bool Showed = false;

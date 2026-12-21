@@ -3,6 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// displays a single achievement definition and its locked/unlocked progress state
+/// </summary>
 public class AchievementView : MonoBehaviour
 {
     public TMP_Text title;

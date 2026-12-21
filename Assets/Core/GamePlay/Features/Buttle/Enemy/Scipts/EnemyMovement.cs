@@ -3,6 +3,9 @@ using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+/// <summary>
+/// chases player with a random offset and two-ray obstacle avoidance
+/// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyMovement : MonoBehaviour
 {
@@ -13,6 +16,7 @@ public class EnemyMovement : MonoBehaviour
     public LayerMask obstacleMask;
     public float angleOffset = 30f;
     public float rayLength = 1.5f;
+    // picked per enable so enemies spread out instead of stacking on one point
     private Vector3 moveOffset;
     private void Awake()
     {

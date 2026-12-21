@@ -3,6 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// shows the buy button when clicking an unlocked unowned item and hides it on drag/trade
+/// </summary>
 #pragma warning disable CS8601
 public class ItemBuyUi : MonoBehaviour
 {
@@ -47,7 +50,9 @@ public class ItemBuyUi : MonoBehaviour
     private void EnableOffer(int itemId)
     {
         button.Enable();
-        aboutItemText.text = $"Buy item {itemId} for " + Handles.CalculatePrice(itemId) + "$";
+        string bonusText = GetItemBonusText(itemId);
+        string header = $"Buy {GetItemDisplayName(itemId)} for {CalculatePrice(itemId)}$";
+        aboutItemText.text = string.IsNullOrEmpty(bonusText) ? header : $"{header}\n{bonusText}";
 
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(() => { Event.ItemBuyAsk?.Invoke(itemId); });

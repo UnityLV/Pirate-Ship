@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ff896226924746af855e5a31319937, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toUiMovePrefab: {fileID: 741319696352674433, guid: 8efab9ca7c16c8b459951cfccfda0fdd, type: 3}
+  toUiMovePrefab: {fileID: 741319696352674433, guid: ff9e38227f1dc5f468d402d0e9bc9a92, type: 3}
   rb: {fileID: 8308150426128257055}
   coinPickupSound:
     ID: 805306371
@@ -94,6 +94,7 @@ CircleCollider2D:
   m_Radius: 0.61
 --- !u!212 &1700221321419383130
 SpriteRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -139,6 +140,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Color: {r: 0.9811321, g: 0.8630393, b: 0.35481173, a: 1}
   m_FlipX: 0
@@ -148,8 +150,8 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!50 &8308150426128257055
 Rigidbody2D:
   serializedVersion: 5
@@ -189,4 +191,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b59cd99f6b88490da6bc3863b450c500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Poolable
-  version: 0
+  cache: []
+  spawnInCanvas: 0

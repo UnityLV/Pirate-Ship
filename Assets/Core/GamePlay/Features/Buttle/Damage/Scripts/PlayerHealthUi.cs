@@ -4,6 +4,9 @@ using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// syncs heart icons to player health and spawns pooled fx on changes
+/// </summary>
 public class PlayerHealthUi : MonoBehaviour
 {
     public Poolable onHeartRestored;
@@ -32,6 +35,7 @@ public class PlayerHealthUi : MonoBehaviour
         }
     }
 
+    // delta == 0 skips restore/damage fx on initial sync
     private void SetHealth(int delta)
     {
         int newHealth = Math.Clamp(playerHelath.CurrentHealth, 0, healths.Length);

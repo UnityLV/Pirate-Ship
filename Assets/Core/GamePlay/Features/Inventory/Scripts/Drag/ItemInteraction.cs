@@ -8,6 +8,9 @@ public enum StorageTypes
     Shop,
 }
 
+/// <summary>
+/// pointer/drag adapter on a storage slot; forwards clicks and drags with group + storageIndex
+/// </summary>
 public class ItemInteraction : MonoBehaviour, IDragHandler, IBeginDragHandler, IPointerClickHandler,IPointerUpHandler
 {
     public StorageTypes group;

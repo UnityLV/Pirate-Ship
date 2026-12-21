@@ -1,4 +1,7 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityHFSM;
 
 
@@ -18,6 +21,9 @@ using UnityHFSM;
 //сделать мир больше, локации, зоны где много мобов, зоны где дропаются золото ☺
 //добавить новых энеми что Глеб писал
 
+/// <summary>
+/// top-level game FSM wrapping a nested battle FSM (menu, guide, countdown, death)
+/// </summary>
 public class GameStateMachine : MonoBehaviour
 {
     private StateMachine battle;
@@ -29,6 +35,7 @@ public class GameStateMachine : MonoBehaviour
     private void OnEnable()
     {
         if (enable == false) return;
+        // rememberLastState lets menu/countdown resume the exact battle phase (including boss fight)
         battle = new StateMachine(rememberLastState: true);
 
         battle.AddState(nameof(GameplayState), new GameplayState());
@@ -63,22 +70,47 @@ public class GameStateMachine : MonoBehaviour
         {
             game.AddTransition(nameof(InitState), nameof(EnterGameGuideState));
             game.AddTransition(nameof(EnterGameGuideState), nameof(battle),
-                t => DragAndDropListener.IsTouchEnded() || EnterGameGuideState.Showed);
+                t => DragAndDropListener.IsTouchEnded() || IsConfirmKeyPressed() || EnterGameGuideState.Showed);
         }
         else
         {
             game.AddTransition(nameof(InitState), nameof(battle));
         }
         game.AddTransition(nameof(battle), nameof(MenuState),
-            t => menuButton.IsPressed && battle.HasPendingTransition == false);
+            t => IsMenuTogglePressed() && battle.HasPendingTransition == false);
 
-        game.AddTransition(nameof(MenuState), nameof(CountDownBattleState), t => menuButton.IsPressed);
+        game.AddTransition(nameof(MenuState), nameof(CountDownBattleState), t => IsMenuTogglePressed());
         game.AddTransition(nameof(CountDownBattleState), nameof(battle));
         game.AddTransition(nameof(battle), nameof(DeadState),
             _ => playerHelath.CurrentHealth <= 0 && Time.timeScale > 0);
         game.AddTransition(nameof(DeadState), nameof(DeadScreenState));
 
         game.OnEnter();
+    }
+
+    private static bool IsConfirmKeyPressed()
+    {
+        var kb = Keyboard.current;
+        return kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame);
+    }
+
+    private static bool IsMenuTogglePressed()
+    {
+        if (menuButton != null && menuButton.IsPressed) return true;
+        if (popUp != null && popUp.gameObject.activeInHierarchy) return false;
+        var ev = EventSystem.current;
+        if (ev != null && ev.currentSelectedGameObject != null &&
+            ev.currentSelectedGameObject.GetComponent<TMP_InputField>() != null)
+        {
+            return false;
+        }
+        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            // Clear UI focus so Space toggles Shop/Game without double-firing Submit on a clicked button
+            ev?.SetSelectedGameObject(null);
+            return true;
+        }
+        return false;
     }
 
     private void Update()

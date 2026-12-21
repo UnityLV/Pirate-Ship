@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// flips sprite horizontally to face the player
+/// </summary>
 [RequireComponent(typeof(Enemy))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyRotation : MonoBehaviour

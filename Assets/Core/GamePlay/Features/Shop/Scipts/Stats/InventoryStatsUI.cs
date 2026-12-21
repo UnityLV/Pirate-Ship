@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+/// <summary>
+/// renders total stat bars and highlights either equipped contribution or candidate gain
+/// </summary>
 public class InventoryStatsUI : MonoBehaviour
 {
     public InventoryStatRow[] statRows;

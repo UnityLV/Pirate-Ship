@@ -1,6 +1,9 @@
 ﻿using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// binds owned inventory slots (userData.Purchased) to their UI cells and drag metadata
+/// </summary>
 public class PurchasedItemsUi : MonoBehaviour
 {
     public ItemVisualizer[] ItemsUi;

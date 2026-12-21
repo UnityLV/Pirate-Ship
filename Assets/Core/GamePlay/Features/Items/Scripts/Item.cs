@@ -1,6 +1,9 @@
 ﻿using System;
 using UnityEngine;
 
+/// <summary>
+/// item data asset; Id, UnlockLevel, Price and primary stat value are derived from the asset name suffix
+/// </summary>
 [CreateAssetMenu]
 public class Item : ScriptableObject
 {
@@ -11,6 +14,7 @@ public class Item : ScriptableObject
     [SerializeField] public Sprite Icon;
     [SerializeField] public Stat[] Stats;
 
+    // parses trailing digit (1-based) to compute UnlockLevel, Id, Price and Stats[0].Value
     private void OnValidate()
     {
         UnlockLevel = int.Parse(name[^1].ToString()) - 1;

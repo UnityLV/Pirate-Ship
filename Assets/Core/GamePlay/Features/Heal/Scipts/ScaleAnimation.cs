@@ -5,6 +5,9 @@ using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
 using UnityEngine;
 
+/// <summary>
+/// loops uniform localScale along scaleCurve
+/// </summary>
 public class ScaleAnimation : MonoBehaviour
 {
     public AnimationCurve scaleCurve;

@@ -4,6 +4,9 @@ using DG.Tweening;
 using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// hides HUD and zooms camera out on player death before showing the end screen
+/// </summary>
 public class DeadState : StateBase<string>
 {
     private const float deadAnimationTime = 5;
@@ -55,6 +58,9 @@ public class DeadState : StateBase<string>
     }
 }
 
+/// <summary>
+/// commits run stats once, snapshots previous records for the summary UI, and wires retry/lobby buttons
+/// </summary>
 public class DeadScreenState : StateBase<string>
 {
     private bool runCommitted;

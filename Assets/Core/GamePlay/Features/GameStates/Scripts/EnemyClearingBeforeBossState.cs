@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// turns off all enemy spawners so remaining enemies can be cleared before boss arrives
+/// </summary>
 public class EnemyClearingBeforeBossState : StateBase<string>
 {
     private StateMachine sm;

@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// registers a gun barrel and launches arced shots based on horizontal aim ratio
+/// </summary>
 public class PlayerBallsSpawner : MonoBehaviour
 {
     public Poolable prefab;

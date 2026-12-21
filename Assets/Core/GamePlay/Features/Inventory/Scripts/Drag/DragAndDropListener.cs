@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
 
+/// <summary>
+/// reparents dragged item onto the UI canvas, follows touch/mouse, raycasts drop target and restores it
+/// </summary>
 public class DragAndDropListener : MonoBehaviour
 {
     private ItemInteraction from;

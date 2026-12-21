@@ -1,6 +1,9 @@
 using UnityEngine;
 
 
+/// <summary>
+/// detaches from parent on Start so it smoothly trails behind in world space, then self-destructs with parent
+/// </summary>
 public class SmoothFixedView : MonoBehaviour
 {
     public float LerpSpeed = 5f;

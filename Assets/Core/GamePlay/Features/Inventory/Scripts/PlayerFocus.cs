@@ -3,6 +3,9 @@ using DG.Tweening;
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// zooms and shifts the camera so the player ship fills the playerBorder UI rect
+/// </summary>
 public class PlayerFocus : MonoBehaviour
 {
     public float playerShipWorldUnitsWidth = 2.5f;

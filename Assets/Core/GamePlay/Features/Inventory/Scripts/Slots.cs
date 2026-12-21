@@ -2,6 +2,9 @@
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// spawns equipped module prefabs into this transform's slot children matching userData.Equipped
+/// </summary>
 public class Slots : MonoBehaviour
 {
     private void OnEnable()

@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 
 
+/// <summary>
+/// displays one item slot icon and toggles raycast/tint from ItemUiState
+/// </summary>
 [RequireComponent(typeof(Image))]
 public class ItemVisualizer : MonoBehaviour
 {

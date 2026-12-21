@@ -2,6 +2,9 @@ using NaughtyAttributes;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+/// <summary>
+/// debug helper that periodically drops coins around origin
+/// </summary>
 public class CoinsDebug : MonoBehaviour
 {
     public CoinDropOnDeath coinDropOnDeath;

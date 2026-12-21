@@ -17,3 +17,5 @@ MonoBehaviour:
   Description: "\u0418\u0433\u0440\u0430\u0439 10 \u043C\u0438\u043D\u0443\u0442"
   IsIncremental: 1
   Target: 600
+  rewardStartCoins: 35
+  rarity: 0

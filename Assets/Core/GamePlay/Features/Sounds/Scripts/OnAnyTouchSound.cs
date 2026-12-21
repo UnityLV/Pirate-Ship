@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
+/// <summary>
+/// plays sound on short taps (drift <= 10px) and at the menu button on enable/disable
+/// </summary>
 public class OnAnyTouchSound : SoundBase
 {
     private const float MaxTapDriftSqr = 100f;

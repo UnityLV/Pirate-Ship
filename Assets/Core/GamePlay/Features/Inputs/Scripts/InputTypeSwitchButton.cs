@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
+/// <summary>
+/// toggles between Direct and Joystick move modes and updates the button icon/label
+/// </summary>
 public class InputTypeSwitchButton : MonoBehaviour
 {
     public Sprite joysticSprite;

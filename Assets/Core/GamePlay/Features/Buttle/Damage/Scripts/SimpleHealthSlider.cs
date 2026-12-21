@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// world-space sprite health bar anchored at the left edge
+/// </summary>
 public class SimpleHealthSlider : MonoBehaviour
 {
     public SpriteRenderer foreground;
@@ -47,6 +50,7 @@ public class SimpleHealthSlider : MonoBehaviour
         }
     }
 
+    // shifts x by half the lost width so the left edge stays pinned
     private void ApplyVisual(float normalized)
     {
         if (foreground == null) return;

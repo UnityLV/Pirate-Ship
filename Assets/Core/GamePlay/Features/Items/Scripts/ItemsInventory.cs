@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// database of all Item assets in the same folder, indexed lazily by Id
+/// </summary>
 [CreateAssetMenu]
 public class ItemsInventory : ScriptableObject
 {

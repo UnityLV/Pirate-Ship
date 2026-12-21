@@ -1,6 +1,9 @@
 ﻿using System;
 using UnityEngine;
 
+/// <summary>
+/// enables only the cannon visual/object for the clamped 1-based damage level
+/// </summary>
 public class PlayerCanonLevelsSystem : MonoBehaviour
 {
     public GameObject[] levels;

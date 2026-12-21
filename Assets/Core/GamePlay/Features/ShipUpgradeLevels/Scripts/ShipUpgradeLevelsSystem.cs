@@ -3,6 +3,9 @@ using NaughtyAttributes;
 using UnityEngine;
 
 
+/// <summary>
+/// handles ship level upgrades: spends coins, grows Equipped slots to match ShipLevel and swaps ship view
+/// </summary>
 public class ShipUpgradeLevelsSystem : MonoBehaviour
 {
     private void OnEnable()
@@ -38,6 +41,11 @@ public class ShipUpgradeLevelsSystem : MonoBehaviour
         ConsumeUserMoney(GetShipUpgradeCost());
         userData.ShipLevel++;
         Array.Resize(ref userData.Equipped, userData.ShipLevel);
+
+        if (playerHelath != null)
+        {
+            playerHelath.IncreaseMaxHealth(1, healDelta: true);
+        }
 
         shipViewSpawner.CreateShipWithLevel(userData.ShipLevel);
 

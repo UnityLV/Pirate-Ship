@@ -5,11 +5,12 @@ public static class BossExtensions
 {
     public static void LinkBossHealthToBossProgressSlider(this global::Boss boss)
     {
-        if (boss.TryGetComponent(out Health health))
+        if (boss.TryGetComponent(out Health health) && bossHelathSlider != null)
         {
             health.healthSlider = bossHelathSlider;
 
-            bossHelathSlider.value = bossHelathSlider.maxValue;
+            bossHelathSlider.maxValue = health.maxHealth;
+            bossHelathSlider.value = health.CurrentHealth;
             bossHelathSlider.Enable();
 
             bossStatesSlider.TryEnableMarks(boss);

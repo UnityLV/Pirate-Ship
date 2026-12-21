@@ -3,6 +3,9 @@ using Core.GamePlay.Features.Tools.Scripts;
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// swaps the player's ship view prefab to match the given ship level (4+ reuse level 3 view)
+/// </summary>
 public class ShipViewUpgrader : MonoBehaviour
 {
     public ShipView level1View;
@@ -14,6 +17,7 @@ public class ShipViewUpgrader : MonoBehaviour
     public void CreateShipWithLevel(int newLevel)
     {
         var currentShip = player.GetComponentInChildren<ShipView>();
+        // detach before Destroy so lookups won't see the old view until end of frame
         if (currentShip != null)
         {
             currentShip.transform.SetParent(null);

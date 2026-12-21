@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// builds up AdditionalHoldSpeed while holding near full input (> 0.9) past minHoldToSpeadUpTime
+/// </summary>
 public class PlayerIncreaseSpeedWhenHoldMaxSpeed : MonoBehaviour
 {
     public float minHoldToSpeadUpTime = 1f;

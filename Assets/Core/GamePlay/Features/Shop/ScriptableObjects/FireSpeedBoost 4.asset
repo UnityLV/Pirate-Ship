@@ -15,8 +15,8 @@ MonoBehaviour:
   Id: 17
   UnlockLevel: 3
   Price: 100
-  Prefab: {fileID: 8866025557356297436, guid: 0f77f30c631a41249bff3662f10a8f43, type: 3}
-  Icon: {fileID: -6338980238608909537, guid: af1fa19660c825b41936ed65b113c47b, type: 3}
+  Prefab: {fileID: -3908763614468041715, guid: ccd5e4ff11a957c468b7417f9a925c46, type: 3}
+  Icon: {fileID: -7140431634365479606, guid: 583929506fba7ea4096d5de06292f6cc, type: 3}
   Stats:
   - Value: 4
     Type: 1

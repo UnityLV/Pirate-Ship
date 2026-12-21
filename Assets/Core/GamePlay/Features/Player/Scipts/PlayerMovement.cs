@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// holds player speed config and combines base, upgrade and hold-boost speeds into FinalSpeed
+/// </summary>
 public class PlayerMovement : MonoBehaviour
 {
     public AnimationCurve speedCurve;

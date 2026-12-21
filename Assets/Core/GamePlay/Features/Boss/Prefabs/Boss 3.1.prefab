@@ -436,7 +436,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthSlider: {fileID: 0}
   simpleHealthSlizer: {fileID: 0}
-  maxHealth: 500
+  maxHealth: 900
   currentHealth: 0
   onTakeDamage:
     m_PersistentCalls:
@@ -642,5 +642,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4269185211f461daa91131f347b15fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinDropOnDisable
-  toDrop: 231
+  toDrop: 250
   config: {fileID: 11400000, guid: 128f27326584bdd43aab0e3ddab8d21a, type: 2}

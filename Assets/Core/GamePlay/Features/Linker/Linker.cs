@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
+/// <summary>
+/// scene service locator; auto-wires static MonoBehaviour fields on Awake and clears them on unload
+/// </summary>
 [DefaultExecutionOrder(-1000)]
 public class Linker : MonoBehaviour
 {

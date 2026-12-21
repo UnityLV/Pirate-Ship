@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// deals damage on trigger enter; bakes playerDamageIncrement once in Awake
+/// </summary>
 public class GiveDamageOnTrigger : MonoBehaviour
 {
     public int damageAmount = 10;

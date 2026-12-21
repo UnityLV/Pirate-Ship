@@ -4,16 +4,21 @@ using UnityEngine;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
+/// <summary>
+/// pulls coins inside the trigger toward this object until picked up or disabled
+/// </summary>
 [RequireComponent(typeof(CircleCollider2D))]
 public class CoinMagnet : MonoBehaviour
 {
     public float force = 5f;
+    // nudges coins into 8 radial lanes (45 deg steps) instead of straight lines
     public bool edgeStick = false;
     public AnimationCurve forceCurve;
 
     //все объекты что в он колладер триггер входят мы притягиваем к себе и не отпускаем до подбора/выключения
     private readonly List<TrackedCoin> attractedCoins = new();
 
+    // pairs coin with spawnVersion so a pooled respawn isn't dragged by a stale entry
     private struct TrackedCoin
     {
         public Coin coin;

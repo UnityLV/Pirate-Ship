@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// live list of active enemies for targeting and spawn caps
+/// </summary>
 public class EnemyCollection : MonoBehaviour, IEnumerable<Enemy>
 {
     [SerializeField] private List<Enemy> enemies = new List<Enemy>();

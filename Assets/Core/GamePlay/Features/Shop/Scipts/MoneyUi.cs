@@ -2,6 +2,9 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// displays userData.coins with a scale punch whenever money changes
+/// </summary>
 public class MoneyUi : MonoBehaviour
 {
     private TMP_Text? text;

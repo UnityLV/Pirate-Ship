@@ -1,16 +1,22 @@
 ﻿using System;
 using UnityEngine;
 
+/// <summary>
+/// spawns elements in a circle and spins them by rotating this object
+/// </summary>
 public class Boss2Ring : MonoBehaviour
 {
     public float rotateSpeed;
+    // read live so caller can drive it (tween, base + distance, etc.)
     public Func<float> radius;
     public Transform element;
     public int elementCount = 4;
+    // angle shift in degrees
     private float offcet;
     public Transform[] spawnedElements;
 
     float previousRadius;
+    // rotates transform; only moves elements when radius changes
     private void Update()
     {
         transform.Rotate(Vector3.forward, rotateSpeed * Time.deltaTime);
@@ -53,6 +59,7 @@ public class Boss2Ring : MonoBehaviour
         }
     }
 
+    // local position on circle using cached previousRadius
     private Vector3 GetElementPosition(int i, float offcet)
     {
         float angle = (((360f / elementCount) * i) + offcet) * Mathf.Deg2Rad;

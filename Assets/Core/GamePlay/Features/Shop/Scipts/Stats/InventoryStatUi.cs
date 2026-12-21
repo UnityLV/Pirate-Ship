@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// discrete pip bar for one stat with active, inactive and highlight colors
+/// </summary>
 public class InventoryStatUi : MonoBehaviour
 {
     public Image[] statsRow;

@@ -12,6 +12,9 @@ public enum ShootingType
     Ring
 }
 
+/// <summary>
+/// enemy bullet emitter supporting Round (fan), Wall (parallel lines) and Ring patterns
+/// </summary>
 public class Shooting : MonoBehaviour
 {
     public Poolable bulletPrefab;
@@ -31,6 +34,7 @@ public class Shooting : MonoBehaviour
     public int uniqueId;
     private bool animationTriggered;
     public bool ignoreVisibility;
+    // waits one cycle on enable so newly spawned enemies don't instant-fire
     public bool startWithDelay = true;
     public bool ignorePlayerTargeting;
     [Range(0, 5)] public float value;
@@ -117,6 +121,7 @@ public class Shooting : MonoBehaviour
 
         switch (type)
         {
+            // symmetric fan around aim direction: center, then +step, -step, ...
             case ShootingType.Round:
             {
                 ShootWithAngle(transform.position, toPlayerDirection, shootsOffcetAngle);
@@ -136,6 +141,7 @@ public class Shooting : MonoBehaviour
                 }
             }
                 break;
+            // parallel rows laid perpendicular to each shot direction
             case ShootingType.Wall:
             {
                 float angle = Mathf.Atan2(toPlayerDirectionN.y, toPlayerDirectionN.x);
@@ -167,6 +173,7 @@ public class Shooting : MonoBehaviour
                 }
             }
                 break;
+            // circular cluster offset forward by ringRadius, flying together in shotDir
             case ShootingType.Ring:
             {
                 if (ballsInOneShoot <= 0)

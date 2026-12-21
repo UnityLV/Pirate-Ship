@@ -1,6 +1,9 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
+/// <summary>
+/// subtle scale pop when the player reverses horizontal direction
+/// </summary>
 public class PlayerSizeAnimation : MonoBehaviour
 {
     private Sequence current;

@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using ZLinq;
 
+/// <summary>
+/// finds target ui heart slot for flying heal pickups
+/// </summary>
 [DefaultExecutionOrder(1)] //affter health set
 public class HeartPositionTarget : MonoBehaviour
 {

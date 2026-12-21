@@ -4,6 +4,9 @@ using DG.Tweening;
 using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// spawns boss disabled, pans camera to show it arriving, fires a teaser shot, then hands over to battle
+/// </summary>
 public class BossSpawnAndArriveState : StateBase<string>
 {
     private Tween bossMoveTween;
@@ -78,6 +81,7 @@ public class BossSpawnAndArriveState : StateBase<string>
         Event.BossArriving?.Invoke();
     }
 
+    // prevents double StateCanExit when tween completes and gets killed
     private void TryExit()
     {
         if (exited) return;

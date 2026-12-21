@@ -5,12 +5,17 @@ using Core.GamePlay.Features.Tools.Scripts;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
+/// <summary>
+/// flies a picked-up heart along an arc to the next empty UI slot, then heals 1 hp
+/// </summary>
 public class MovingInUiHeart : MonoBehaviour
 {
-    private float speed => 2750;
+    public float speed = 1750;
+    private Vector3 startPos;
     private Vector3 endPos;
-    private float initialDistance;
-    private float arcAmplitude;
+    private Vector2 arcOffset;
+    private float duration;
+    private float elapsed;
     private bool initialized;
     private CancellationTokenSource enableCts;
     public static readonly HashSet<MovingInUiHeart> active = new();
@@ -31,12 +36,14 @@ public class MovingInUiHeart : MonoBehaviour
     {
         active.Add(this);
         initialized = false;
-        initialDistance = 0f;
+        elapsed = 0f;
+        duration = 0f;
         CancelPending();
         enableCts = new CancellationTokenSource();
         InitTargetAsync(enableCts.Token).Forget();
     }
 
+    // waits one frame so spawn and UI target positions are settled
     private async UniTaskVoid InitTargetAsync(CancellationToken token)
     {
         bool canceled = await UniTask.NextFrame(cancellationToken: token).SuppressCancellationThrow();
@@ -45,15 +52,23 @@ public class MovingInUiHeart : MonoBehaviour
             return;
         }
 
-        endPos = (Vector2)healAnimation.GetEmptyHeartPosition();
-        initialDistance = ((Vector2)transform.localPosition - (Vector2)endPos).magnitude;
+        startPos = transform.localPosition;
+        Vector2 target = healAnimation.GetEmptyHeartPosition();
+        endPos = new Vector3(target.x, target.y, startPos.z);
+
+        Vector2 delta = (Vector2)endPos - (Vector2)startPos;
+        float initialDistance = delta.magnitude;
         if (initialDistance <= 0.001f)
         {
             ArriveAndHeal();
             return;
         }
 
-        arcAmplitude = Mathf.Min(initialDistance * 0.35f, 300f);
+        float arcAmplitude = Mathf.Min(initialDistance * 0.35f, 300f);
+        arcOffset = Vector2.Perpendicular(delta).normalized * -arcAmplitude;
+        arcOffset.x *= 2f;
+        duration = initialDistance / speed;
+        elapsed = 0f;
         initialized = true;
     }
 
@@ -64,17 +79,14 @@ public class MovingInUiHeart : MonoBehaviour
             return;
         }
 
-        Vector2 toEnd = (Vector2)endPos - (Vector2)transform.localPosition;
-        float currentDistance = toEnd.magnitude;
-        float progress = 1f - Mathf.Clamp01(currentDistance / initialDistance);
+        elapsed += Time.deltaTime;
+        float t = Mathf.Clamp01(elapsed / duration);
         // Smooth bell curve: 0 at start and end, 1 in the middle
-        float arc = 4f * progress * (1f - progress);
+        float arc = 4f * t * (1f - t);
 
-        Vector2 offset = Vector2.Perpendicular(toEnd).normalized * (-arc * arcAmplitude);
-        offset.x *= 2f;
-
-        transform.localPosition = Vector3.MoveTowards(transform.localPosition, endPos + (Vector3)offset, Time.deltaTime * speed);
-        if (((Vector2)transform.localPosition - (Vector2)endPos).sqrMagnitude <= 4f)
+        Vector2 pos = Vector2.Lerp(startPos, endPos, t) + arcOffset * arc;
+        transform.localPosition = new Vector3(pos.x, pos.y, startPos.z);
+        if (t >= 1f)
         {
             ArriveAndHeal();
         }

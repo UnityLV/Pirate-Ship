@@ -18,3 +18,5 @@ MonoBehaviour:
     20 \u0440\u0430\u0437"
   IsIncremental: 1
   Target: 20
+  rewardStartCoins: 40
+  rarity: 0

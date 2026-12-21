@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// counts active instances per integer Id in a static array for spawn caps
+/// </summary>
 public class AliveInstanceCounter : MonoBehaviour
 {
     public int Id;

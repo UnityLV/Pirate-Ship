@@ -4,6 +4,9 @@ using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// alternates sprite with flashingSprite and restores original on finish/cancel/disable
+/// </summary>
 public class FlashingAnimation : MonoBehaviour
 {
     public float animationTime = 0.5f;

@@ -12,6 +12,9 @@ public static class Event
     public static Action<int> BossBattleStarted; // boss index
     public static Action<int> BossKilled; // boss index
     public static Action<int> LoopCompleted; // completed loop number (1-based)
+    public static Action BossFakeOutEnding; // Boss 3 -> Boss 3.1 fake-out transition
+    public static Action<int> ShopNewStockUnlocked; // new BossProgressionLevel
+    public static Action<AchievementDefinition> AchievementUnlocked;
     
     public static Action<int> PlayerDamageTaken; // amount
     public static Action EnemyKilled;

@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Linq;
 
+/// <summary>
+/// per-run equipment/coins plus static lifetime progress synced via GameProgressStorage
+/// </summary>
 #pragma warning disable CS8601
 [Serializable]
 public class UserData
@@ -18,6 +21,7 @@ public class UserData
     public static int bestLoop;
     public static int bossesDefeatedTotal;
 
+    // 10% of lifetime coins plus rewardStartCoins from unlocked achievements
     public static int startingGold => (UserData.coinsAllTime / 10) +
                                       (AchievementManager.This != null && AchievementManager.This.definitions != null
                                           ? AchievementManager.This.definitions

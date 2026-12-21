@@ -10,16 +10,22 @@ using UnityEngine;
 //после появления если мы его не видим на него в интерфейсе указывает направленная на него стрелочка
 //
 
+/// <summary>
+/// checks every second when no chest or boss is active; starts at 10% and grows +5% per miss
+/// </summary>
 public class GoldChestSpawnSystem : MonoBehaviour
 {
     public GoldChest prefab;
     private float startDelay = 0;
     private float repeatRate = 1;
 
-    private float currentChance = 0;
+    private const float BaseChance = 0.10f;
+    private const float ChanceStep = 0.05f;
+    private float currentChance = BaseChance;
 
     public void StartSpawning()
     {
+        currentChance = BaseChance;
         CancelInvoke(nameof(AttemptToSpawn));
         InvokeRepeating(nameof(AttemptToSpawn), startDelay, repeatRate);
     }
@@ -36,13 +42,13 @@ public class GoldChestSpawnSystem : MonoBehaviour
             return;
         }
 
-        if (currentChance <= 0f || Random.value >= currentChance)
+        if (Random.value >= currentChance)
         {
-            currentChance += 0.01f;
+            currentChance = Mathf.Min(1f, currentChance + ChanceStep);
             return;
         }
 
-        currentChance = 0;
+        currentChance = BaseChance;
         Spawn();
     }
 

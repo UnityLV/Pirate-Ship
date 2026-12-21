@@ -4,6 +4,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// reusable 1- or 2-button modal dialog configured from PopUpRequestData
+/// </summary>
 #pragma warning disable CS8601
 public class PopUp : MonoBehaviour
 {

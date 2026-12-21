@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 
 
+/// <summary>
+/// flips player horizontally with input direction and fires PlayerChangeDirection on turn
+/// </summary>
 public class PlayerRotation : MonoBehaviour
 {
     private bool faceRight = true;

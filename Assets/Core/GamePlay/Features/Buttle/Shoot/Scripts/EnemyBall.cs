@@ -2,6 +2,9 @@ using System;
 using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
+/// <summary>
+/// disables enemy projectile when it leaves camera view
+/// </summary>
 public class EnemyBall : MonoBehaviour
 {
     public Rigidbody2D rb;

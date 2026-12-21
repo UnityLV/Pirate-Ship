@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
+/// <summary>
+/// persistent singleton that loads/saves achievement state as json and initializes all definitions
+/// </summary>
 [DefaultExecutionOrder(-1001)]
 public class AchievementManager : MonoBehaviour
 {
@@ -14,6 +17,7 @@ public class AchievementManager : MonoBehaviour
     private string SavePath => Path.Combine(Application.persistentDataPath, "achievements.json");
 
 #if UNITY_EDITOR
+    // auto-collects every AchievementDefinition asset with a non-empty Id
     private void OnValidate()
     {
 
@@ -91,6 +95,40 @@ public class AchievementManager : MonoBehaviour
         return s;
     }
 
+    public void ResetAll()
+    {
+        if (definitions != null)
+        {
+            foreach (var def in definitions)
+            {
+                def?.Dispose();
+            }
+        }
+
+        state.Clear();
+        try
+        {
+            if (File.Exists(SavePath))
+            {
+                File.Delete(SavePath);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Achievement Reset failed: {e}");
+        }
+
+        if (definitions != null)
+        {
+            foreach (var def in definitions)
+            {
+                if (def == null || string.IsNullOrEmpty(def.Id)) continue;
+                state[def.Id] = new AchievementState();
+                def.Init(platform, GetState, Save);
+            }
+        }
+    }
+
     #region Save/Load (JsonUtility wrapper)
 
     [Serializable]
@@ -107,6 +145,7 @@ public class AchievementManager : MonoBehaviour
         public List<KV> items = new();
     }
 
+    // writes via temp file + Replace/Move so a crash mid-write won't corrupt the save
     private void Save()
     {
         try

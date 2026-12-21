@@ -1,6 +1,9 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
+/// <summary>
+/// pair of synced rings growing from 0 to target radius on activate
+/// </summary>
 public class Boss2Rings : MonoBehaviour
 {
     public int elements = 8;

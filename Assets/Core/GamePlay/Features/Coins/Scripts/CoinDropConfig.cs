@@ -2,11 +2,15 @@
 using System.Linq;
 using UnityEngine;
 
+/// <summary>
+/// coin denominations; picks the largest coin that fits the remaining amount
+/// </summary>
 [CreateAssetMenu(fileName = "CoinDropConfig", menuName = "Configs/CoinDropConfig")]
 public class CoinDropConfig : ScriptableObject
 {
    [SerializeField] private CoinConfig[] coins;
     
+    // caches leftToDrop -> largest fitting coin
     private readonly Dictionary<int, CoinConfig> coinMap = new();
 
     private void OnValidate()

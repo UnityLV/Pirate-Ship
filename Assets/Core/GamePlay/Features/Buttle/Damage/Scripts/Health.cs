@@ -6,12 +6,17 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 
 
+/// <summary>
+/// hp component; refills to maxHealth on enable so pooled objects respawn healed
+/// </summary>
 public class Health : MonoBehaviour
 {
     public Slider healthSlider;
     public SimpleHealthSlider simpleHealthSlizer;
     public int maxHealth = 100;
     [SerializeField] private int currentHealth;
+    private int baseMaxHealth;
+    private bool baseMaxHealthCaptured;
     public int CurrentHealth => currentHealth;
     public float healthNormalize => maxHealth > 0 ? Mathf.Clamp01((float)currentHealth / maxHealth) : 0f;
     public bool Alive => currentHealth > 0;
@@ -20,10 +25,48 @@ public class Health : MonoBehaviour
     public UnityEvent onTakeDamage;
     private Tween sliderTween;
 
+    private void Awake()
+    {
+        CaptureBaseMaxHealth();
+    }
+
+    private void CaptureBaseMaxHealth()
+    {
+        if (baseMaxHealthCaptured) return;
+        baseMaxHealth = maxHealth;
+        baseMaxHealthCaptured = true;
+    }
+
     private void OnEnable()
     {
+        CaptureBaseMaxHealth();
         currentHealth = maxHealth;
         Notify(maxHealth, instant: true);
+    }
+
+    public void IncreaseMaxHealth(int amount, bool healDelta = true)
+    {
+        if (amount <= 0) return;
+        CaptureBaseMaxHealth();
+        maxHealth += amount;
+        baseMaxHealth += amount;
+        if (healDelta && currentHealth > 0)
+        {
+            currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        }
+        Notify(healDelta ? amount : 0, instant: false);
+    }
+
+    public void ApplyMaxHealthMultiplier(float multiplier)
+    {
+        CaptureBaseMaxHealth();
+        int targetMax = Mathf.Max(1, Mathf.RoundToInt(baseMaxHealth * multiplier));
+        if (maxHealth != targetMax)
+        {
+            maxHealth = targetMax;
+            currentHealth = maxHealth;
+            Notify(maxHealth, instant: true);
+        }
     }
 
     private void OnDisable()
@@ -92,6 +135,7 @@ public class Health : MonoBehaviour
         }
     }
 
+    // notifies all IDeadCallbackReceiver components on this GameObject
     protected virtual void Die()
     {
         foreach (var callback in GetComponents<IDeadCallbackReceiver>())

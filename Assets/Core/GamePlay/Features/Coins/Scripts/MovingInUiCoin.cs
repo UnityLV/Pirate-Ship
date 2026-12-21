@@ -38,6 +38,7 @@ public class MovingInUiCoin : MonoBehaviour
         CancelPending();
     }
 
+    // waits one frame so spawn and ui positions are settled
     private async UniTaskVoid InitTargetAsync(CancellationToken token)
     {
         bool canceled = await UniTask.NextFrame(cancellationToken: token).SuppressCancellationThrow();

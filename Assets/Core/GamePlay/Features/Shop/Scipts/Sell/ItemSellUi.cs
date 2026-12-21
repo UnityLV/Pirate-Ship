@@ -5,6 +5,9 @@ using UnityEngine.UI;
 
 #pragma warning disable CS8601 // Possible null reference assignment.
 
+/// <summary>
+/// shows the sell button when clicking an owned item in Purchased storage
+/// </summary>
 public class ItemSellUi : MonoBehaviour
 {
     public Button button;

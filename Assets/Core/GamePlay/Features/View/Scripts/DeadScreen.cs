@@ -10,6 +10,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 
+/// <summary>
+/// end-of-run summary sequence (score, achievements, boss progress, starting gold); tap/key skips to final state
+/// </summary>
 public class DeadScreen : MonoBehaviour
 {
     public struct RunResultSnapshot
@@ -46,6 +49,18 @@ public class DeadScreen : MonoBehaviour
     public AnimationCurve retryButtonEase;
 
     private static int[] levelReachPoints = new[] { 100, 200, 300, 400, 500, 700, 1000, 1450, 999999 };
+    private static readonly string[] levelRankTitles = new[]
+    {
+        "Cabin Boy",
+        "Deckhand",
+        "Boatswain",
+        "Helmsman",
+        "Navigator",
+        "First Mate",
+        "Captain",
+        "Commodore",
+        "Admiral"
+    };
     private CancellationTokenSource animCts;
     private RunResultSnapshot? pendingSnapshot;
     private RunResultSnapshot activeSnapshot;
@@ -53,6 +68,7 @@ public class DeadScreen : MonoBehaviour
     private bool skipRequested;
     private float enabledAtUnscaledTime;
 
+    // snapshots values before saving so animation counts up from the previous records
     public void SetRunResult(RunResultSnapshot snapshot)
     {
         pendingSnapshot = snapshot;
@@ -85,6 +101,7 @@ public class DeadScreen : MonoBehaviour
             return;
         }
 
+        // short grace period so the tap that ended the run doesn't skip immediately
         if (Time.unscaledTime - enabledAtUnscaledTime < 0.2f)
         {
             return;
@@ -233,6 +250,7 @@ public class DeadScreen : MonoBehaviour
         token.ThrowIfCancellationRequested();
     }
 
+    // subtracts unlocked achievement bonuses already baked into previousStartingGold so they aren't shown twice
     private void CalculateStartingGoldBreakdown(out int baseStartingGold, out int addToStartingGold)
     {
         int achievementBonus = newAchievementsTracker != null
@@ -359,7 +377,8 @@ public class DeadScreen : MonoBehaviour
         int level = CalculateLevel(points, out int reminder);
         int cap = levelReachPoints[Mathf.Min(level, levelReachPoints.Length - 1)];
 
-        if (levelText != null) levelText.text = $"Level: {level}";
+        string rank = levelRankTitles[Mathf.Clamp(level, 0, levelRankTitles.Length - 1)];
+        if (levelText != null) levelText.text = $"Level {level}\n{rank}";
         if (ScoreLevelSliderText != null) ScoreLevelSliderText.text = $"{reminder}/{cap}";
         if (ScoreLevelSlider != null) ScoreLevelSlider.value = cap > 0 ? Mathf.Clamp01((float)reminder / cap) : 1f;
     }

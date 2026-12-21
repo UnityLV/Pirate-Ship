@@ -2,6 +2,8 @@ using System;
 using Core.GamePlay.Features.Tools.Scripts;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityHFSM;
 
 public abstract class MoveState : State<MoveType>
@@ -14,6 +16,9 @@ public abstract class MoveState : State<MoveType>
     public abstract void OnFixedLogic();
 }
 
+/// <summary>
+/// joystick input mode: feeds smoothed input to player velocity and projects a look-ahead point
+/// </summary>
 public class JoystickMoveState : MoveState
 {
     public override Vector2 Input { get; protected set; }
@@ -80,22 +85,68 @@ public class JoystickMoveState : MoveState
     }
 }
 
+/// <summary>
+/// drag-target mode: accumulates clamped world targetPosition from screen touch deltas
+/// </summary>
 public class DirectMoveState : MoveState
 {
     public override Vector2 Input { get; protected set; }
     private Vector2 targetPosition;
+    private Vector2 lastMousePos;
+    private bool mouseTrackingActive;
+    private bool isTempDisabled;
 
     public override void OnEnter()
     {
         fingerDelta.enabled = true;
         fingerDelta.deltaChanged += OnDeltaChanged;
         targetPosition = player.position;
+        mouseTrackingActive = false;
+        isTempDisabled = false;
+        if (Mouse.current != null)
+        {
+            lastMousePos = Mouse.current.position.ReadValue();
+        }
         directCamera.enabled = true;
         joysticCamera.enabled = false;
     }
 
+    public override void OnLogic()
+    {
+        if (isTempDisabled || Time.timeScale <= 0f) return;
+        if (Mouse.current == null || Camera.main == null) return;
+        // Skip mouse steering while interacting with touch so mobile drag stays untouched
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
+        {
+            mouseTrackingActive = false;
+            return;
+        }
+
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        if (!mouseTrackingActive)
+        {
+            if ((mousePos - lastMousePos).sqrMagnitude > 4f)
+            {
+                mouseTrackingActive = true;
+            }
+            lastMousePos = mousePos;
+            if (!mouseTrackingActive) return;
+        }
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        Camera cam = Camera.main;
+        Vector3 worldPoint = cam.ScreenToWorldPoint(new Vector3(mousePos.x, mousePos.y, -cam.transform.position.z));
+        targetPosition = bounds.ClosestPoint(new Vector2(worldPoint.x, worldPoint.y));
+        lastMousePos = mousePos;
+    }
+
     private void OnDeltaChanged(Vector2 screenDelta)
     {
+        if (mouseTrackingActive) return;
         Camera cam = Camera.main;
         if (cam == null || Screen.height <= 0) return;
         float currentUnitPerPixel = (cam.orthographicSize * 2f) / Screen.height;
@@ -109,7 +160,16 @@ public class DirectMoveState : MoveState
 
     public override void TempDisable(bool disable)
     {
-        fingerDelta.enabled = !disable;
+        isTempDisabled = disable;
+        if (fingerDelta != null)
+        {
+            fingerDelta.enabled = !disable;
+        }
+        mouseTrackingActive = false;
+        if (Mouse.current != null)
+        {
+            lastMousePos = Mouse.current.position.ReadValue();
+        }
     }
 
     public override void OnFixedLogic()
@@ -155,6 +215,9 @@ public class DirectMoveState : MoveState
     }
 }
 
+/// <summary>
+/// switches between Joystick and Direct movement states and exposes unified Input/target
+/// </summary>
 public class MoveSystem : MonoBehaviour
 {
     private StateMachine<MoveType, MoveType> sm;

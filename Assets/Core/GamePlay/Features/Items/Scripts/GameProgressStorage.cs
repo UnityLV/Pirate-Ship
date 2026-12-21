@@ -107,4 +107,26 @@ public static class GameProgressStorage
             Debug.LogWarning($"GameProgressStorage Save failed: {e}");
         }
     }
+
+    public static void ResetProgress()
+    {
+        UserData.hightScore = 0;
+        UserData.coinsAllTime = 0;
+        UserData.runsCompleted = 0;
+        UserData.bestLoop = 0;
+        UserData.bossesDefeatedTotal = 0;
+        loaded = true;
+
+        try
+        {
+            if (File.Exists(SavePath))
+            {
+                File.Delete(SavePath);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"GameProgressStorage Reset failed: {e}");
+        }
+    }
 }

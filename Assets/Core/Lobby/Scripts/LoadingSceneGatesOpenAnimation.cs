@@ -3,6 +3,9 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// slides left/right gate panels back to anchored origin using unscaled time
+/// </summary>
 public class LoadingSceneGatesOpenAnimation : MonoBehaviour
 {
     public Image left;

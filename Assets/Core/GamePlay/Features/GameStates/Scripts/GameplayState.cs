@@ -2,6 +2,9 @@
 using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// active battle state: enables HUD, chest spawning and enemy spawners
+/// </summary>
 public class GameplayState : StateBase<string>
 {
     public GameplayState() : base(false)

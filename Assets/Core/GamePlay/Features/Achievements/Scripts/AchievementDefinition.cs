@@ -1,6 +1,9 @@
 ﻿using System;
 using UnityEngine;
 
+/// <summary>
+/// base ScriptableObject for an achievement; owns state, save and platform sync while subclasses only hook events
+/// </summary>
 [CreateAssetMenu]
 public class AchievementDefinition : ScriptableObject
 {
@@ -19,6 +22,7 @@ public class AchievementDefinition : ScriptableObject
     protected Func<string, AchievementState> getState;
     protected Action save;
 
+    // prevents duplicate subscriptions and ensures unlock unsubscribes once
     private bool _subscribed;
 
     public AchievementState State => getState != null ? getState(Id) : new AchievementState();
@@ -73,6 +77,7 @@ public class AchievementDefinition : ScriptableObject
         {
             newAchievementsTracker.AddUnlocked(this);
         }
+        Event.AchievementUnlocked?.Invoke(this);
     }
 
     protected void AddProgress(int delta)

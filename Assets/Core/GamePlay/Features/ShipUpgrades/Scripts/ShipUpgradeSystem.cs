@@ -38,10 +38,10 @@ internal class MagnetUpgradeApplier : IUpgradeApplier
 {
     public void Apply(int level)
     {
-        //set magnet level
+        // Base pull force > 0 so Lv.1 coins actually attract when sailing close
         Debug.Log($"Magnet level set to {level}");
-        coinMagnet.Radius = 5 + ((level - 1) * 2);
-        coinMagnet.force = 0 + ((level - 1) * 3);
+        coinMagnet.Radius = 4 + ((level - 1) * 2);
+        coinMagnet.force = 2.5f + ((level - 1) * 3f);
     }
 }
 
@@ -49,9 +49,10 @@ internal class LootingUpgradeApplier : IUpgradeApplier
 {
     public void Apply(int level)
     {
-        //set looting level
+        // Proportional multiplier so chests & bosses scale meaningfully alongside flat bonus
         Debug.Log($"Looting level set to {level}");
-        CoinDropOnDeath.extraCoins = (level - 1) * 2;
+        CoinDropSource.extraCoins = Mathf.Max(0, level - 1);
+        CoinDropSource.lootMultiplier = 1f + (0.25f * Mathf.Max(0, level - 1));
     }
 }
 

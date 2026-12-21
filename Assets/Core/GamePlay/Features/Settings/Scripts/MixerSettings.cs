@@ -25,6 +25,9 @@ public class AudioChannelSettings
     public float savedVolume = 1f;
 }
 
+/// <summary>
+/// syncs volume sliders and mute toggles with both AudioMixer and BroAudio, persisted in PlayerPrefs
+/// </summary>
 public class MixerSettings : MonoBehaviour
 {
     public AudioMixer mixer;

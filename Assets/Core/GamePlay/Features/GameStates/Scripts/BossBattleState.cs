@@ -2,6 +2,9 @@
 using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// activates spawned boss, binds its hp bar and resets boss timer on exit
+/// </summary>
 public class BossBattleState : StateBase<string>
 {
     public BossBattleState() : base(false)

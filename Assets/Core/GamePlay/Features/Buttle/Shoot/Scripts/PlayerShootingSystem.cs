@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
+/// <summary>
+/// auto-fires registered spawners at the nearest visible target with lead prediction
+/// </summary>
 public class PlayerShootingSystem : MonoBehaviour
 {
     public float FireRate = 1;
@@ -26,7 +29,8 @@ public class PlayerShootingSystem : MonoBehaviour
 
             if (shootDisplacement == Vector2.zero)
             {
-                fireCooldown = 2;
+                // Poll briefly instead of sleeping 2s so cannons fire the moment a target enters view
+                fireCooldown = 0.05f;
                 return;
             }
 
@@ -103,6 +107,7 @@ public class PlayerShootingSystem : MonoBehaviour
         return nearestEnemyPosition - (Vector2)playerPosition;
     }
 
+    // priority: visible boss first, otherwise enemies and gold chest
     private static IEnumerable<Transform> GetTargets()
     {
         if (Boss.Current != null && Boss.Current.IsVisible)
@@ -115,12 +120,13 @@ public class PlayerShootingSystem : MonoBehaviour
             }
         }
         foreach (var e in enemyCollection)
-            if (e != null && e.isVisible)
+            if (e != null && e.isVisible && e.IsAlive)
                 yield return e.transform;
         if (GoldChest.Current != null && GoldChest.Current.visible)
             yield return GoldChest.Current.transform;
     }
 
+    // solves quadratic intercept; falls back to distance/speed when no valid root exists
     private Vector2 PredictEnemyPosition(Vector2 enemyPos, Vector2 enemyVelocity, Vector2 shooterPos,
         float projectileSpeed)
     {

@@ -1,6 +1,7 @@
 ﻿using Core.GamePlay.Features.Tools.Scripts;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityHFSM;
 
 public class MenuState : StateBase<string>
@@ -24,6 +25,7 @@ public class MenuState : StateBase<string>
         playerFocus.Focus(true);
         player.GetComponentInChildren<WorldDragElementProvider>()?.EnableDrag();
         inputTypeButton.Disable();
+        EventSystem.current?.SetSelectedGameObject(null);
         Event.EnteringMenu?.Invoke();
     }
 
@@ -46,6 +48,7 @@ public class MenuState : StateBase<string>
         playerFocus.Focus(false);
         player.GetComponentInChildren<WorldDragElementProvider>()?.DisableDrag();
         inputTypeButton.Enable();
+        EventSystem.current?.SetSelectedGameObject(null);
 
         Event.ExitingMenu?.Invoke();
     }

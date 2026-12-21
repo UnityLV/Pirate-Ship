@@ -12,6 +12,9 @@ using UnityEngine;
 //if item dragged from ship module and drop on inventory, put this item in inventory, this feature should work with swap system, this is very similar behaviour ✓
 //if any purchased item selected show sell button. ✓
 
+/// <summary>
+/// refreshes ship modules, stat panel and purchased items grid whenever UserData updates
+/// </summary>
 public class InventorySystem : MonoBehaviour
 {
     public PurchasedItemsUi purchasedItemsUi;

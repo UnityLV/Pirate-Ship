@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// run progress normalized over 3 bosses (killed bosses + progress to next boss)
+/// </summary>
 public class ProgressCalculator 
 {
     public static float CalculateProgressNormalize()

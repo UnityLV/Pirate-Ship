@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using static Event;
 
+/// <summary>
+/// routes gameplay, menu and boss events to BroAudio music/SFX with crossfades and death/unload cleanup
+/// </summary>
 public class SoundFromEvents : MonoBehaviour
 {
     public SoundID bossArrive;

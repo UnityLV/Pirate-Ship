@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// maps UI quality levels 1..3 to Unity QualitySettings and persists them in PlayerPrefs
+/// </summary>
 public class GraphicsSettings : MonoBehaviour
 {
     private const string QualityPrefKey = "Settings.Graphics.Level123";

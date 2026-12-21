@@ -3,6 +3,9 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// slides left/right gate panels to center using unscaled time during scene load
+/// </summary>
 public class LoadingSceneGatesCloseAnimation : MonoBehaviour
 {
     public Image left;

@@ -18,3 +18,5 @@ MonoBehaviour:
     \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u044F \u0443\u0440\u043E\u043D\u0430"
   IsIncremental: 0
   Target: 1
+  rewardStartCoins: 60
+  rarity: 1

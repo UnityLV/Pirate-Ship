@@ -1,6 +1,9 @@
 ﻿using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// lists stat bonuses of the currently selected item
+/// </summary>
 public class ItemStatsUi : MonoBehaviour
 {
     public TMP_Text title;

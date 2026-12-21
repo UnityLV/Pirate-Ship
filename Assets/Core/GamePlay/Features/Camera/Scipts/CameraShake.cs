@@ -2,6 +2,9 @@ using UnityEngine;
 using System.Collections;
 using NaughtyAttributes;
 
+/// <summary>
+/// produces a random unscaled-time shake offset for the camera to add after movement
+/// </summary>
 public class CameraShake : MonoBehaviour
 {
     private Coroutine shakeCoroutine;

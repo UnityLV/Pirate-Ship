@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+/// <summary>
+/// global helpers for equipment/inventory mutations, pricing, stat totals and ship upgrades
+/// </summary>
 #pragma warning disable CS8601
 public static class Handles
 {
@@ -164,6 +167,45 @@ public static class Handles
         return (int)(item.Price);
     }
 
+    public static string GetItemDisplayName(int itemId)
+    {
+        Item item = itemsInventory.GetItemById(itemId);
+        if (item == null || item.Stats == null || item.Stats.Length == 0)
+        {
+            return $"Item {itemId}";
+        }
+
+        string statName = FormatStatName(item.Stats[0].Type);
+        return $"{statName} Lv.{item.UnlockLevel + 1}";
+    }
+
+    public static string GetItemBonusText(int itemId)
+    {
+        Item item = itemsInventory.GetItemById(itemId);
+        if (item == null || item.Stats == null || item.Stats.Length == 0)
+        {
+            return string.Empty;
+        }
+
+        var parts = item.Stats
+            .Where(s => s != null && s.Value != 0)
+            .Select(s => $"+{s.Value} {FormatStatName(s.Type)}");
+        return string.Join("\n", parts);
+    }
+
+    private static string FormatStatName(StatType type)
+    {
+        return type switch
+        {
+            StatType.Damage => "Damage",
+            StatType.FireRate => "Fire Rate",
+            StatType.Speed => "Speed",
+            StatType.Looting => "Loot Value",
+            StatType.Magnet => "Magnet",
+            _ => type.ToString()
+        };
+    }
+
     public static Item.Stat[] GetItemStats(int itemId)
     {
         return itemsInventory.GetItemById(itemId).Stats;
@@ -175,6 +217,7 @@ public static class Handles
         return (int)(item.Price * 0.75f);
     }
 
+    // base value of 1 for every stat before adding equipped item bonuses
     public static Dictionary<StatType, int> CalculateStatsLevels()
     {
         Dictionary<StatType, int> stats = new();

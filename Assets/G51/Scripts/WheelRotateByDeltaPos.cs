@@ -1,4 +1,7 @@
 using UnityEngine;
+/// <summary>
+/// accumulates world distance moved and pushes it to shader property _Distance via PropertyBlock
+/// </summary>
 [ExecuteAlways]
 public class WheelRotateByDeltaPos : MonoBehaviour
 {

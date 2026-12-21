@@ -3,6 +3,9 @@ using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 
+/// <summary>
+/// caches a module's original SpriteRenderer colors so temporary tinting can be reverted
+/// </summary>
 #pragma warning disable CS8601
 public class ItemView : MonoBehaviour
 {

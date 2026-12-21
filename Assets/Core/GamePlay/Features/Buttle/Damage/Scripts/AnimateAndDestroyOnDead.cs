@@ -2,6 +2,9 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// disables gameplay components right away so dying object plays fx without fighting or taking hits
+/// </summary>
 public class AnimateAndDestroyOnDead : MonoBehaviour, IDeadCallbackReceiver
 {
     public float delayBeforeDestroy;
@@ -25,6 +28,9 @@ public class AnimateAndDestroyOnDead : MonoBehaviour, IDeadCallbackReceiver
 }
 
 
+/// <summary>
+/// flashes sprite on hit and restores original color (also on disable for pooled reuse)
+/// </summary>
 public class AnimateTakeDamage : MonoBehaviour
 {
     public SpriteRenderer spriteRenderer;

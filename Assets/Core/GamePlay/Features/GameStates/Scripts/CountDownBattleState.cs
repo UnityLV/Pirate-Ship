@@ -3,6 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// unscaled countdown before resuming gameplay; restores timeScale = 1 on exit
+/// </summary>
 public class CountDownBattleState : StateBase<string>
 {
     private float timeSinseEnter;

@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// joystick-mode follow camera with velocity look-ahead, dead-zone and bounds clamping
+/// </summary>
 public class JoysticCameraMovement : MonoBehaviour
 {
     public float deadZone = 0.1f;
@@ -25,6 +28,7 @@ public class JoysticCameraMovement : MonoBehaviour
         }
 
         Transform cameraTransform = cam.transform;
+        // strips last frame's shake before smoothing so shake doesn't drift the base position
         Vector3 currentBasePos = cameraTransform.position - lastShakeOffset;
         Vector3 lerpedPosition = currentBasePos;
 

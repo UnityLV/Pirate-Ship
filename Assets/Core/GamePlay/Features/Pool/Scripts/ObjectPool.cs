@@ -5,10 +5,14 @@ using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
 
+/// <summary>
+/// static facade creating one ObjectPool per prefab lazily and returning instances on disable
+/// </summary>
 public static class AutoPool
 {
     private static Dictionary<Poolable, ObjectPool> pools = new();
     private static Transform defaultPoolParent;
+    private static Transform canvasPoolParent;
 
     public static Poolable InstantiateFromPool(this Poolable prefab, Vector3 position)
     {
@@ -17,8 +21,7 @@ public static class AutoPool
             return pool.Get(position);
         }
 
-        GameObject parentGo = defaultPoolParent != null ? defaultPoolParent.gameObject : null;
-        return (pools[prefab] = new ObjectPool(prefab, parentGo)).Get(position);
+        return (pools[prefab] = new ObjectPool(prefab, GetDefaultParentFor(prefab))).Get(position);
     }
 
     public static void InitPool(this Poolable prefab, Transform parent)
@@ -37,8 +40,7 @@ public static class AutoPool
 
         if (!pools.TryGetValue(prefab, out ObjectPool pool))
         {
-            GameObject parentGo = defaultPoolParent != null ? defaultPoolParent.gameObject : null;
-            pool = new ObjectPool(prefab, parentGo);
+            pool = new ObjectPool(prefab, GetDefaultParentFor(prefab));
             pools[prefab] = pool;
         }
 
@@ -50,6 +52,26 @@ public static class AutoPool
         defaultPoolParent = parent;
     }
 
+    public static void SetCanvasPoolParent(Transform parent)
+    {
+        canvasPoolParent = parent;
+    }
+
+    private static GameObject GetDefaultParentFor(Poolable prefab)
+    {
+        if (prefab != null && prefab.spawnInCanvas)
+        {
+            if (canvasPoolParent != null)
+            {
+                return canvasPoolParent.gameObject;
+            }
+
+            Debug.LogWarning($"AutoPool: '{prefab.name}' has spawnInCanvas enabled, but no canvas pool parent is registered.");
+        }
+
+        return defaultPoolParent != null ? defaultPoolParent.gameObject : null;
+    }
+
     public static void Dispose()
     {
         foreach (var pool in pools)
@@ -59,9 +81,13 @@ public static class AutoPool
 
         pools = new();
         defaultPoolParent = null;
+        canvasPoolParent = null;
     }
 }
 
+/// <summary>
+/// Unity ObjectPool wrapper that stages new instances inactive before activating them at spawn position
+/// </summary>
 public class ObjectPool : IDisposable
 {
     public ObjectPool<Poolable> pool;

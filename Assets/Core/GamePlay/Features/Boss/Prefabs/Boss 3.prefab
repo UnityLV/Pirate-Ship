@@ -121,7 +121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthSlider: {fileID: 0}
   simpleHealthSlizer: {fileID: 0}
-  maxHealth: 600
+  maxHealth: 1200
   currentHealth: 0
   onTakeDamage:
     m_PersistentCalls:

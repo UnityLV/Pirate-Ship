@@ -2,6 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// displays current ship level slider, upgrade cost and max-level button state
+/// </summary>
 public class ShipUpgradeLevelsUi : MonoBehaviour
 {
     public TMP_Text titleText;

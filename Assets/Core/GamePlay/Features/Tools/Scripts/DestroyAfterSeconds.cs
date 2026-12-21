@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// returns to pool (or destroys) after a delay; defers removal while an enemy is still visible
+/// </summary>
 public class DestroyAfterSeconds : MonoBehaviour
 {
      public float seconds;

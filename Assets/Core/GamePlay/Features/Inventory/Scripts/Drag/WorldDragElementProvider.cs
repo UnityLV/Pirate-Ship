@@ -2,6 +2,9 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// temporarily adds GraphicRaycaster so world-space ship slots receive UI drag/click events
+/// </summary>
 public class WorldDragElementProvider : MonoBehaviour
 {
     [Button]

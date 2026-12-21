@@ -1,6 +1,9 @@
 using Core.GamePlay.Features.Tools.Scripts;
 using UnityEngine;
 
+/// <summary>
+/// draws a line from player to movement target and feeds length/width to shader via PropertyBlock
+/// </summary>
 public class PlayerDirectionLine : MonoBehaviour
 {
     private static readonly int LineLengthId = Shader.PropertyToID("_LineLength");

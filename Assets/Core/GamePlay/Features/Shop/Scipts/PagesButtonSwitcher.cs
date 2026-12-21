@@ -2,6 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// tab switcher: opens the clicked page exclusively and resets to pages[0] on enable
+/// </summary>
 public class PagesButtonSwitcher : MonoBehaviour
 {
     public Page[] pages;

@@ -1,6 +1,9 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
+/// <summary>
+/// tweens scale to target and snaps back to zero on complete
+/// </summary>
 public class AnimateScale : MonoBehaviour
 {
     public float duration;

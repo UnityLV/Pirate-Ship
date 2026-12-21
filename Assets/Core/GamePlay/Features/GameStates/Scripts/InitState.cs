@@ -2,8 +2,13 @@
 using UnityEngine;
 using UnityHFSM;
 
+/// <summary>
+/// gives starting gold, spawns level 1 ship and fires EnterGame on exit
+/// </summary>
 public class InitState : StateBase<string>
 {
+    private const bool GrantEditorBonusCoins = false;
+
     public InitState() : base(false)
     {
     }
@@ -13,9 +18,14 @@ public class InitState : StateBase<string>
         Debug.Log("InitState OnEnter");
 
         userData.coins = UserData.startingGold;
+        userData.BossProgressionLevel = 0;
+        userData.ShipLevel = 1;
 
 #if UNITY_EDITOR
-        userData.coins += 1000;
+        if (GrantEditorBonusCoins)
+        {
+            userData.coins += 1000;
+        }
 #endif
         shipViewSpawner.CreateShipWithLevel(1);
     }

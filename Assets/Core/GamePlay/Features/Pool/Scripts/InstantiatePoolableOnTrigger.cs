@@ -3,6 +3,9 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// spawns a pooled prefab on matching layer trigger enter and optionally disables itself
+/// </summary>
 public class InstantiatePoolableOnTrigger : MonoBehaviour
 {
     public Poolable toSpawn;

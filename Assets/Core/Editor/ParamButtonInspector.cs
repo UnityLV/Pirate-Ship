@@ -9,6 +9,9 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
+/// <summary>
+/// extends NaughtyInspector so [Button] methods with parameters show input fields in the Inspector
+/// </summary>
 public abstract class ParamButtonInspector : NaughtyInspector
 {
     private List<SerializedProperty> _properties = new List<SerializedProperty>();

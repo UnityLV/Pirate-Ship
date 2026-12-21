@@ -1,8 +1,12 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// unlocks when boss 0 dies without taking damage during that fight
+/// </summary>
 [CreateAssetMenu(menuName = "Achievements/Kill Boss 1 No Damage")]
 public class KillBoss1NoDamageAchievement : AchievementDefinition
 {
+    // cleared when boss 0 fight starts, flagged on any positive hit
     public static bool hasDamage;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
